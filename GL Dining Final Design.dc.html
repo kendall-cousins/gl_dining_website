@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+body{margin:0;background:#e9e6df}
+*{box-sizing:border-box}
+a{color:#86662c}
+a:hover{color:#5f481f}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#e9e6df;color:#211c16;font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased">
+  <header style="position:sticky;top:0;z-index:50;background:#211c16;color:#fbf8f2;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:64px;flex-wrap:wrap">
+    <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap">
+      <span style="font:700 18px 'Libre Caslon Text',serif;letter-spacing:.14em;color:#d9bb7c">GL DINING</span>
+      <span style="font-size:14px;color:#cbbfa9">Final design · MIS 4013 Group 6 · Nov 2026</span>
+    </div>
+    <nav style="display:flex;gap:4px">
+      <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button onClick="{{ t.onClick }}" style="min-height:40px;padding:0 18px;background:{{ t.bg }};color:{{ t.fg }};border:none;font-weight:600;font-size:14px;cursor:pointer">{{ t.label }}</button></sc-for>
+    </nav>
+  </header>
+
+  <sc-if value="{{ isProto }}" hint-placeholder-val="{{ true }}">
+    <div style="padding:20px 32px;display:flex;flex-direction:column;gap:14px;border-bottom:1px solid #d6d1c6;background:#f4f1ea">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+        <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center">
+          <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <span style="display:flex;gap:6px;align-items:center;font:600 11px 'Hanken Grotesk';letter-spacing:.14em;text-transform:uppercase;color:#4a4239;margin-right:4px"><span style="width:10px;height:10px;background:{{ g.color }}"></span>{{ g.name }}</span>
+              <sc-for list="{{ g.pages }}" as="p"><button onClick="{{ p.onClick }}" aria-pressed="{{ p.pressed }}" style="min-height:36px;padding:0 12px;background:{{ p.bg }};color:{{ p.fg }};border:1.5px solid {{ p.bd }};font-weight:600;font-size:13px;cursor:pointer">{{ p.label }}</button></sc-for>
+            </div>
+          </sc-for>
+        </div>
+        <div role="group" aria-label="Viewport" style="display:flex;border:1.5px solid #211c16">
+          <sc-for list="{{ views }}" as="v" hint-placeholder-count="3"><button onClick="{{ v.onClick }}" aria-pressed="{{ v.pressed }}" style="min-height:36px;padding:0 14px;background:{{ v.bg }};color:{{ v.fg }};border:none;font-weight:600;font-size:13px;cursor:pointer">{{ v.label }}</button></sc-for>
+        </div>
+      </div>
+      <div style="font-size:13px;line-height:1.5;color:#4a4239">Everything is clickable: nav, buttons, tabs, accordions, carousel and forms. Drop real photos onto any image slot. Menu items, prices, drink lists and job listings are sample content pending client copy.</div>
+    </div>
+    <div ref="{{ stageRef }}" style="padding:32px;overflow:hidden">
+      <div style="width:{{ sz.w }};height:{{ sz.h }};margin:0 auto;position:relative">
+        <div style="position:absolute;top:0;left:0;width:{{ sz.innerW }};transform:scale({{ sz.s }});transform-origin:top left;display:flex;gap:48px;align-items:flex-start">
+          <sc-if value="{{ showDesktop }}" hint-placeholder-val="{{ true }}">
+            <div style="width:1280px;flex:none;background:#fff;box-shadow:0 2px 0 #cfc9bd,0 24px 60px rgba(33,28,22,.18);display:flex;flex-direction:column">
+              <div style="height:40px;flex:none;background:#ece8e0;border-bottom:1px solid #d6d1c6;display:flex;align-items:center;gap:8px;padding:0 16px">
+                <span style="width:11px;height:11px;border-radius:50%;background:#cfc9bd"></span><span style="width:11px;height:11px;border-radius:50%;background:#cfc9bd"></span><span style="width:11px;height:11px;border-radius:50%;background:#cfc9bd"></span>
+                <span style="margin-left:20px;flex:1;max-width:520px;height:26px;background:#fff;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#4a4239">gldining.com{{ url }}</span>
+              </div>
+              <div style="height:780px;position:relative">
+                <dc-import name="GL Site" page="{{ page }}" on-navigate="{{ nav }}" mobile="{{ false }}" hint-size="100%,100%" style="width:100%;height:100%"></dc-import>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ showMobile }}" hint-placeholder-val="{{ false }}">
+            <div style="width:414px;flex:none;padding:12px;background:#211c16;border-radius:52px;box-shadow:0 24px 60px rgba(33,28,22,.25)">
+              <div style="width:390px;height:844px;border-radius:40px;overflow:hidden;background:#fff;display:flex;flex-direction:column">
+                <div style="height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:14px;font-weight:600;background:#fff"><span>9:41</span><span style="width:120px;height:30px;border-radius:16px;background:#211c16"></span><span style="width:26px;height:12px;border:1.5px solid #211c16;border-radius:4px"></span></div>
+                <div style="flex:1;min-height:0;position:relative">
+                  <dc-import name="GL Site" page="{{ page }}" on-navigate="{{ nav }}" mobile="{{ true }}" hint-size="100%,100%" style="width:100%;height:100%"></dc-import>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isSystem }}" hint-placeholder-val="{{ false }}">
+    <dc-import name="GL Design System" hint-size="100%,3000px"></dc-import>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;view&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;both&quot;,&quot;desktop&quot;,&quot;mobile&quot;],&quot;default&quot;:&quot;both&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;startPage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;blu&quot;,&quot;blu-bar&quot;,&quot;blu-menu&quot;,&quot;lib&quot;,&quot;lib-tap&quot;,&quot;lib-menu&quot;,&quot;careers&quot;,&quot;contact&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prototype&quot;}}">
+class Component extends DCLogic {
+  stageRef = React.createRef();
+  state = { tab: 'prototype', page: this.props.startPage || 'home', view: this.props.view || 'both', stageW: 1600 };
+  upd = () => {
+    const n = this.stageRef.current; if (!n) return;
+    const w = Math.round(n.getBoundingClientRect().width) - 64;
+    if (w > 100 && Math.abs(w - this.state.stageW) > 2) this.setState({ stageW: w });
+  };
+  attach() {
+    const el = this.stageRef.current;
+    if (el && el !== this._obs) { if (this._obs) this._ro.unobserve(this._obs); this._ro.observe(el); this._obs = el; this.upd(); }
+  }
+  componentDidMount() {
+    this._ro = new ResizeObserver(() => this.upd());
+    window.addEventListener('resize', this.upd);
+    this.attach();
+    [0, 50, 250, 800].forEach(t => setTimeout(() => { this.attach(); this.upd(); }, t));
+    requestAnimationFrame(() => this.upd());
+  }
+  componentDidUpdate() { this.attach(); }
+  componentWillUnmount() { this._ro && this._ro.disconnect(); window.removeEventListener('resize', this.upd); }
+  renderVals() {
+    const { tab, page, view } = this.state;
+    const URLS = { home: '/', blu: '/blu', 'blu-bar': '/blu/bar', 'blu-menu': '/blu/menu', lib: '/the-library', 'lib-tap': '/the-library/on-tap', 'lib-menu': '/the-library/menu', careers: '/careers', contact: '/contact' };
+    const pg = (label, key) => { const on = key === page; return { label, pressed: on ? 'true' : 'false', bg: on ? '#211c16' : '#fff', fg: on ? '#fff' : '#211c16', bd: on ? '#211c16' : '#cfc9bd', onClick: () => this.setState({ page: key }) }; };
+    const groups = [
+      { name: 'GL Dining', color: '#86662c', pages: [pg('Home', 'home'), pg('Careers', 'careers'), pg('Contact', 'contact')] },
+      { name: 'blu', color: '#1b2a44', pages: [pg('Home', 'blu'), pg('Bar', 'blu-bar'), pg('Menu', 'blu-menu')] },
+      { name: 'The Library', color: '#5c1a24', pages: [pg('Home', 'lib'), pg('On tap', 'lib-tap'), pg('Menu', 'lib-menu')] },
+    ];
+    const views = [['desktop', 'Desktop'], ['mobile', 'Mobile'], ['both', 'Side by side']].map(([k, l]) => ({ label: l, pressed: k === view ? 'true' : 'false', bg: k === view ? '#211c16' : '#fff', fg: k === view ? '#fff' : '#211c16', onClick: () => this.setState({ view: k }) }));
+    const showDesktop = view !== 'mobile', showMobile = view !== 'desktop';
+    const iw = (showDesktop ? 1280 : 0) + (showMobile ? 414 : 0) + (showDesktop && showMobile ? 48 : 0);
+    const ih = Math.max(showDesktop ? 820 : 0, showMobile ? 868 : 0);
+    const s = Math.min(1, Math.max(0.3, (this.state.stageW || iw) / iw));
+    const tabs = [['prototype', 'Prototype'], ['system', 'Design system']].map(([k, l]) => ({ label: l, bg: k === tab ? '#d9bb7c' : 'transparent', fg: k === tab ? '#211c16' : '#fbf8f2', onClick: () => this.setState({ tab: k }) }));
+    return {
+      tabs, groups, views, showDesktop, showMobile, page, url: URLS[page] === '/' ? '' : URLS[page], stageRef: this.stageRef,
+      nav: (p) => this.setState({ page: p }), isProto: tab === 'prototype', isSystem: tab === 'system',
+      sz: { s: String(s), w: Math.round(iw * s) + 'px', h: Math.round(ih * s) + 'px', innerW: iw + 'px' },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fbf8f2}
+*{box-sizing:border-box}
+a{color:#86662c}
+a:hover{color:#5f481f}
+</style>
+</helmet>
+<div style="background:#fbf8f2;color:#211c16;font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:56px clamp(20px,5vw,72px) 120px">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:96px">
+
+<header style="display:flex;flex-direction:column;gap:20px;padding-bottom:40px;border-bottom:1.5px solid #211c16">
+  <div style="font:600 12px 'Hanken Grotesk';letter-spacing:.16em;text-transform:uppercase;color:#86662c">MIS 4013 · Group 6 · Design system v1.0 · Nov 2026</div>
+  <h1 style="margin:0;font:400 clamp(40px,6vw,72px)/1.02 'Libre Caslon Text',serif;letter-spacing:-.015em">GL Dining design system</h1>
+  <p style="margin:0;max-width:760px;font-size:18px;line-height:1.65;color:#4a4239;text-wrap:pretty">The visual and interaction standards for gldining.com and its two restaurant sites, blu and The Library. One shared type system, grid and component set; each brand swaps in its own primary color, with brass shared across all three.</p>
+  <nav aria-label="Sections" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+    <a href="#ds-color" style="padding:10px 16px;border:1.5px solid #211c16;color:#211c16;text-decoration:none;font-weight:600;font-size:14px">01 Color</a>
+    <a href="#ds-type" style="padding:10px 16px;border:1.5px solid #211c16;color:#211c16;text-decoration:none;font-weight:600;font-size:14px">02 Typography</a>
+    <a href="#ds-layout" style="padding:10px 16px;border:1.5px solid #211c16;color:#211c16;text-decoration:none;font-weight:600;font-size:14px">03 Layout</a>
+    <a href="#ds-components" style="padding:10px 16px;border:1.5px solid #211c16;color:#211c16;text-decoration:none;font-weight:600;font-size:14px">04 Components</a>
+    <a href="#ds-a11y" style="padding:10px 16px;border:1.5px solid #211c16;color:#211c16;text-decoration:none;font-weight:600;font-size:14px">05 Accessibility</a>
+    <a href="#ds-pages" style="padding:10px 16px;border:1.5px solid #211c16;color:#211c16;text-decoration:none;font-weight:600;font-size:14px">06 Pages &amp; interactions</a>
+  </nav>
+</header>
+
+<!-- 01 COLOR -->
+<section id="ds-color" style="display:flex;flex-direction:column;gap:40px">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:760px">
+    <div style="font:600 13px 'Hanken Grotesk';color:#86662c">01</div>
+    <h2 style="margin:0;font:400 44px/1.1 'Libre Caslon Text',serif">Color</h2>
+    <p style="margin:0;font-size:17px;line-height:1.6;color:#4a4239">Each site uses one brand color for primary buttons, headings accents and borders. Brass ties the family together. Contrast ratios below are calculated against white and cream; AA requires 4.5:1 for body text and 3:1 for large text and UI borders.</p>
+  </div>
+  <sc-for list="{{ palettes }}" as="p" hint-placeholder-count="4">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><h3 style="margin:0;font:400 26px 'Libre Caslon Text',serif">{{ p.name }}</h3><span style="font-size:15px;color:#6e655a">{{ p.note }}</span></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px">
+        <sc-for list="{{ p.colors }}" as="c" hint-placeholder-count="4">
+          <div style="background:#fff;border:1px solid #e2d6c1;display:flex;flex-direction:column">
+            <div style="height:96px;background:{{ c.hex }};border-bottom:1px solid #e2d6c1;display:flex;align-items:flex-end;padding:10px 12px"><span style="font-weight:600;font-size:14px;color:{{ c.on }}">Aa</span></div>
+            <div style="padding:14px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.45">
+              <b style="font-size:15px">{{ c.name }}</b>
+              <span style="font-family:ui-monospace,Menlo,monospace;color:#4a4239">{{ c.hex }} · {{ c.token }}</span>
+              <span style="color:#4a4239">{{ c.role }}</span>
+              <span style="color:#6e655a;margin-top:4px">vs white {{ c.cW }} · vs cream {{ c.cC }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-for>
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <h3 style="margin:0;font:400 26px 'Libre Caslon Text',serif">Approved text pairings</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">
+      <sc-for list="{{ pairs }}" as="p" hint-placeholder-count="6">
+        <div style="padding:18px;background:{{ p.bg }};color:{{ p.fg }};border:1px solid #e2d6c1;display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-weight:600;font-size:15px">{{ p.label }}</span><span style="font-size:13px;font-weight:700;padding:3px 8px;background:{{ p.badgeBg }};color:{{ p.badgeFg }}">{{ p.ratio }} {{ p.grade }}</span></div>
+      </sc-for>
+    </div>
+    <p style="margin:0;font-size:14px;color:#6e655a">Brass light (#c9a45c) is for accents on dark grounds and focus rings only. It is never used for text on white.</p>
+  </div>
+</section>
+
+<!-- 02 TYPE -->
+<section id="ds-type" style="display:flex;flex-direction:column;gap:40px">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:760px">
+    <div style="font:600 13px 'Hanken Grotesk';color:#86662c">02</div>
+    <h2 style="margin:0;font:400 44px/1.1 'Libre Caslon Text',serif">Typography</h2>
+    <p style="margin:0;font-size:17px;line-height:1.6;color:#4a4239">Two Google Fonts. Libre Caslon Text gives headings the warmth of a printed menu; Hanken Grotesk keeps body text, navigation and buttons clear at small sizes. Body text never goes below 16px; form inputs are 16px so iOS does not zoom.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+    <div style="background:#fff;border:1px solid #e2d6c1;padding:28px;display:flex;flex-direction:column;gap:10px"><span style="font:400 64px/1 'Libre Caslon Text',serif">Aa</span><b style="font-size:17px">Libre Caslon Text</b><span style="font-size:14px;line-height:1.5;color:#4a4239">Regular 400, Italic 400, Bold 700. Headings, display, card titles, menu section titles. The blu wordmark is set in Italic.</span></div>
+    <div style="background:#fff;border:1px solid #e2d6c1;padding:28px;display:flex;flex-direction:column;gap:10px"><span style="font:500 64px/1 'Hanken Grotesk',sans-serif">Aa</span><b style="font-size:17px">Hanken Grotesk</b><span style="font-size:14px;line-height:1.5;color:#4a4239">400, 500, 600, 700. Subheadings, body, navigation, buttons, labels, eyebrows, prices and data.</span></div>
+  </div>
+  <div style="border-top:1.5px solid #211c16">
+    <sc-for list="{{ typeScale }}" as="t" hint-placeholder-count="10">
+      <div style="display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid #e2d6c1;align-items:baseline">
+        <div style="display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.45;color:#4a4239"><b style="font-size:15px;color:#211c16">{{ t.role }}</b><span>{{ t.spec }}</span><span style="color:#6e655a">{{ t.use }}</span></div>
+        <div style="font:{{ t.font }};letter-spacing:{{ t.ls }};text-transform:{{ t.tt }};color:{{ t.color }};overflow-wrap:anywhere">{{ t.sample }}</div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- 03 LAYOUT -->
+<section id="ds-layout" style="display:flex;flex-direction:column;gap:40px">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:760px">
+    <div style="font:600 13px 'Hanken Grotesk';color:#86662c">03</div>
+    <h2 style="margin:0;font:400 44px/1.1 'Libre Caslon Text',serif">Layout, spacing &amp; shape</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px">
+    <div style="background:#fff;border:1px solid #e2d6c1;padding:28px;display:flex;flex-direction:column;gap:16px">
+      <h3 style="margin:0;font:400 24px 'Libre Caslon Text',serif">Breakpoints &amp; grid</h3>
+      <dl style="margin:0;display:flex;flex-direction:column;font-size:15px">
+        <div style="display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #e2d6c1"><dt style="font-weight:600">Desktop</dt><dd style="margin:0;color:#4a4239">≥ 1024px · 12 columns · 24px gutter · 64px side margin · content max 1280px</dd></div>
+        <div style="display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #e2d6c1"><dt style="font-weight:600">Tablet</dt><dd style="margin:0;color:#4a4239">640–1023px · 8 columns · 20px gutter · 40px margin · two-up cards stay two-up</dd></div>
+        <div style="display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0"><dt style="font-weight:600">Mobile</dt><dd style="margin:0;color:#4a4239">&lt; 640px · 4 columns · 16px gutter · 20px margin · everything stacks to one column; dish rows become swipe rows</dd></div>
+      </dl>
+    </div>
+    <div style="background:#fff;border:1px solid #e2d6c1;padding:28px;display:flex;flex-direction:column;gap:16px">
+      <h3 style="margin:0;font:400 24px 'Libre Caslon Text',serif">Spacing scale (8pt)</h3>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ spacing }}" as="s" hint-placeholder-count="9"><div style="display:grid;grid-template-columns:64px 1fr 150px;gap:12px;align-items:center;font-size:13px"><span style="font-family:ui-monospace,Menlo,monospace">{{ s.t }}</span><span style="height:12px;width:{{ s.w }};background:#86662c"></span><span style="color:#6e655a">{{ s.use }}</span></div></sc-for>
+      </div>
+    </div>
+    <div style="background:#fff;border:1px solid #e2d6c1;padding:28px;display:flex;flex-direction:column;gap:16px">
+      <h3 style="margin:0;font:400 24px 'Libre Caslon Text',serif">Shape &amp; elevation</h3>
+      <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5;color:#4a4239">
+        <li><b style="color:#211c16">Corners are square</b> (0px) on buttons, inputs and cards. The one curve is the arched hero photo on the GL Dining home page.</li>
+        <li><b style="color:#211c16">Borders:</b> 1px brand line for dividers and cards, 1.5px brand dark for buttons, inputs and section rules, 4px top rule to mark a brand card.</li>
+        <li><b style="color:#211c16">Shadow</b> only on overlays that sit above content: the mobile drawer and sticky call bar.</li>
+        <li><b style="color:#211c16">Motion:</b> 150ms ease-out for hover and focus, smooth scroll for in-page anchors; both disabled under prefers-reduced-motion.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 04 COMPONENTS -->
+<section id="ds-components" style="display:flex;flex-direction:column;gap:56px">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:760px">
+    <div style="font:600 13px 'Hanken Grotesk';color:#86662c">04</div>
+    <h2 style="margin:0;font:400 44px/1.1 'Libre Caslon Text',serif">Components</h2>
+    <p style="margin:0;font-size:17px;line-height:1.6;color:#4a4239">Every component is built once and themed by brand. Swap the brand dark (espresso, navy or burgundy) and everything else stays the same. The examples below are live: hover, focus and click them.</p>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <h3 style="margin:0;font:400 28px 'Libre Caslon Text',serif">Buttons</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px">
+      <sc-for list="{{ brands }}" as="b" hint-placeholder-count="3">
+        <div style="background:{{ b.bg }};border:1px solid #e2d6c1;padding:24px;display:flex;flex-direction:column;gap:16px">
+          <span style="font:600 12px 'Hanken Grotesk';letter-spacing:.14em;text-transform:uppercase;color:#6e655a">{{ b.name }}</span>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button style="min-height:48px;padding:0 24px;background:{{ b.btn }};color:#fff;border:1.5px solid {{ b.btn }};font-weight:600;font-size:15px;cursor:pointer" style-hover="filter:brightness(1.2)" style-focus="outline:3px solid #c9a45c;outline-offset:2px">Primary</button>
+            <button style="min-height:48px;padding:0 24px;background:transparent;color:{{ b.dark }};border:1.5px solid {{ b.dark }};font-weight:600;font-size:15px;cursor:pointer" style-hover="box-shadow:inset 0 0 0 1.5px currentColor" style-focus="outline:3px solid #c9a45c;outline-offset:2px">Secondary</button>
+            <button disabled="true" style="min-height:48px;padding:0 24px;background:#e8e2d8;color:#6e655a;border:1.5px solid #e8e2d8;font-weight:600;font-size:15px;cursor:not-allowed">Disabled</button>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;padding:16px;background:{{ b.dark }}">
+            <button style="min-height:48px;padding:0 24px;background:#c9a45c;color:{{ b.dark }};border:none;font-weight:700;font-size:15px;cursor:pointer" style-hover="filter:brightness(1.08)">Call CTA</button>
+            <button style="min-height:48px;padding:0 24px;background:transparent;color:#fff;border:1.5px solid #fff;font-weight:600;font-size:15px;cursor:pointer" style-hover="box-shadow:inset 0 0 0 1.5px #fff">On dark</button>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <dl style="margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;font-size:14px;line-height:1.5;color:#4a4239">
+      <div><dt style="font-weight:700;color:#211c16">Size</dt><dd style="margin:0">48px tall, 24px side padding, Hanken 15/600. Compact 44px in nav and filters. Mobile primary actions go full-width.</dd></div>
+      <div><dt style="font-weight:700;color:#211c16">Hover</dt><dd style="margin:0">Primary brightens 20%; secondary thickens its border to 3px. Cursor: pointer.</dd></div>
+      <div><dt style="font-weight:700;color:#211c16">Focus</dt><dd style="margin:0">3px brass-light outline, 2px offset, on every interactive element.</dd></div>
+      <div><dt style="font-weight:700;color:#211c16">Hierarchy</dt><dd style="margin:0">One primary per view section. Phone CTAs always use brass light on the brand dark.</dd></div>
+    </dl>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <h3 style="margin:0;font:400 28px 'Libre Caslon Text',serif">Links</h3>
+    <div style="background:#fff;border:1px solid #e2d6c1;padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;font-size:16px;line-height:1.6">
+      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#6e655a">Inline link</span><span>Read the <a href="#ds-components">wine tasting policy</a> before booking.</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#6e655a">Arrow link (section action)</span><a href="#ds-components" style="font-weight:600;color:#1b2a44">See the full wine list →</a></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#6e655a">Phone link (tel:)</span><a href="tel:+14053667465" style="font-weight:600;color:#5c1a24">(405) 366-7465</a></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;color:#6e655a">External (opens new tab)</span><a href="#ds-components" style="font-weight:600;color:#2e241a">Get directions ↗</a></div>
+    </div>
+    <p style="margin:0;font-size:14px;color:#6e655a">Links in body copy are always underlined. Nav links show a 2px brass-light underline when hovered or current. Every phone number on the site is a tel: link.</p>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <h3 style="margin:0;font:400 28px 'Libre Caslon Text',serif">Navigation</h3>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:#fbf8f2;border:1px solid #e2d6c1">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:0 32px;min-height:84px;flex-wrap:wrap"><span style="font:700 21px 'Libre Caslon Text',serif;letter-spacing:.16em">GL DINING</span><span style="display:flex;gap:28px;align-items:center;font-size:15px;flex-wrap:wrap"><span>blu</span><span>The Library</span><span style="font-weight:700;padding:8px 0;border-bottom:2px solid #c9a45c">Careers</span><span>Contact</span><span style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid #2e241a;font-weight:600">Join our email list</span></span></div>
+      </div>
+      <div style="background:#fff;border:1px solid #d5dce7">
+        <div style="display:flex;justify-content:space-between;padding:0 32px;min-height:36px;align-items:center;background:#edf0f5;font-size:13px;color:#4a4239"><span>← GL Dining</span><span>Also from GL Dining: <b style="color:#1b2a44;text-decoration:underline">The Library</b></span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:24px;padding:0 32px;min-height:84px;flex-wrap:wrap"><span style="display:flex;gap:10px;align-items:baseline;color:#1b2a44"><span style="font:italic 400 36px/1 'Libre Caslon Text',serif">blu</span><span style="font:600 11px 'Hanken Grotesk';letter-spacing:.16em;text-transform:uppercase;color:#6e655a">Fine wine &amp; food</span></span><span style="display:flex;gap:28px;align-items:center;font-size:15px;flex-wrap:wrap"><span style="font-weight:700;padding:8px 0;border-bottom:2px solid #c9a45c">Menu</span><span>Bar</span><span>Visit</span><span>Careers</span><span style="display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:#c9a45c;color:#1b2a44;font-weight:600">Call (405) 360-4258</span></span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+        <div style="background:#fff;border:1px solid #e7d5cf;max-width:390px;width:100%">
+          <div style="display:flex;justify-content:space-between;padding:0 20px;min-height:36px;align-items:center;background:#f6eeeb;font-size:13px"><span>← GL Dining</span><span>Also: <b style="color:#5c1a24;text-decoration:underline">blu</b></span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:0 20px;min-height:64px"><span style="font:700 25px 'Libre Caslon Text',serif;color:#5c1a24">The Library</span><span style="display:flex;gap:6px;align-items:center"><span style="display:inline-flex;align-items:center;min-height:40px;padding:0 14px;background:#c9a45c;color:#5c1a24;font-weight:700;font-size:14px">Call</span><span style="width:44px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px"><span style="width:22px;height:2px;background:#5c1a24"></span><span style="width:22px;height:2px;background:#5c1a24"></span><span style="width:22px;height:2px;background:#5c1a24"></span></span></span></div>
+          <div style="border-top:1px solid #e7d5cf;padding:8px 20px 20px;display:flex;flex-direction:column">
+            <span style="min-height:52px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e7d5cf;font:400 20px 'Libre Caslon Text',serif">Menu <span style="color:#86662c;font-size:15px">→</span></span>
+            <span style="min-height:52px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e7d5cf;font:400 20px 'Libre Caslon Text',serif">On tap <span style="color:#86662c;font-size:15px">→</span></span>
+            <span style="min-height:52px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e7d5cf;font:400 20px 'Libre Caslon Text',serif">Visit <span style="color:#86662c;font-size:15px">→</span></span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr"><span style="min-height:56px;display:flex;align-items:center;justify-content:center;background:#5c1a24;color:#fff;font-weight:600">Call The Library</span><span style="min-height:56px;display:flex;align-items:center;justify-content:center;color:#5c1a24;font-weight:600;border-top:1px solid #e7d5cf">Directions ↗</span></div>
+        </div>
+        <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5;color:#4a4239">
+          <li><b style="color:#211c16">Company nav</b> (GL Dining pages): both restaurants named directly, plus Careers, Contact and the newsletter CTA.</li>
+          <li><b style="color:#211c16">Restaurant nav:</b> group bar above links back to GL Dining and across to the sibling restaurant. Main links: Menu, Bar / On tap, Visit, Careers. The CTA is always the phone number.</li>
+          <li><b style="color:#211c16">Current page</b> is bold with a brass-light underline and aria-current="page".</li>
+          <li><b style="color:#211c16">Header is sticky</b> on every page and breakpoint.</li>
+          <li><b style="color:#211c16">Mobile:</b> hamburger (44×44) opens a drawer of 52px rows. A sticky call bar sits at the bottom of every mobile page.</li>
+          <li><b style="color:#211c16">Breadcrumbs</b> on all second-level pages: GL Dining / blu / Menu.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <h3 style="margin:0;font:400 28px 'Libre Caslon Text',serif">Cards</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:start">
+      <article style="background:#fff;border:1px solid #d5dce7;border-top:4px solid #1b2a44">
+        <div style="height:150px;background:repeating-linear-gradient(135deg,#e5e9f0 0 10px,#eef1f6 10px 20px);display:flex;align-items:center;justify-content:center;font-size:12px;color:#4a4239">Photo</div>
+        <div style="padding:20px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:italic 400 32px/1 'Libre Caslon Text',serif;color:#1b2a44">blu</span><span style="font:600 11px 'Hanken Grotesk';letter-spacing:.14em;text-transform:uppercase;color:#6e655a">Fine wine &amp; food</span></div><span style="font-size:14px;line-height:1.5;color:#4a4239">Description, then hours / location / call, then two buttons.</span><span style="display:flex;gap:8px"><span style="flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;background:#1b2a44;color:#fff;font-weight:600;font-size:14px">Visit blu</span><span style="flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border:1.5px solid #1b2a44;color:#1b2a44;font-weight:600;font-size:14px">View menu</span></span></div>
+        <div style="padding:0 20px 16px;font-size:12px;color:#6e655a">Restaurant card · home page</div>
+      </article>
+      <article style="display:flex;flex-direction:column;gap:12px">
+        <div style="height:180px;background:repeating-linear-gradient(135deg,#f1e4df 0 10px,#f6eeeb 10px 20px);display:flex;align-items:center;justify-content:center;font-size:12px;color:#4a4239">Photo</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="font:400 22px 'Libre Caslon Text',serif">Pot roast in a bread bowl</span><b>$14</b></div>
+        <span style="font-size:15px;color:#6e655a">Roast, gravy and vegetables in baked sourdough.</span>
+        <div style="font-size:12px;color:#6e655a">Dish card · favorites row (swipe row on mobile)</div>
+      </article>
+      <article style="background:#fff;border:1px solid #e2d6c1;padding:24px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="font:600 11px 'Hanken Grotesk';letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;background:#1b2a44;color:#fff">blu</span><span style="font:600 12px 'Hanken Grotesk';letter-spacing:.12em;text-transform:uppercase;color:#4a4239">1st &amp; 3rd Sunday · 4pm</span></div>
+        <span style="font:400 26px 'Libre Caslon Text',serif">Sunday wine tasting</span>
+        <span style="font-size:15px;line-height:1.55;color:#4a4239">Six wines paired with finger foods for $20.</span>
+        <a href="tel:+14053604258" style="font-weight:600;color:#1b2a44">Call blu to reserve →</a>
+        <div style="font-size:12px;color:#6e655a">Event card · brand tag + time eyebrow</div>
+      </article>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:#e7d5cf;border:1px solid #e7d5cf">
+      <div style="background:#fff;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font:600 11px 'Hanken Grotesk';letter-spacing:.14em;text-transform:uppercase;color:#6e655a">Open today</span><b>11am – 2am</b></div>
+      <div style="background:#fff;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font:600 11px 'Hanken Grotesk';letter-spacing:.14em;text-transform:uppercase;color:#6e655a">Address</span><b>607 W Boyd St</b></div>
+      <div style="background:#fff;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font:600 11px 'Hanken Grotesk';letter-spacing:.14em;text-transform:uppercase;color:#6e655a">Reservations &amp; to-go</span><a href="tel:+14053667465" style="font-weight:600;color:#5c1a24">Call (405) 366-7465</a></div>
+      <div style="background:#fff;padding:20px;display:flex;flex-direction:column;gap:6px"><span style="font:600 11px 'Hanken Grotesk';letter-spacing:.14em;text-transform:uppercase;color:#6e655a">Good to know</span><b>Patio · good for groups</b></div>
+    </div>
+    <p style="margin:0;font-size:14px;color:#6e655a">Info strip: identical on both restaurant home pages, directly under the hero. 2×2 on mobile.</p>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <h3 style="margin:0;font:400 28px 'Libre Caslon Text',serif">Forms</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;background:#fff;border:1px solid #e2d6c1;padding:28px">
+      <div style="display:flex;flex-direction:column;gap:6px"><label for="ds-i1" style="font-weight:600;font-size:14px">Default</label><input id="ds-i1" placeholder="First name" style="height:48px;padding:0 14px;border:1.5px solid #8f8578;font-size:16px;border-radius:0;outline:none" style-focus="border-color:#211c16;box-shadow:0 0 0 3px rgba(201,164,92,.6)"><span style="font-size:13px;color:#6e655a">Click to see focus</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><label style="font-weight:600;font-size:14px">Focus</label><div style="height:48px;padding:0 14px;border:1.5px solid #211c16;box-shadow:0 0 0 3px rgba(201,164,92,.6);display:flex;align-items:center;font-size:16px">Lisa|</div></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><label style="font-weight:600;font-size:14px">Error</label><div style="height:48px;padding:0 14px;border:1.5px solid #a3302a;display:flex;align-items:center;font-size:16px">lisa@</div><span style="font-size:13px;font-weight:500;color:#a3302a">Enter an email like name@example.com.</span></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><label style="font-weight:600;font-size:14px;color:#6e655a">Disabled</label><div style="height:48px;padding:0 14px;border:1.5px solid #e2d6c1;background:#f4efe6;display:flex;align-items:center;font-size:16px;color:#6e655a">Not editable</div></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="font-weight:600;font-size:14px">Choice group (single)</span><div style="display:flex;gap:8px;flex-wrap:wrap"><span style="min-height:48px;padding:0 16px;display:flex;align-items:center;background:#86662c;color:#fff;font-weight:600;border:1.5px solid #86662c">✓ blu</span><span style="min-height:48px;padding:0 16px;display:flex;align-items:center;font-weight:600;border:1.5px solid #8f8578">The Library</span></div></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="font-weight:600;font-size:14px">Chips (multi)</span><div style="display:flex;gap:6px;flex-wrap:wrap"><span style="min-height:44px;min-width:52px;padding:0 10px;display:flex;align-items:center;justify-content:center;background:#86662c;color:#fff;font-weight:600;font-size:14px">Fri</span><span style="min-height:44px;min-width:52px;padding:0 10px;display:flex;align-items:center;justify-content:center;background:#86662c;color:#fff;font-weight:600;font-size:14px">Sat</span><span style="min-height:44px;min-width:52px;padding:0 10px;display:flex;align-items:center;justify-content:center;border:1.5px solid #8f8578;font-weight:600;font-size:14px">Sun</span></div></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><label for="ds-sel" style="font-weight:600;font-size:14px">Select</label><select id="ds-sel" style="height:48px;padding:0 12px;border:1.5px solid #8f8578;background:#fff;font-size:16px;border-radius:0"><option>Server</option><option>Bartender</option></select></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span style="font-weight:600;font-size:14px">Stepper</span><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px"><span style="height:4px;background:#86662c"></span><span style="height:4px;background:#86662c"></span><span style="height:4px;background:#e2d6c1"></span><span style="height:4px;background:#e2d6c1"></span></div><span style="font-size:13px;font-weight:600;color:#4a4239">Step 2 of 4 · Position &amp; availability</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+      <div role="status" style="display:flex;gap:14px;align-items:flex-start;padding:20px;background:#eaf2ec;border:1.5px solid #2f6b47"><span style="width:28px;height:28px;flex:none;border-radius:50%;background:#2f6b47;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">✓</span><div style="display:flex;flex-direction:column;gap:4px"><b>Success message</b><span style="font-size:14px;color:#4a4239">Replaces the form after submit. States what happened and what comes next.</span></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 20px;background:#211c16;color:#fbf8f2;font-size:14px"><span>Toast: short system feedback under the header. Auto-dismisses in 4s.</span><span style="font-size:20px">×</span></div>
+    </div>
+    <ul style="margin:0;padding-left:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 32px;font-size:15px;line-height:1.5;color:#4a4239">
+      <li>Every field has a visible label above it. Placeholders are examples, never labels.</li>
+      <li>Validate on submit; clear a field's error as soon as the user edits it.</li>
+      <li>Errors use red border + message text below the field, never color alone.</li>
+      <li>Use the correct input type and autocomplete (email, tel, given-name).</li>
+      <li>Optional fields are marked "(optional)"; required ones are not starred.</li>
+      <li>The primary submit button sits bottom-right on desktop, full-width on mobile.</li>
+    </ul>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <h3 style="margin:0;font:400 28px 'Libre Caslon Text',serif">Tabs, chips, tags &amp; accordion</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px">
+      <div style="background:#fff;border:1px solid #d5dce7;padding:24px;display:flex;flex-direction:column;gap:16px">
+        <span style="font-size:13px;color:#6e655a">Category tabs (drinks pages)</span>
+        <div style="display:flex;gap:6px;border-bottom:1.5px solid #1b2a44;overflow-x:auto"><sc-for list="{{ demoTabs }}" as="t" hint-placeholder-count="4"><button onClick="{{ t.onClick }}" style="flex:none;min-height:44px;padding:0 16px;border:1.5px solid #1b2a44;border-bottom:none;background:{{ t.bg }};color:{{ t.fg }};font-weight:600;font-size:14px;cursor:pointer">{{ t.label }}</button></sc-for></div>
+        <span style="font-size:13px;color:#6e655a">Menu section chips + dietary tags</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span style="min-height:44px;display:flex;align-items:center;padding:0 16px;background:#1b2a44;color:#fff;font-weight:600;font-size:14px">Starters</span><span style="min-height:44px;display:flex;align-items:center;padding:0 16px;border:1.5px solid #1b2a44;color:#1b2a44;font-weight:600;font-size:14px">Small plates</span></div>
+        <div style="display:flex;gap:8px;align-items:center;font-size:13px;color:#4a4239"><span style="font:700 11px 'Hanken Grotesk';padding:2px 6px;border:1px solid #1b2a44;color:#1b2a44">V</span>vegetarian <span style="font:700 11px 'Hanken Grotesk';padding:2px 6px;border:1px solid #1b2a44;color:#1b2a44">VG</span>vegan <span style="font:700 11px 'Hanken Grotesk';padding:2px 6px;border:1px solid #1b2a44;color:#1b2a44">GF</span>gluten-free</div>
+        <span style="align-self:flex-start;font:600 12px 'Hanken Grotesk';letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;background:#edf0f5;color:#1b2a44">Updated monthly · Nov 2026</span>
+      </div>
+      <div style="background:#fff;border:1px solid #d5dce7;padding:24px;display:flex;flex-direction:column">
+        <span style="font-size:13px;color:#6e655a;margin-bottom:12px">Accordion (FAQ). One item open at a time.</span>
+        <div style="border-top:1.5px solid #1b2a44">
+          <sc-for list="{{ demoFaq }}" as="f" hint-placeholder-count="3"><div style="border-bottom:1px solid #d5dce7"><button onClick="{{ f.toggle }}" aria-expanded="{{ f.exp }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:12px 0;background:none;border:none;text-align:left;cursor:pointer;font-size:16px;font-weight:600;color:#211c16"><span>{{ f.q }}</span><span style="width:30px;height:30px;flex:none;border:1.5px solid #1b2a44;background:{{ f.bg }};color:{{ f.fg }};display:flex;align-items:center;justify-content:center">{{ f.sign }}</span></button><sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:0 40px 16px 0;font-size:15px;line-height:1.55;color:#4a4239">{{ f.a }}</p></sc-if></div></sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:20px">
+    <h3 style="margin:0;font:400 28px 'Libre Caslon Text',serif">Calls to action</h3>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:24px 28px;background:#1b2a44;color:#fff"><div style="display:flex;flex-direction:column;gap:6px"><span style="font:600 12px 'Hanken Grotesk';letter-spacing:.16em;text-transform:uppercase;color:#d9bb7c">Event banner</span><span style="font:400 22px 'Libre Caslon Text',serif">Sunday wine tasting · six wines with finger foods, $20</span></div><span style="min-height:48px;display:flex;align-items:center;padding:0 24px;background:#c9a45c;color:#1b2a44;font-weight:700">Call to reserve a seat</span></div>
+      <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap;padding:20px 24px;background:#f1e8d8;font-size:16px;text-align:center"><b>Reservations and to-go orders are by phone only.</b><span>blu <a href="tel:+14053604258" style="color:#1b2a44;font-weight:600">(405) 360-4258</a> · The Library <a href="tel:+14053667465" style="color:#5c1a24;font-weight:600">(405) 366-7465</a></span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:24px 28px;background:#f6eeeb"><div style="display:flex;flex-direction:column;gap:4px"><span style="font:400 24px 'Libre Caslon Text',serif">Work at The Library</span><span style="font-size:15px;color:#4a4239">Careers band: closes every restaurant home page.</span></div><span style="min-height:48px;display:flex;align-items:center;padding:0 24px;background:#fff;color:#5c1a24;border:1.5px solid #5c1a24;font-weight:600">See open positions</span></div>
+      <div style="display:flex;gap:0;flex-wrap:wrap;padding:24px 28px;background:#fff;border:1px solid #e2d6c1;align-items:center;justify-content:space-between"><span style="font:400 22px 'Libre Caslon Text',serif;margin-right:24px">Newsletter</span><span style="display:flex;flex:1;min-width:260px;max-width:480px"><span style="flex:1;height:52px;border:1.5px solid #2e241a;display:flex;align-items:center;padding:0 16px;color:#6e655a">name@example.com</span><span style="height:52px;display:flex;align-items:center;padding:0 24px;background:#86662c;color:#fff;font-weight:600">Subscribe</span></span></div>
+    </div>
+    <p style="margin:0;font-size:14px;color:#6e655a">There is no online reservation button anywhere on the site. The client takes reservations by phone, so every reservation CTA is a tel: link.</p>
+  </div>
+</section>
+
+<!-- 05 A11Y -->
+<section id="ds-a11y" style="display:flex;flex-direction:column;gap:28px">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:760px">
+    <div style="font:600 13px 'Hanken Grotesk';color:#86662c">05</div>
+    <h2 style="margin:0;font:400 44px/1.1 'Libre Caslon Text',serif">Accessibility &amp; UX principles</h2>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+    <sc-for list="{{ principles }}" as="p" hint-placeholder-count="8"><div style="background:#fff;border:1px solid #e2d6c1;padding:22px;display:flex;flex-direction:column;gap:8px"><b style="font-size:16px">{{ p.t }}</b><span style="font-size:15px;line-height:1.55;color:#4a4239">{{ p.d }}</span></div></sc-for>
+  </div>
+</section>
+
+<!-- 06 PAGES -->
+<section id="ds-pages" style="display:flex;flex-direction:column;gap:28px">
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:760px">
+    <div style="font:600 13px 'Hanken Grotesk';color:#86662c">06</div>
+    <h2 style="margin:0;font:400 44px/1.1 'Libre Caslon Text',serif">Pages &amp; interactions</h2>
+    <p style="margin:0;font-size:17px;line-height:1.6;color:#4a4239">What a developer needs to build for each page. Every interaction listed here works in the prototype.</p>
+  </div>
+  <div style="border-top:1.5px solid #211c16">
+    <sc-for list="{{ pages }}" as="p" hint-placeholder-count="9">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 32px;padding:20px 0;border-bottom:1px solid #e2d6c1">
+        <div style="display:flex;flex-direction:column;gap:4px"><b style="font-size:17px">{{ p.name }}</b><span style="font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#4a4239">{{ p.url }}</span><span style="display:flex;gap:8px;align-items:center;font-size:13px;color:#4a4239"><span style="width:10px;height:10px;background:{{ p.color }}"></span>{{ p.brand }}</span></div>
+        <div style="font-size:15px;line-height:1.55;color:#4a4239"><b style="color:#211c16">Sections:</b> {{ p.sections }}</div>
+        <div style="font-size:15px;line-height:1.55;color:#4a4239"><b style="color:#211c16">Interactions:</b> {{ p.ix }}</div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="background:#f1e8d8;padding:28px;display:flex;flex-direction:column;gap:12px">
+    <h3 style="margin:0;font:400 24px 'Libre Caslon Text',serif">Open items before launch</h3>
+    <ul style="margin:0;padding-left:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 32px;font-size:15px;line-height:1.55;color:#4a4239">
+      <li>blu's public hours read "11:00 AM – 12:00 PM"; shown as midnight. Confirm with the client, along with closed days.</li>
+      <li>Wine tasting policy copy (payment, cancellation, age).</li>
+      <li>Menu items, prices, drink lists, tasting notes and job listings in the prototype are sample content. Replace with client copy.</li>
+      <li>Email service for the newsletter, contact form and application forwarding; test on our own inbox first.</li>
+      <li>Real photography for heroes, dishes and galleries. Every image slot is labeled with the shot it needs.</li>
+      <li>Events, Gallery and Locations pages are out of scope this round.</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { tab: 0, faq: 0 };
+  lum(hex) { const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  ratio(a, b) { const x = this.lum(a), y = this.lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  renderVals() {
+    const sw = (name, hex, token, role) => { const w = this.ratio(hex, '#ffffff'), c = this.ratio(hex, '#fbf8f2'); return { name, hex, token, role, cW: w.toFixed(1) + ':1', cC: c.toFixed(1) + ':1', on: w >= 4.5 ? '#ffffff' : '#211c16' }; };
+    const palettes = [
+      { name: 'GL Dining (shared)', note: 'Company pages: home, careers, contact, footer', colors: [
+        sw('Brass', '#86662c', 'brass-600', 'Primary buttons on GL pages, eyebrows, inline links'), sw('Brass light', '#c9a45c', 'brass-300', 'Call CTA fill, focus ring, accents on dark'),
+        sw('Espresso', '#2e241a', 'espresso-900', 'Footer, secondary button borders, selected chips'), sw('Beige', '#f1e8d8', 'beige-100', 'Alternating section background'),
+        sw('Cream', '#fbf8f2', 'cream-50', 'Page background (GL pages)'), sw('Sand line', '#e2d6c1', 'sand-200', 'Dividers and card borders')] },
+      { name: 'blu', note: 'Restaurant #1 · navy + brass', colors: [
+        sw('Navy', '#1b2a44', 'navy-800', 'Primary buttons, headings accent, borders'), sw('Navy deep', '#121d31', 'navy-950', 'Hero overlay'),
+        sw('Mist', '#edf0f5', 'navy-50', 'Tinted sections, selected rows, group bar'), sw('Mist line', '#d5dce7', 'navy-100', 'Dividers')] },
+      { name: 'The Library', note: 'Restaurant #2 · burgundy + brass', colors: [
+        sw('Burgundy', '#5c1a24', 'burgundy-800', 'Primary buttons, hero panel, borders'), sw('Burgundy deep', '#431219', 'burgundy-950', 'Text on brass buttons'),
+        sw('Blush', '#f6eeeb', 'burgundy-50', 'Tinted sections, selected rows, group bar'), sw('Blush line', '#e7d5cf', 'burgundy-100', 'Dividers')] },
+      { name: 'Text & feedback', note: 'Shared by all three sites', colors: [
+        sw('Ink', '#211c16', 'text-primary', 'Headings and strong text'), sw('Body', '#4a4239', 'text-body', 'Paragraphs'),
+        sw('Muted', '#6e655a', 'text-muted', 'Labels, meta, captions'), sw('Field border', '#8f8578', 'border-input', 'Input and choice borders (3:1 UI)'),
+        sw('Success', '#2f6b47', 'success', 'Confirmations, completed steps'), sw('Error', '#a3302a', 'error', 'Validation messages and borders')] },
+    ];
+    const pr = (label, fg, bg) => { const r = this.ratio(fg, bg), g = r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA large' : 'Fail'; return { label, fg, bg, ratio: r.toFixed(1) + ':1', grade: g, badgeBg: r >= 4.5 ? '#2f6b47' : '#a3302a', badgeFg: '#fff' }; };
+    const pairs = [pr('Ink on cream', '#211c16', '#fbf8f2'), pr('Body on white', '#4a4239', '#ffffff'), pr('Muted on beige', '#6e655a', '#f1e8d8'), pr('White on brass', '#ffffff', '#86662c'),
+      pr('White on navy', '#ffffff', '#1b2a44'), pr('White on burgundy', '#ffffff', '#5c1a24'), pr('Navy on brass light', '#1b2a44', '#c9a45c'), pr('Brass light on navy', '#c9a45c', '#1b2a44'), pr('Cream on espresso', '#e9dfcc', '#2e241a')];
+    const cas = "'Libre Caslon Text',serif", hk = "'Hanken Grotesk',sans-serif";
+    const typeScale = [
+      { role: 'Display / H1', spec: 'Caslon 400 · 64/1.04 desktop · 40 mobile · −1.5%', use: 'One per page, hero headline', font: '400 56px/1.04 ' + cas, ls: '-.015em', tt: 'none', color: '#211c16', sample: 'Two Norman spots, one family.' },
+      { role: 'H2 · section', spec: 'Caslon 400 · 42/1.1 · 30 mobile', use: 'Section titles', font: '400 42px/1.1 ' + cas, ls: '-.01em', tt: 'none', color: '#211c16', sample: 'What’s on this month' },
+      { role: 'H3 · card title', spec: 'Caslon 400 · 30/1.15 · 24 mobile', use: 'Cards, menu sections, panels', font: '400 30px/1.15 ' + cas, ls: '0', tt: 'none', color: '#211c16', sample: 'Sunday wine tasting' },
+      { role: 'Subheading', spec: 'Hanken 600 · 20/1.4', use: 'Lead-ins, menu item names (17px)', font: '600 20px/1.4 ' + hk, ls: '0', tt: 'none', color: '#211c16', sample: 'Six wines paired with finger foods' },
+      { role: 'Eyebrow', spec: 'Hanken 600 · 12/1.2 · +16% · uppercase', use: 'Labels above headings, brass on light, brass light on dark', font: '600 12px/1.2 ' + hk, ls: '.16em', tt: 'uppercase', color: '#86662c', sample: 'Fine wine & food · Since 2007' },
+      { role: 'Body large', spec: 'Hanken 400 · 18/1.65', use: 'Hero and intro paragraphs', font: '400 18px/1.65 ' + hk, ls: '0', tt: 'none', color: '#4a4239', sample: 'An English-style meeting house in a 1920s home, with 35 beers on tap.' },
+      { role: 'Body', spec: 'Hanken 400 · 16/1.6', use: 'Default paragraph text, max 70 characters per line', font: '400 16px/1.6 ' + hk, ls: '0', tt: 'none', color: '#4a4239', sample: 'Reservations and to-go orders are by phone only. Call the restaurant directly.' },
+      { role: 'Small / meta', spec: 'Hanken 400 · 14/1.5', use: 'Descriptions under items, helper text', font: '400 14px/1.5 ' + hk, ls: '0', tt: 'none', color: '#6e655a', sample: 'Roast, gravy and vegetables in baked sourdough' },
+      { role: 'Navigation', spec: 'Hanken 500 · 15 · current 700', use: 'Header links; drawer rows use Caslon 22', font: '500 15px/1 ' + hk, ls: '0', tt: 'none', color: '#211c16', sample: 'Menu    Bar    Visit    Careers' },
+      { role: 'Button', spec: 'Hanken 600 · 15 · sentence case', use: 'All buttons and CTAs', font: '600 15px/1 ' + hk, ls: '0', tt: 'none', color: '#86662c', sample: 'Call to reserve a seat' },
+      { role: 'Data label', spec: 'Hanken 600 · 11 · +14% · uppercase', use: 'Info strip labels, table headers', font: '600 11px/1.2 ' + hk, ls: '.14em', tt: 'uppercase', color: '#6e655a', sample: 'Open today · Address · Call' },
+    ];
+    const spacing = [['4', '4px', 'Tag padding'], ['8', '8px', 'Chip gaps'], ['12', '12px', 'Button groups'], ['16', '16px', 'Card gaps (mobile)'], ['24', '24px', 'Card gaps, card padding'], ['32', '32px', 'Section header to content'], ['48', '48px', 'Mobile section padding'], ['64', '64px', 'Desktop side margin'], ['96', '96px', 'Desktop section padding']]
+      .map(([t, w, use]) => ({ t, w, use }));
+    const brands = [{ name: 'GL Dining', bg: '#fbf8f2', btn: '#86662c', dark: '#2e241a' }, { name: 'blu', bg: '#ffffff', btn: '#1b2a44', dark: '#1b2a44' }, { name: 'The Library', bg: '#ffffff', btn: '#5c1a24', dark: '#5c1a24' }];
+    const demoTabs = ['By the glass', 'Bottles', 'Cocktails', 'Beer'].map((l, i) => ({ label: l, bg: i === this.state.tab ? '#1b2a44' : '#fff', fg: i === this.state.tab ? '#fff' : '#1b2a44', onClick: () => this.setState({ tab: i }) }));
+    const demoFaq = [['Can we bring decorations?', 'Yes! No confetti or glitter'], ['Can we bring our own dessert?', 'Yes, but it must come from a commercial bakery'], ['Do you allow pets?', 'No.']]
+      .map(([q, a], i) => { const open = this.state.faq === i; return { q, a, open, exp: open ? 'true' : 'false', sign: open ? '−' : '+', bg: open ? '#1b2a44' : '#fff', fg: open ? '#fff' : '#1b2a44', toggle: () => this.setState({ faq: open ? -1 : i }) }; });
+    const principles = [
+      { t: 'Consistency', d: 'Both restaurant sites share one page structure: group bar, nav, hero, info strip, favorites, feature, visit, careers. Only color, imagery and layout accents change.' },
+      { t: 'Visual hierarchy', d: 'One H1 per page, eyebrow above each section title, one primary button per section. Phone numbers are the most prominent action on restaurant pages.' },
+      { t: 'Readability', d: 'Body text 16–18px at 1.6 line height, max ~70 characters per line, serif only at heading sizes.' },
+      { t: 'Contrast', d: 'All text pairings pass WCAG AA (4.5:1). Input borders and dividers that carry meaning pass 3:1.' },
+      { t: 'Touch targets', d: 'Every tap target is at least 44×44px; mobile buttons and rows are 48–56px.' },
+      { t: 'Clear feedback', d: 'Hover, focus, pressed and selected states on every control. Forms show inline errors and a success state; downloads show a toast.' },
+      { t: 'Familiar patterns', d: 'Sticky header, hamburger drawer, breadcrumbs, tabs, accordion, stepper form and tel: links. Nothing guests have to learn.' },
+      { t: 'Semantics', d: 'Use nav, main, footer, h1–h3, button for actions and a for navigation, fieldset/legend for choice groups, aria-expanded and aria-pressed on toggles.' },
+      { t: 'Images', d: 'Every photo needs alt text describing the scene ("Lamplit dining room with wine wall"). Decorative tints get empty alt.' },
+      { t: 'Motion', d: 'Short, functional transitions only. Respect prefers-reduced-motion.' },
+      { t: 'Whitespace', d: '96px between desktop sections, 56px on mobile. Sections alternate white and tinted grounds instead of using boxes and rules.' },
+      { t: 'Responsive', d: 'Mobile is designed, not shrunk: carousel hero, swipe rows, in-place accordions instead of side panels, sticky call bar.' },
+    ];
+    const pages = [
+      { name: 'GL Dining home', url: '/', brand: 'Shared', color: '#86662c', sections: 'Hero with photo collage, restaurant cards, phone-only notice, events, newsletter, footer.', ix: 'Anchor scroll to restaurants and events; mobile photo carousel with dots; newsletter email validation and success state.' },
+      { name: 'blu home', url: '/blu', brand: 'Restaurant #1', color: '#1b2a44', sections: 'Full-bleed hero, info strip, guest favorites, wine tasting, gallery, visit + map, FAQ, careers band.', ix: 'FAQ accordion (one open); Visit nav item scrolls to map; directions open Maps; swipe row on mobile.' },
+      { name: 'blu bar', url: '/blu/bar', brand: 'Restaurant #1', color: '#1b2a44', sections: 'Breadcrumb, title + freshness badge, category tabs, list + detail panel, event banner.', ix: 'Tabs switch category; row click updates sticky detail panel; on mobile rows expand in place; PDF button shows toast.' },
+      { name: 'blu menu', url: '/blu/menu', brand: 'Restaurant #1', color: '#1b2a44', sections: 'Breadcrumb, restaurant switch, sticky section chips with dietary key, two-column item lists, allergy note.', ix: 'Chips scroll to sections; switch jumps to The Library menu; Drinks links to bar page.' },
+      { name: 'The Library home', url: '/the-library', brand: 'Restaurant #2', color: '#5c1a24', sections: 'Split hero with Esquire quote, info strip, favorites, happy hour + on tap, gallery strip, visit (mirrored), careers band.', ix: 'Same patterns as blu; tap list CTA; map on the right to differentiate.' },
+      { name: 'The Library on tap', url: '/the-library/on-tap', brand: 'Restaurant #2', color: '#5c1a24', sections: 'Same template as blu bar: drafts, cocktails, wine.', ix: 'Same as blu bar; happy hour banner links to Visit.' },
+      { name: 'The Library menu', url: '/the-library/menu', brand: 'Restaurant #2', color: '#5c1a24', sections: 'Same template as blu menu.', ix: 'Same as blu menu.' },
+      { name: 'Careers', url: '/careers', brand: 'Shared', color: '#86662c', sections: 'Hero, open positions with restaurant filter, 4-step application.', ix: 'Filter chips; "Apply for this role" pre-fills restaurant and position; per-step validation (21+ for bar roles); review with edit links; success state.' },
+      { name: 'Contact', url: '/contact', brand: 'Shared', color: '#86662c', sections: 'Intro, two restaurant contact cards, message form.', ix: 'Tap-to-call; form validation, character counter, topic chips (select on mobile), success state.' },
+    ];
+    return { palettes, pairs, typeScale, spacing, brands, demoTabs, demoFaq, principles, pages };
+  }
+}
+</script>
+</body>
+</html>
