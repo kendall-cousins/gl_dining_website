@@ -1,164 +1,47 @@
-# GL Dining Website
+# The Library Bar & Grill website
 
-Multi-venue restaurant site for **GL Dining** — home of **Blu** and **The Library**. MIS 4013, Group 6.
+Plain HTML, CSS and JavaScript. No build step, no frameworks. Every page works on GitHub Pages and also opens straight from your computer.
 
-**Live:** `https://kendall-cousins.github.io/gl_dining_website/` *(work in progress)*
+Contact and Careers are sections on the home page (`#contact` and `#apply`).
 
----
+## Pages
 
-## Overview
+| Page | File |
+|---|---|
+| Home (The Library), including Visit, Contact (`#contact`) and Careers application (`#apply`) | `index.html` |
+| Menu | `menu/index.html` |
+| On tap | `on-tap/index.html` |
+| Not found | `404.html` |
 
-One group site with two venue sub-brands. Visitors land on the group homepage, then branch into Blu (navy, modern, wine-focused) or The Library (burgundy, historic pub).
+Shared files: `assets/css/styles.css` (all styling) and `assets/js/site.js` (mobile menu, drink tabs, menu section bar, form checks, today's hours).
+The menu PDF used by the Download PDF buttons is in `menus/`.
 
-**Goals:** drive foot traffic, promote events/specials, generate catering & private-event revenue.
-**Audience:** OU students 21+, locals, alumni, game-day crowds, event planners, job applicants.
+## Publish on GitHub Pages
 
-**Key constraints:**
-- Menus as **real web text** — no PDFs or menu images.
-- **No online reservations.** No "Reserve" button anywhere. Guests must call.
-- Events calendar with venue filters; gallery pages per venue.
-- WCAG 2.1 AA accessibility.
-- Click-to-call, click-for-directions, embedded maps, social links.
+1. Put the contents of this folder at the top level of the repository branch (so `index.html` sits at the root), or in a `docs/` folder.
+2. In the repository: **Settings → Pages → Build and deployment → Deploy from a branch**, then choose the branch and `/ (root)` or `/docs`.
+3. After a minute the site is live at `https://<username>.github.io/<repository>/`.
 
----
+## Add photos
 
-## Tech Stack
+Every photo spot shows a labelled placeholder until a matching file exists. Put JPG files in `images/` using the exact names in `images/PHOTO-LIST.txt`. Use landscape photos, about 1600px wide for the hero and 1000px for cards, and keep each under about 400 KB.
 
-| Layer | Choice |
-|-------|--------|
-| Markup | Semantic HTML5 |
-| Styling | **Bootstrap 5.3 via CDN** + `assets/css/styles.css` |
-| Behavior | **Vanilla JS** only |
-| Icons | Bootstrap Icons (CDN) |
-| Fonts | Google Fonts |
-| Hosting | **GitHub Pages** (deploy from `main`, root) |
-| Build step | **None** |
+## Make the forms send
 
-**No build step** — every teammate edits and reloads; deploys with zero config. Nothing in the design requires a compiler.
+The contact form sends through FormSubmit (address set in `FORM_ENDPOINTS` at the top of `assets/js/site.js`). The job application checks what people type and shows a confirmation, but **sends nothing until you connect it**: create a form at formspree.io and paste its URL into `FORM_ENDPOINTS.application`.
 
----
+File uploads (the résumé field) need a paid Formspree plan. On the free plan, applications arrive without the attachment.
 
-## Dependencies (all CDN, no `package.json`)
+## Editing content
 
-Load in every page's `<head>`:
+Text, prices and hours are written directly in each page's HTML.
 
-- Bootstrap 5.3 CSS — `https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css`
-- Bootstrap Icons — `https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css`
-- Google Fonts — `https://fonts.googleapis.com/css2?family=FAMILY:wght@400;600;700&display=swap`
-- Project styles, **always last** — `../assets/css/styles.css`
+- **Hours** appear in the home page Visit section. The "Open today" box uses the `HOURS` table at the top of `assets/js/site.js`, so update that too when hours change.
+- **Menus and drinks** are in the menu and on tap pages. Replace `menus/the-library-menu.pdf` with a new PDF of the same name to update the downloads.
 
-Before `</body>`:
+## Things to check before launch
 
-- Bootstrap JS bundle — `https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js` (with `defer`)
-
-> **Use relative paths** (`../assets/...`) from `blu/` and `library/`. Root-absolute paths (`/assets/...`) 404 on GitHub Pages project sites.
-
----
-
-## Project Structure
-
-~~~text
-gl_dining_website/
-├── index.html             
-├── about.html
-├── events.html
-├── catering.html
-├── private-events.html
-├── careers.html
-├── contact.html
-├── privacy.html
-├── accessibility.html
-├── faq.html
-├── blu/
-│   ├── index.html         
-│   ├── menus.html
-│   ├── gallery.html
-│   └── events.html
-├── library/
-│   ├── index.html         
-│   ├── menus.html
-│   ├── gallery.html
-│   └── events.html
-├── assets/
-│   ├── css/
-│   │   └── styles.css
-│   ├── js/
-│   │   ├── main.js
-│   │   └── events-filter.js
-│   └── images/
-│       ├── blu/
-│       ├── library/
-│       └── shared/
-├── .nojekyll
-└── README.md
-~~~
-
-**Shared chrome** (header/nav/footer) is duplicated across pages. Copy the block
-exactly, change only `aria-current` / `.active`. Shared styles live in
-`styles.css` as classes (`.gld-btn`, `.venue-card`, `.menu-section`) — never
-inline styles.
-
----
-
-## Local Development
-
-1. `git clone https://github.com/kendall-cousins/gl_dining_website.git`
-2. `cd gl_dining_website`
-3. `python3 -m http.server 8000` → visit `http://localhost:8000`
-
-Or use the VS Code **Live Server** extension. Don't test via `file://` — maps, galleries, and mobile nav behave differently when served.
-
----
-
-## Deployment (GitHub Pages)
-
-**One-time setup** (owner: @kendall-cousins): Settings → Pages → Source: **Deploy from a branch** → Branch: **`main`**, Folder: **`/ (root)`**.
-
-**Deploy:** merge PR into `main` → Pages rebuilds in ~1 minute → hard-refresh live URL.
-
----
-
-## Git Workflow
-
-- **Never commit directly to `main`.** Branch: `feature/<area>-<desc>`, `fix/<area>-<desc>`, `content/<page>`.
-- Open a PR into `main`; have a teammate or bot reviewer review it; squash-merge.
-- `git pull --rebase origin main` before pushing.
-
----
-
-## Design System
-
-**Colors** (define as CSS custom properties in `styles.css`. No hardcoded hex in HTML):
-
-| Token | Use | Value |
-|-------|-----|-------|
-| `--gld-beige` | Group backgrounds | *TBD* |
-| `--blu-navy` | Blu accents | *TBD* |
-| `--library-burgundy` | Library accents | *TBD* |
-| `--library-brick` | Library secondary | *TBD* |
-
-**Typography:** one consistent font across all pages. Body ≥ 16px. Heading scale: h1 2.5rem → h2 2rem → h3 1.5rem.
-
-**Buttons:** boxy, **outlined**. No borderless buttons, no arrow chevrons. Visible `:focus-visible` outline.
-
-**Patterns:**
-- **Homepage order:** GL Dining intro → Blu & Library cards side by side (hours, address, menu button) → shared content.
-- Hours, phone, address visible **within 10 seconds** on every venue page.
-- Venue CTA = call + directions only.
-- Every background image needs a contrast scrim behind overlaid text.
-- Footer: no duplicated links, no unexpected external jumps.
-- **Empty states required.** No blank gaps (e.g., "no current openings").
-
----
-
-## Team & Responsibilities
-
-| Name | GitHub | Responsibilities |
-|------|--------|------------------|
-| Anna Zhang | [@azhang1025](https://github.com/azhang1025) | *TBD* |
-| Ari Vega | [@ari3vega](https://github.com/ari3vega) | *TBD* |
-| Cadence Walton | [@cadwalt](https://github.com/cadwalt) | *TBD* |
-| Pierce Ogle | [@pierceogle](https://github.com/pierceogle) | *TBD* |
-| Kendall Cousins | [@kendall-cousins](https://github.com/kendall-cousins) | Repo owner, Pages setup |
-
-*Fill in at next team meeting. Suggested split: group pages · Blu pages · Library pages · shared components + styles · content/images/QA.*
+- **Social links:** the Instagram and Facebook links in the footer point to the generic sites. Replace them with The Library's real pages.
+- **Hard-coded labels:** "Updated monthly · Nov 2026" on the on tap page is fixed text. The © year updates itself.
+- **Happy hour wording:** the home page and the menu/on tap pages describe happy hour differently. Make them consistent.
+- **Custom domain:** if you use a custom domain or a `username.github.io` repository, set `SITE_ROOT` to `"/"` in the small script at the top of `404.html`.
