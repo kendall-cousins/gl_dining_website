@@ -57,21 +57,46 @@ Before `</body>`:
 
 ## Project Structure
 
+~~~text
 gl_dining_website/
-├── index.html — Group landing
-├── about.html, events.html, catering.html
-├── private-events.html, careers.html, contact.html
-├── privacy.html, accessibility.html, faq.html
-├── blu/ — index.html, menus.html, gallery.html, events.html
-├── library/ — index.html, menus.html, gallery.html, events.html
+├── index.html             
+├── about.html
+├── events.html
+├── catering.html
+├── private-events.html
+├── careers.html
+├── contact.html
+├── privacy.html
+├── accessibility.html
+├── faq.html
+├── blu/
+│   ├── index.html         
+│   ├── menus.html
+│   ├── gallery.html
+│   └── events.html
+├── library/
+│   ├── index.html         
+│   ├── menus.html
+│   ├── gallery.html
+│   └── events.html
 ├── assets/
-│   ├── css/styles.css
-│   ├── js/main.js, js/events-filter.js
-│   └── images/blu, images/library, images/shared
+│   ├── css/
+│   │   └── styles.css
+│   ├── js/
+│   │   ├── main.js
+│   │   └── events-filter.js
+│   └── images/
+│       ├── blu/
+│       ├── library/
+│       └── shared/
 ├── .nojekyll
 └── README.md
+~~~
 
-**Shared chrome** (header/nav/footer) is duplicated across pages. Copy the block exactly, change only `aria-current` / `.active`. Shared styles live in `styles.css` as classes (`.gld-btn`, `.venue-card`, `.menu-section`) — never inline styles.
+**Shared chrome** (header/nav/footer) is duplicated across pages. Copy the block
+exactly, change only `aria-current` / `.active`. Shared styles live in
+`styles.css` as classes (`.gld-btn`, `.venue-card`, `.menu-section`) — never
+inline styles.
 
 ---
 
