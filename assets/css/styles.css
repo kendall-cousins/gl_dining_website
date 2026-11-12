@@ -2,7 +2,7 @@
 :root{
   --ink:#211c16; --ink2:#4a4239; --muted:#6e655a; --gold:#86662c; --gold2:#c9a45c; --gold3:#d9bb7c; --sand:#f1e8d8; --cream:#fbf8f2;
   --err:#a3302a; --ok:#2f6b47; --field:#8f8578;
-  --lib:#264621;
+  --lib:#264621; --maroon:#5c1a24; --maroon-tint:#f6eeeb;
   --px:max(64px, calc((100vw - 1312px) / 2)); --sec:96px; --gap:56px;
   --h1:64px; --h1r:52px; --h2:42px; --h3:32px; --card-pad:32px; --header-h:84px;
   --serif:'Libre Caslon Text',Georgia,serif; --sans:'Hanken Grotesk',system-ui,sans-serif;
@@ -415,6 +415,33 @@ legend{padding:0;margin-bottom:8px}
   .drow[aria-pressed="true"]{background:transparent}
   .drow[aria-pressed="true"] .dn{font-weight:500}
   .drow .db::after{content:none!important}
+}
+
+/* ===== Maroon accent (#5c1a24): green stays the main brand colour, maroon highlights ===== */
+/* navbar */
+.theme-lib .site-header{border-bottom:3px solid var(--maroon);box-shadow:0 3px 0 var(--gold2)}
+.theme-lib .mainnav a.nl:hover{color:var(--maroon);border-bottom-color:var(--maroon)}
+.theme-lib .mainnav a.nl[aria-current="page"]{color:var(--maroon);border-bottom-color:var(--maroon)}
+.theme-lib .cta-rest,.theme-lib .call-sm{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.theme-lib .cta-rest:hover,.theme-lib .call-sm:hover{color:#fff;filter:brightness(1.25)}
+.theme-lib .drawer a.dl::after{color:var(--maroon)}
+.theme-lib .drawer .dcta{background:var(--maroon)}
+.theme-lib .mbar a:not(.alt){background:var(--maroon)!important}
+/* other accents */
+.theme-lib .eyebrow,.theme-lib .daside .det{color:var(--maroon)}
+.theme-lib .lib-hero .copy .eyebrow{color:var(--gold3)}
+.theme-lib .badge{background:var(--maroon-tint);color:var(--maroon)}
+.theme-lib .crumb [aria-current]{color:var(--maroon)}
+.theme-lib .drow[aria-pressed="true"]{box-shadow:inset 3px 0 0 var(--maroon)}
+.theme-lib .drow[aria-pressed="true"] .mk::after{color:var(--maroon)}
+.theme-lib .daside{border-top:5px solid var(--maroon)}
+.theme-lib .dband{background:var(--maroon)}
+.theme-lib .dband .btn-gold2,.theme-lib .dband .btn-gold2:hover{color:var(--maroon)!important}
+.theme-lib .mhead{border-bottom-color:var(--maroon)}
+.theme-lib .chip[aria-current="true"]{background:var(--maroon);border-color:var(--maroon)}
+.theme-lib .site-footer{border-top:4px solid var(--maroon);box-shadow:inset 0 4px 0 var(--gold2)}
+@media (max-width: 820px){
+  .theme-lib .drow[aria-pressed="true"]{box-shadow:none}
 }
 
 /* call popup */
