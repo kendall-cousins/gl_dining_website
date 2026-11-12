@@ -118,15 +118,24 @@ var HOURS = {
   $$('[data-chips]').forEach(function (bar) {
     var chips = $$('.chip', bar);
     var secs = chips.map(function (c) { return document.getElementById(c.getAttribute('href').slice(1)); });
+    var sticky = bar.closest('.chipbar') || bar, lock = null;
+    function setChipsH() { document.documentElement.style.setProperty('--chips-h', sticky.offsetHeight + 'px'); }
+    setChipsH(); window.addEventListener('resize', setChipsH);
     function mark(k) {
       chips.forEach(function (c, j) { c.setAttribute('aria-current', String(j === k)); });
       var c = chips[k]; if (c) bar.scrollTo({ left: c.offsetLeft - bar.offsetLeft - 16, behavior: 'smooth' });
     }
     function onScroll() {
-      var top = (header ? header.offsetHeight : 0) + 120, k = 0;
+      if (lock) { clearTimeout(lock); lock = setTimeout(function () { lock = null; }, 150); return; } // ignore the jump a chip click causes
+      // a section counts as current once its top passes just below the sticky chip bar
+      var top = sticky.getBoundingClientRect().bottom + 40, k = 0;
       secs.forEach(function (s, j) { if (s && s.getBoundingClientRect().top <= top) k = j; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) k = secs.length - 1; // bottom of page = last section
       if (chips[k].getAttribute('aria-current') !== 'true') mark(k);
     }
+    chips.forEach(function (c, k) {
+      c.addEventListener('click', function () { mark(k); clearTimeout(lock); lock = setTimeout(function () { lock = null; }, 150); });
+    });
     window.addEventListener('scroll', onScroll, { passive: true });
   });
 
