@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GL Dining | Navigation Preview</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Move these rules to assets/css/styles.css when integrating the header. -->
+  <style>
+    .gld-navbar {
+      --gld-beige: #f7f1e7;
+      --gld-nav-ink: #222a35;
+      --bs-navbar-color: var(--gld-nav-ink);
+      --bs-navbar-hover-color: var(--gld-nav-ink);
+      --bs-navbar-active-color: var(--gld-nav-ink);
+      background-color: var(--gld-beige);
+      border-bottom: 1px solid #d8ccbd;
+    }
+
+    .gld-navbar .navbar-brand {
+      color: var(--gld-nav-ink);
+      font-family: Georgia, serif;
+      font-weight: 700;
+    }
+
+    .gld-navbar .nav-link:hover,
+    .gld-navbar .nav-link[aria-current="page"] {
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+
+    .gld-navbar :is(a, button):focus-visible,
+    .gld-skip-link:focus-visible {
+      outline: 2px solid #233d68;
+      outline-offset: 3px;
+    }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+  <a class="gld-skip-link visually-hidden-focusable d-inline-block px-3 py-2" href="#main-content">
+    Skip to main content
+  </a>
+
+  <!-- Copy this header across pages. Replace ./ with ../ in each href on Blu and Library pages.
+       Move active and aria-current="page" to the matching link, where applicable. -->
+  <header>
+    <nav class="gld-navbar navbar navbar-expand-md" aria-label="Main navigation">
+      <div class="container py-2">
+        <a class="navbar-brand" href="./index.html">GL Dining</a>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#gld-main-nav"
+                aria-controls="gld-main-nav" aria-expanded="false"
+                aria-label="Toggle main navigation">
+          <span class="navbar-toggler-icon" aria-hidden="true"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="gld-main-nav">
+          <ul class="navbar-nav ms-md-auto gap-md-3 pt-3 pt-md-0">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="./index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="./blu/index.html">Blu</a></li>
+            <li class="nav-item"><a class="nav-link" href="./library/index.html">The Library</a></li>
+            <li class="nav-item"><a class="nav-link" href="./events.html">Events</a></li>
+            <li class="nav-item"><a class="nav-link" href="./contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container py-5" tabindex="-1">
+    <h1>GL Dining</h1>
+    <p>Explore Blu and The Library.</p>
+  </main>
+</body>
+</html>
