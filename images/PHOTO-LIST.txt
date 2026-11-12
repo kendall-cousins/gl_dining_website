@@ -1,0 +1,14 @@
+Add photos to this folder using these exact file names (JPG). Any photo that is missing shows a labelled placeholder instead.
+Recommended: landscape, at least 1600px wide for heroes, 1000px for cards. Keep each file under ~400 KB.
+
+library-logo.jpg          (in place) The Library sign: home page hero and browser-tab icon
+library-logo-badge.jpg    (in place) cropped sign: header logo on every page
+lib-fav1.jpg              bread bowl
+lib-fav2.jpg              pizza
+lib-fav3.jpg              burger
+lib-flight.jpg            beer flight
+lib-g1.jpg                Interior
+lib-g2.jpg                Sinatra table
+lib-g3.jpg                Patio
+lib-g4.jpg                Food
+lib-drink-feature.jpg     featured pour
