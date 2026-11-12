@@ -110,7 +110,6 @@ var HOURS = {
           var link = $('[data-f="url"]', aside), url = r.getAttribute('data-url');
           if (link) { link.hidden = !url; if (url) link.href = url; } // no brewer (e.g. Random Rotator) hides the button
         }
-        }
       });
     });
   });
