@@ -101,6 +101,15 @@ var HOURS = {
           $('[data-f="name"]', aside).textContent = r.getAttribute('data-name');
           $('[data-f="detail"]', aside).textContent = r.getAttribute('data-detail');
           $('[data-f="price"]', aside).textContent = r.getAttribute('data-price');
+          var src = r.getAttribute('data-img'), box = $('.photo', aside);
+          if (src && box) { // swap the featured photo (img is re-created if an earlier one failed to load)
+            var img = $('img', box);
+            if (!img) { img = document.createElement('img'); img.onerror = function () { this.remove(); }; box.appendChild(img); }
+            img.src = src; img.alt = r.getAttribute('data-name');
+          }
+          var link = $('[data-f="url"]', aside), url = r.getAttribute('data-url');
+          if (link) { link.hidden = !url; if (url) link.href = url; } // no brewer (e.g. Random Rotator) hides the button
+        }
         }
       });
     });
