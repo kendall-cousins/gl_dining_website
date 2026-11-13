@@ -6,8 +6,8 @@
    While an endpoint is empty, the form validates and shows its success message but sends nothing. */
 var FORM_ENDPOINTS = {
   newsletter: '',
-  contact: 'https://formsubmit.co/ajax/kendall.e.cousins-1@ou.edu', // emails each message via FormSubmit
-  application: ''
+  contact: 'https://formsubmit.co/ajax/kendall.cousins.05@gmail.com', // emails each message via FormSubmit
+  application: 'https://formsubmit.co/ajax/kendall.cousins.05@gmail.com' // emails each application (with résumé) via FormSubmit
 };
 
 /* Opening hours, Sunday..Saturday: [open hour, close hour] in 24h; 26 = 2am the next day. */
@@ -71,6 +71,38 @@ var HOURS = {
     function show(n) { i = n; slides.forEach(function (s, k) { s.classList.toggle('on', k === n); }); dots.forEach(function (d, k) { d.setAttribute('aria-current', String(k === n)); }); }
     dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); clearInterval(timer); }); });
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function () { show((i + 1) % slides.length); }, 5000);
+  });
+
+  /* "Inside The Library" photo carousel: advances on its own every few seconds and loops.
+     The arrows are a manual override; using them (or touching/hovering the photos) pauses autoplay briefly. */
+  $$('[data-slider]').forEach(function (track) {
+    var sec = track.closest('section'), slides = $$('.slide', track);
+    var prev = $('[data-slider-prev]', sec), next = $('[data-slider-next]', sec), count = $('[data-slider-count]', sec);
+    var DELAY = 2500, RESUME = 6000, timer = null, resumeT = null, hovering = false;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function step() { return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; }
+    function max() { return track.scrollWidth - track.clientWidth - 2; }
+    function update() {
+      var i = Math.round(track.scrollLeft / step());
+      if (track.scrollLeft >= max()) i = slides.length - 1; // last "page" counts as the last photo
+      if (count) count.textContent = (Math.min(i, slides.length - 1) + 1) + ' / ' + slides.length;
+    }
+    function go(dir) { // wraps around at either end
+      if (dir > 0 && track.scrollLeft >= max()) track.scrollTo({ left: 0, behavior: 'smooth' });
+      else if (dir < 0 && track.scrollLeft <= 2) track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
+      else track.scrollBy({ left: dir * step(), behavior: 'smooth' });
+    }
+    function play() { if (still || timer) return; timer = setInterval(function () { if (!hovering && !document.hidden) go(1); }, DELAY); }
+    function pause() { clearInterval(timer); timer = null; clearTimeout(resumeT); resumeT = setTimeout(play, RESUME); }
+    if (prev) prev.addEventListener('click', function () { pause(); go(-1); });
+    if (next) next.addEventListener('click', function () { pause(); go(1); });
+    track.addEventListener('mouseenter', function () { hovering = true; });
+    track.addEventListener('mouseleave', function () { hovering = false; });
+    track.addEventListener('touchstart', pause, { passive: true });
+    track.addEventListener('focusin', pause);
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update(); play();
   });
 
   /* drinks: tabs + selectable rows */
@@ -155,8 +187,15 @@ var HOURS = {
       ? { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'application/json', Accept: 'application/json' } }
       : { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } };
     return fetch(url, opts)
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.success !== false && j.success !== 'false'; }); })
-      .catch(function () { return false; });
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
+        var ok = r.ok && j.success !== false && j.success !== 'false';
+        if (!ok && window.console) console.warn('[The Library] ' + kind + ' form not sent (HTTP ' + r.status + '): ' + (j.message || 'no reason given'));
+        return ok;
+      }); })
+      .catch(function (err) {
+        if (window.console) console.warn('[The Library] ' + kind + ' form could not reach the server' + (location.protocol === 'file:' ? ': the page is open as a local file. Serve it from a web server (e.g. VS Code Live Server) instead.' : ': ' + err));
+        return false;
+      });
   }
   function done(form, values) {
     var wrap = form.parentNode, ok = $('[role="status"]', wrap);
