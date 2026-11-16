@@ -14,7 +14,7 @@ Plain HTML, CSS and JavaScript. No build step, no frameworks. Every page works o
 | Careers (job application) | `careers/index.html` |
 | Not found | `404.html` |
 
-Shared files: `assets/css/styles.css` (all styling) and `assets/js/site.js` (mobile menu, drink tabs, menu section bar, form checks, today's hours).
+Shared files: `assets/css/styles.css` (all styling), `assets/js/drinks.js` (the drinks list) and `assets/js/site.js` (mobile menu, drink tabs, menu section bar, form checks, today's hours).
 The menu PDF used by the Download PDF buttons is in `menus/`.
 
 Old links to `index.html#visit`, `#contact` and `#apply` automatically forward to the new pages.
@@ -37,11 +37,12 @@ Send a test application with a résumé attached and check that the file arrives
 
 ## Editing content
 
-Text, prices and hours are written directly in each page's HTML.
+Text, food prices and hours are written directly in each page's HTML. Drinks are the exception: they live in `assets/js/drinks.js`.
 
 - **Hours** appear on the Visit page. The "Open today" box uses the `HOURS` table at the top of `assets/js/site.js`, so update that too when hours change.
-- **Food** is on the menu page. **Drinks** are only on the on tap page (the menu's Drinks section just links there). Replace `menus/the-library-menu.pdf` with a new PDF of the same name to update the downloads.
-- **Tap count:** the home page says how many beers are on tap in three places (page description, hero text, and the "on tap" heading). Keep it equal to the Drafts count on the on tap page.
+- **Food** is on the menu page.
+- **Drinks** are all in `assets/js/drinks.js`, one line per drink (instructions are at the top of that file). Adding, removing or reordering a line updates the on tap page, its tab counts and the beer flight list, plus the "beers on tap" count on the home page. The menu's Drinks section just links to the on tap page.
+- Replace `menus/the-library-menu.pdf` with a new PDF of the same name to update the downloads.
 
 ## Things to check before launch
 

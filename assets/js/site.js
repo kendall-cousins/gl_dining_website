@@ -110,6 +110,34 @@ var HOURS = {
     update(); play();
   });
 
+  /* drinks: build the lists, counts and flight list from DRINKS (assets/js/drinks.js) */
+  var DRINK_LISTS = window.DRINKS || {};
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  $$('[data-drinks]').forEach(function (spot) {
+    var list = DRINK_LISTS[spot.getAttribute('data-drinks')] || [], root = spot.getAttribute('data-root') || '';
+    list.forEach(function (d, i) {
+      var detail = [d.note, d.style].filter(Boolean).join(' · ');
+      var b = el('button', 'drow'); b.type = 'button';
+      b.setAttribute('aria-pressed', String(i === 0));
+      b.setAttribute('data-name', d.name); b.setAttribute('data-detail', detail); b.setAttribute('data-price', d.price || '');
+      if (d.img) b.setAttribute('data-img', root + d.img);
+      if (d.url) b.setAttribute('data-url', d.url);
+      var t = el('span'); t.appendChild(el('span', 'dn', d.name));
+      if (d.note) t.appendChild(el('span', 'dm d-only', d.note));
+      if (detail) t.appendChild(el('span', 'dm m-only', detail));
+      b.appendChild(t); b.appendChild(el('span', 'da', d.style || '')); b.appendChild(el('span', 'db', d.price || '')); b.appendChild(el('span', 'mk'));
+      spot.parentNode.insertBefore(b, spot);
+    });
+    spot.parentNode.removeChild(spot);
+  });
+  $$('[data-drink-count]').forEach(function (n) { var list = DRINK_LISTS[n.getAttribute('data-drink-count')]; if (list) n.textContent = list.length; });
+  $$('[data-flights]').forEach(function (p) {
+    var names = (DRINK_LISTS.drafts || []).filter(function (d) { return d.flight; }).map(function (d) { return d.name; });
+    if (!names.length) { p.hidden = true; return; }
+    var last = names.pop();
+    p.textContent = 'MIO (Made in Oklahoma) beer flights: pick any 4 of ' + (names.length ? names.join(', ') + ' or ' : '') + last + '. Price will vary slightly.';
+  });
+
   /* drinks: tabs + selectable rows */
   $$('[data-tabs]').forEach(function (list) {
     var tabs = $$('[role="tab"]', list);
@@ -127,6 +155,20 @@ var HOURS = {
   $$('.dpanel').forEach(function (panel) {
     var rows = $$('.drow', panel), aside = $('.daside', panel);
     var mobile = window.matchMedia('(max-width: 820px)');
+    function feature(r) { // show a drink in the photo panel beside the list
+      $('[data-f="name"]', aside).textContent = r.getAttribute('data-name');
+      $('[data-f="detail"]', aside).textContent = r.getAttribute('data-detail');
+      $('[data-f="price"]', aside).textContent = r.getAttribute('data-price');
+      var src = r.getAttribute('data-img'), box = $('.photo', aside);
+      if (src && box) { // swap the featured photo (img is re-created if an earlier one failed to load)
+        var img = $('img', box);
+        if (!img) { img = document.createElement('img'); img.onerror = function () { this.remove(); }; box.appendChild(img); }
+        img.src = src; img.alt = r.getAttribute('data-name');
+      }
+      var link = $('[data-f="url"]', aside), url = r.getAttribute('data-url');
+      if (link) { link.hidden = !url; if (url) link.href = url; } // no brewer (e.g. Random Rotator) hides the button
+    }
+    var first = $('.drow[aria-pressed="true"]', panel); if (aside && first) feature(first);
     rows.forEach(function (r) {
       r.addEventListener('click', function () {
         var wasOn = r.getAttribute('aria-pressed') === 'true';
@@ -134,19 +176,7 @@ var HOURS = {
         if (mobile.matches && wasOn) return; // tap again to collapse on phones
         r.setAttribute('aria-pressed', 'true');
         var det = r.nextElementSibling; if (det && det.classList.contains('dinline')) det.classList.add('open');
-        if (aside) {
-          $('[data-f="name"]', aside).textContent = r.getAttribute('data-name');
-          $('[data-f="detail"]', aside).textContent = r.getAttribute('data-detail');
-          $('[data-f="price"]', aside).textContent = r.getAttribute('data-price');
-          var src = r.getAttribute('data-img'), box = $('.photo', aside);
-          if (src && box) { // swap the featured photo (img is re-created if an earlier one failed to load)
-            var img = $('img', box);
-            if (!img) { img = document.createElement('img'); img.onerror = function () { this.remove(); }; box.appendChild(img); }
-            img.src = src; img.alt = r.getAttribute('data-name');
-          }
-          var link = $('[data-f="url"]', aside), url = r.getAttribute('data-url');
-          if (link) { link.hidden = !url; if (url) link.href = url; } // no brewer (e.g. Random Rotator) hides the button
-        }
+        if (aside) feature(r);
       });
     });
   });
