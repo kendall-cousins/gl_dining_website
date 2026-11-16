@@ -10,16 +10,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
+<script>/* old links like index.html#apply now go to their own pages */var moved={"#visit":"visit/index.html","#contact":"contact/index.html","#apply":"careers/index.html"}[location.hash];if(moved)location.replace(moved);</script>
 </head>
 <body class="theme-lib">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header" data-header>
   <div class="navrow">
     <a class="logo" href="index.html" aria-label="The Library home"><img class="logo-img" src="images/library-logo-badge.jpg" alt="The Library Bar &amp; Grill" width="993" height="399"></a>
-    <nav class="mainnav" aria-label="Main"><a class="nl" href="menu/index.html">Menu</a><a class="nl" href="on-tap/index.html">On tap</a><a class="nl" href="index.html#visit">Visit</a><a class="nl" href="index.html#contact">Contact</a><a class="nl" href="index.html#apply">Careers</a><a class="cta cta-rest" href="tel:+14053667465">Call (405) 366-7465</a></nav>
+    <nav class="mainnav" aria-label="Main"><a class="nl" href="menu/index.html">Menu</a><a class="nl" href="on-tap/index.html">On tap</a><a class="nl" href="visit/index.html">Visit</a><a class="nl" href="contact/index.html">Contact</a><a class="nl" href="careers/index.html">Careers</a><a class="cta cta-rest" href="tel:+14053667465">Call (405) 366-7465</a></nav>
     <div class="mobile-actions"><a class="call-sm" href="tel:+14053667465">Call</a><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button></div>
   </div>
-  <nav class="drawer" id="drawer" aria-label="Mobile"><a class="dl" href="menu/index.html">Menu</a><a class="dl" href="on-tap/index.html">On tap</a><a class="dl" href="index.html#visit">Visit</a><a class="dl" href="index.html#contact">Contact</a><a class="dl" href="index.html#apply">Careers</a><a class="dcta" href="tel:+14053667465">Call (405) 366-7465</a></nav>
+  <nav class="drawer" id="drawer" aria-label="Mobile"><a class="dl" href="menu/index.html">Menu</a><a class="dl" href="on-tap/index.html">On tap</a><a class="dl" href="visit/index.html">Visit</a><a class="dl" href="contact/index.html">Contact</a><a class="dl" href="careers/index.html">Careers</a><a class="dcta" href="tel:+14053667465">Call (405) 366-7465</a></nav>
 </header>
 <main id="main">
 <section class="lib-hero">
@@ -28,7 +29,7 @@
       <h1 class="h1r">Norman's neighborhood clubhouse.</h1>
       <p class="lead">A 1920s former home and fraternity dining hall, now pub classics, 35 beers on tap and a patio on Boyd Street.</p>
       <blockquote>“One of America's 10 best college town bars.” <cite>Esquire</cite></blockquote>
-      <div class="btn-row stackm" style="margin-top:4px"><a class="btn btn-goldfill" href="menu/index.html">View menu</a><a class="btn btn-white" href="#visit">Hours &amp; directions</a></div>
+      <div class="btn-row stackm" style="margin-top:4px"><a class="btn btn-goldfill" href="menu/index.html">View menu</a><a class="btn btn-white" href="visit/index.html">Hours &amp; directions</a></div>
     </div>
     <div class="photo lib-outside"><img src="images/media/interior/library-outside.jpg" alt="The Library's brick patio and front entrance on Boyd Street, with the maroon Library sign under a green awning" width="1200" height="1200"></div>
   </section>
@@ -80,82 +81,12 @@
       <div class="photo slide" role="group" aria-roledescription="slide"><img src="images/media/interior/library-outside.jpg" alt="The brick patio and front entrance under the green awning" loading="lazy"></div>
     </div>
   </section>
-  <section id="visit" class="visit">
-    <div class="map" style="order:2"><iframe title="Map of The Library, 607 W Boyd St" src="https://www.google.com/maps?q=607%20W%20Boyd%20St%2C%20Norman%2C%20OK%2073069&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-    <div class="visit-info">
-      <h2 class="h2">Visit The Library</h2>
-      <div><div class="label">Address</div><div class="pre">607 W Boyd St
-Norman, OK 73069</div></div>
-      <div><div class="label">Hours</div><div class="pre">Mon–Thu 11am–12am
-Fri 11am–2am
-Sat 10am–2am
-Sun 10am–12am</div></div>
-      <div><div class="label">Call</div><a href="tel:+14053667465" style="font-weight:600">(405) 366-7465</a></div>
-      <div><div class="label">Parking</div>Lot next door</div>
-      <div class="btn-row"><a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&query=607+W+Boyd+St+Norman+OK" target="_blank" rel="noopener">Get directions ↗</a><a class="btn btn-ghost" href="tel:+14053667465">Call The Library</a></div>
-    </div>
-  </section>
-
-  <section id="contact" class="sec gside" style="background:var(--tint)">
-    <div class="stack" style="gap:16px">
-      <div class="eyebrow">Contact</div>
-      <h2 class="h2">Send us a message</h2>
-      <p class="body">Questions, feedback, private parties or press. Reservations and to-go orders are by phone only: <a href="tel:+14053667465" style="font-weight:600;color:var(--lib)">(405) 366-7465</a>.</p>
-      <p class="small">To apply for a job, use the <a href="#apply">application</a> below.</p>
-    </div>
-    <div class="form-card">
-      <form data-form="contact" novalidate class="fgrid">
-        <input type="hidden" name="for" value="The Library">
-        <div class="field"><label for="c-first">First name</label><input class="input" id="c-first" name="first" type="text" autocomplete="given-name" inputmode="text"><span class="err" id="c-first-err" role="alert"></span></div><div class="field"><label for="c-last">Last name</label><input class="input" id="c-last" name="last" type="text" autocomplete="family-name" inputmode="text"><span class="err" id="c-last-err" role="alert"></span></div><div class="field"><label for="c-email">Email</label><input class="input" id="c-email" name="email" type="email" autocomplete="email" inputmode="email"><span class="err" id="c-email-err" role="alert"></span></div><div class="field"><label for="c-phone">Phone<span class="opt"> (optional)</span></label><input class="input" id="c-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"><span class="err" id="c-phone-err" role="alert"></span></div>
-        <fieldset class="full"><legend class="legend-t">Topic</legend><div class="pills"><label><input type="radio" name="topic" value="General" checked><span>General</span></label><label><input type="radio" name="topic" value="Private event"><span>Private event</span></label><label><input type="radio" name="topic" value="Feedback"><span>Feedback</span></label><label><input type="radio" name="topic" value="Press"><span>Press</span></label></div></fieldset>
-        <div class="field full"><div style="display:flex;justify-content:space-between"><label for="c-msg">Message</label><span class="small" style="font-size:13px" data-count>0 / 1000</span></div><textarea class="textarea" id="c-msg" name="message" rows="6" maxlength="1000"></textarea><span class="err" id="c-msg-err" role="alert"></span></div>
-        <div class="form-foot full"><span class="small">For reservations, please call.</span><button type="submit" class="btn btn-dark">Send message</button></div>
-      </form>
-      <div class="success" role="status" hidden><span class="ck">✓</span><h3>Message sent. Thanks, <span data-echo="first"></span>.</h3><p class="body">We'll reply to <span data-echo="email"></span>. For anything urgent, please call The Library.</p><button type="button" class="linkbtn" data-reset>Send another message</button></div>
-    </div>
-  </section>
-
-  <section id="apply" class="sec gside">
-    <div class="stack" style="gap:20px">
-      <div class="eyebrow">Careers</div>
-      <h2 class="h2">Work at The Library</h2>
-      <p class="body">Servers, bartenders, hosts and kitchen staff. John Howell started as a bartender working his way through school and became a partner.</p>
-      <ol class="steps" data-steps><li class="cur" aria-current="step"><span>1</span>About you</li><li><span>2</span>Position &amp; availability</li><li><span>3</span>Experience &amp; résumé</li><li><span>4</span>Review &amp; submit</li></ol>
-      <p class="small">Applications go to The Library's hiring inbox. You'll get a confirmation email.</p>
-    </div>
-    <div class="form-card">
-      <form data-form="application" novalidate class="stack" style="gap:24px" enctype="multipart/form-data">
-        <input type="hidden" name="restaurant" value="The Library">
-        <input type="hidden" name="_subject" value="Job application: The Library">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <div class="stepbar"><div class="bars"><i class="on"></i><i></i><i></i><i></i></div><b data-steplabel>Step 1 of 4 · About you</b></div>
-        <div class="astep" data-step="0">
-          <div class="fgrid"><div class="field"><label for="app-first">First name</label><input class="input" id="app-first" name="first" type="text" autocomplete="given-name" inputmode="text"><span class="err" id="app-first-err" role="alert"></span></div><div class="field"><label for="app-last">Last name</label><input class="input" id="app-last" name="last" type="text" autocomplete="family-name" inputmode="text"><span class="err" id="app-last-err" role="alert"></span></div><div class="field"><label for="app-email">Email</label><input class="input" id="app-email" name="email" type="email" autocomplete="email" inputmode="email"><span class="err" id="app-email-err" role="alert"></span></div><div class="field"><label for="app-phone">Phone</label><input class="input" id="app-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"><span class="err" id="app-phone-err" role="alert"></span></div></div>
-        </div>
-        <div class="astep stack" data-step="1" style="gap:24px" hidden>
-          <div class="field"><label for="app-role">Position</label><select class="select" id="app-role" name="position" style="max-width:360px"><option value="">Choose a position</option><option value="Server">Server</option><option value="Bartender">Bartender</option><option value="Line cook">Line cook</option><option value="Host">Host</option><option value="Dishwasher">Dishwasher</option></select><span class="err" data-err="position" role="alert"></span></div>
-          <fieldset><legend class="legend-t">Days you can work</legend><div class="pills sm"><label><input type="checkbox" name="days" value="Mon"><span>Mon</span></label><label><input type="checkbox" name="days" value="Tue"><span>Tue</span></label><label><input type="checkbox" name="days" value="Wed"><span>Wed</span></label><label><input type="checkbox" name="days" value="Thu"><span>Thu</span></label><label><input type="checkbox" name="days" value="Fri"><span>Fri</span></label><label><input type="checkbox" name="days" value="Sat"><span>Sat</span></label><label><input type="checkbox" name="days" value="Sun"><span>Sun</span></label></div><span class="err" data-err="days" role="alert"></span></fieldset>
-          <fieldset><legend class="legend-t">Age (bar roles are 21+)</legend><div class="pills"><label><input type="radio" name="age" value="Under 18"><span>Under 18</span></label><label><input type="radio" name="age" value="18–20"><span>18–20</span></label><label><input type="radio" name="age" value="21+"><span>21+</span></label></div><span class="err" data-err="age" role="alert"></span></fieldset>
-        </div>
-        <div class="astep stack" data-step="2" style="gap:24px" hidden>
-          <div class="field"><label for="app-exp">Restaurant experience <span class="opt">(optional)</span></label><textarea class="textarea" id="app-exp" name="experience" rows="5" placeholder="Where you've worked, what you did, and for how long."></textarea></div>
-          <div class="field"><span class="legend-t">Résumé <span class="opt">(optional · PDF or Word, 5 MB max)</span></span>
-            <label class="file" style="position:relative"><input type="file" name="resume" accept=".pdf,.doc,.docx" data-resume><span data-resume-label>Drop a file here or <u style="color:var(--gold);font-weight:600">browse</u></span></label>
-            <span class="err" data-err="resume" role="alert"></span></div>
-        </div>
-        <div class="astep" data-step="3" hidden><dl class="review" data-review></dl></div>
-        <div class="form-foot"><button type="button" class="backbtn" data-back hidden>← Back</button><span style="flex:1"></span><button type="submit" class="btn btn-dark" data-next>Continue</button></div>
-      </form>
-      <div class="success" role="status" hidden><span class="ck">✓</span><h3>Thanks, <span data-echo="first"></span>. Your application is in.</h3><p class="body">We sent a confirmation email. A manager will reach out if your availability is a fit.</p><button type="button" class="linkbtn" data-reset>Start another application</button></div>
-    </div>
-  </section>
 </main>
 <footer class="site-footer">
   <div class="fcols">
     <div class="fcol"><a class="flogo" href="index.html">THE LIBRARY</a><p style="color:#cbbfa9;max-width:280px">Bar &amp; grill. Norman's English-style meeting house since 1997.</p></div>
     <div class="fcol"><div class="k">Eat &amp; drink</div><a href="menu/index.html">Menu</a><a href="on-tap/index.html">On tap</a><a href="menus/the-library-menu.pdf" target="_blank" rel="noopener">Menu PDF</a></div>
-    <div class="fcol"><div class="k">Get in touch</div><a href="index.html#visit">Hours &amp; directions</a><a href="index.html#contact">Contact</a><a href="index.html#apply">Careers</a></div>
+    <div class="fcol"><div class="k">Get in touch</div><a href="visit/index.html">Hours &amp; directions</a><a href="contact/index.html">Contact</a><a href="careers/index.html">Careers</a></div>
     <div class="fcol"><div class="k">Visit</div><div>607 W Boyd St<br>Norman, OK 73069<br><a href="tel:+14053667465">(405) 366-7465</a></div></div>
   </div>
   <div class="fbottom"><span>© <span data-year>2026</span> The Library Bar &amp; Grill · Norman, OK</span><span style="display:flex;gap:20px"><a href="https://www.instagram.com/thelibrarybarandgrillnorman/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/LibraryOK/" target="_blank" rel="noopener">Facebook</a></span></div>

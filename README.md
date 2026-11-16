@@ -2,15 +2,16 @@
 
 Plain HTML, CSS and JavaScript. No build step, no frameworks. Every page works on GitHub Pages and also opens straight from your computer.
 
-Contact and Careers are sections on the home page (`#contact` and `#apply`).
-
 ## Pages
 
 | Page | File |
 |---|---|
-| Home (The Library), including Visit, Contact (`#contact`) and Careers application (`#apply`) | `index.html` |
+| Home (The Library) | `index.html` |
 | Menu | `menu/index.html` |
 | On tap | `on-tap/index.html` |
+| Visit (hours, map, parking) | `visit/index.html` |
+| Contact form | `contact/index.html` |
+| Careers (job application) | `careers/index.html` |
 | Not found | `404.html` |
 
 Shared files: `assets/css/styles.css` (all styling) and `assets/js/site.js` (mobile menu, drink tabs, menu section bar, form checks, today's hours).
@@ -32,11 +33,13 @@ The contact form sends through FormSubmit (address set in `FORM_ENDPOINTS` at th
 
 File uploads (the résumé field) need a paid Formspree plan. On the free plan, applications arrive without the attachment.
 
+Old links to `index.html#visit`, `#contact` and `#apply` automatically forward to the new pages.
+
 ## Editing content
 
 Text, prices and hours are written directly in each page's HTML.
 
-- **Hours** appear in the home page Visit section. The "Open today" box uses the `HOURS` table at the top of `assets/js/site.js`, so update that too when hours change.
+- **Hours** appear on the Visit page. The "Open today" box uses the `HOURS` table at the top of `assets/js/site.js`, so update that too when hours change.
 - **Menus and drinks** are in the menu and on tap pages. Replace `menus/the-library-menu.pdf` with a new PDF of the same name to update the downloads.
 
 ## Things to check before launch
