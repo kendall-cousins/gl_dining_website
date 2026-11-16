@@ -1,5 +1,5 @@
 /* The Library's drinks list. This is the ONLY place to edit drinks.
-   It fills the On tap page (lists, tab counts, the beer flight list) and the "beers on tap" count on the home page.
+   It fills the On Tap page (lists, tab counts, the beer flight list) and the "beers on tap" count on the home page.
 
    Each drink is one line:
      name    what the drink is called

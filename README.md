@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript. No build step, no frameworks. Every page works o
 |---|---|
 | Home (The Library) | `index.html` |
 | Menu | `menu/index.html` |
-| On tap | `on-tap/index.html` |
+| On Tap | `on-tap/index.html` |
 | Visit (hours, map, parking) | `visit/index.html` |
 | Contact form | `contact/index.html` |
 | Careers (job application) | `careers/index.html` |

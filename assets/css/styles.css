@@ -473,58 +473,18 @@ legend{padding:0;margin-bottom:8px}
 @media (prefers-reduced-motion: reduce){.slider{scroll-behavior:auto}}
 
 /* call popup */
-/* ===== Nav as books on a shelf (desktop only; .mainnav is hidden on mobile) ===== */
-.theme-lib .navrow .logo{align-self:center}
-.theme-lib .mainnav{
-  align-self:stretch;          /* nav fills header height so books can sit on the bottom */
-  align-items:flex-end;
-  gap:6px;
-  position:relative;
-  padding-bottom:12px;
-}
-/* the shelf */
-.theme-lib .mainnav::after{
-  content:"";
-  position:absolute;
-  left:-12px; right:-12px; bottom:4px;
-  height:9px;
-  background:#6b4526;
-  border-top:2px solid #8a5d36;
-  box-shadow:0 2px 0 rgba(0,0,0,.35);
-}
-/* each book */
-.theme-lib .mainnav a.nl{
-  position:relative;
-  display:flex; align-items:center;
-  padding:0 16px;
-  margin-bottom:9px;           /* sits on top of the shelf */
-  border:0;
-  border-radius:3px 3px 0 0;
-  font:500 14px/1 var(--serif);
-  letter-spacing:.05em;
-  color:#f1ece0;
-  box-shadow:inset 3px 0 0 rgba(255,255,255,.15), inset -3px 0 0 rgba(0,0,0,.3);
-  transition:transform .18s ease;
-}
-/* gold bands on the spine */
-.theme-lib .mainnav a.nl::before,
-.theme-lib .mainnav a.nl::after{
-  content:""; position:absolute; left:0; right:0; height:2px;
-  background:var(--gold2); opacity:.85;
-}
-.theme-lib .mainnav a.nl::before{top:7px}
-.theme-lib .mainnav a.nl::after{bottom:7px}
-
-/* colors and heights, in your brand palette */
-.theme-lib .mainnav a.nl:nth-of-type(1){height:54px;background:var(--maroon)}
-.theme-lib .mainnav a.nl:nth-of-type(2){height:46px;background:#3f6b39}
-.theme-lib .mainnav a.nl:nth-of-type(3){height:58px;background:var(--gold)}
-.theme-lib .mainnav a.nl:nth-of-type(4){height:50px;background:#2e241a}
-.theme-lib .mainnav a.nl:nth-of-type(5){height:44px;background:#7a3b2e}
-
-/* hover: slide the book out; current page sits slightly raised */
-.theme-lib .mainnav a.nl:hover{transform:translateY(-9px) rotate(-3deg);color:#fff}
-.theme-lib .mainnav a.nl[aria-current="page"]{transform:translateY(-6px);font-weight:700;color:#fff}
-
-/* keep the Call button centered and spaced away from the shelf */
-.theme-lib .mainnav .cta{align-self:center;margin:0 0 6px 20px}
+/* ===== Main nav (desktop; .mainnav is hidden on mobile) =====
+   Small uppercase sans links (same style as the site's labels); a gold underline marks hover and the current page. */
+.theme-lib .mainnav{align-self:stretch;align-items:center;gap:30px}
+.theme-lib .mainnav a.nl{position:relative;align-self:stretch;display:flex;align-items:center;padding:0;border:0;
+  font:600 12.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#d5ddcf;text-decoration:none;transition:color .15s ease}
+.theme-lib .mainnav a.nl:hover,.theme-lib .mainnav a.nl[aria-current="page"]{color:#fff}
+.theme-lib .mainnav a.nl::after{content:"";position:absolute;left:0;right:.14em;bottom:calc(50% - 15px);height:2px;background:var(--gold2);
+  transform:scaleX(0);transition:transform .15s ease}
+.theme-lib .mainnav a.nl:hover::after,.theme-lib .mainnav a.nl[aria-current="page"]::after{transform:scaleX(1)}
+.theme-lib .mainnav .cta{gap:.3em;height:42px;min-height:0;padding:0 18px;margin-left:10px;border:0;background:var(--gold2);color:#1a3016;
+  font:600 12.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;transition:background-color .15s ease}
+.theme-lib .mainnav .cta:hover{background:var(--gold3);color:#1a3016;filter:none}
+@media (max-width: 1180px){.theme-lib .mainnav .cta-num{display:none}} /* just "Call" when space is tight */
+@media (max-width: 1000px){.theme-lib .mainnav{gap:20px}}
+.drawer a.dl[aria-current="page"]{font-weight:700}
