@@ -41,6 +41,5 @@ Text, prices and hours are written directly in each page's HTML.
 
 ## Things to check before launch
 
-- **Hard-coded labels:** "Updated monthly · Nov 2026" on the on tap page is fixed text. The © year updates itself.
 - **Happy hour wording:** the home page and the menu/on tap pages describe happy hour differently. Make them consistent.
 - **Custom domain:** if you use a custom domain or a `username.github.io` repository, set `SITE_ROOT` to `"/"` in the small script at the top of `404.html`.

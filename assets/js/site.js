@@ -55,6 +55,11 @@ var HOURS = {
   /* footer year */
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
+  /* current month on the on tap "Updated monthly" badge, e.g. "Nov 2026" */
+  $$('[data-month-year]').forEach(function (el) {
+    el.textContent = new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  });
+
   /* "Open today" hours (Norman, OK time) */
   function fmt(h) { h = h % 24; return h === 0 ? '12am' : h === 12 ? '12pm' : h < 12 ? h + 'am' : (h - 12) + 'pm'; }
   $$('[data-today]').forEach(function (el) {
