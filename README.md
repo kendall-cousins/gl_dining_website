@@ -2,6 +2,8 @@
 
 Plain HTML, CSS and JavaScript. No build step, no frameworks. Every page works on GitHub Pages and also opens straight from your computer.
 
+Design standards (colours, buttons, hover effects, type, conventions) are in [DESIGN.md](DESIGN.md).
+
 ## Pages
 
 | Page | File |

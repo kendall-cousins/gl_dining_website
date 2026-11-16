@@ -488,3 +488,169 @@ legend{padding:0;margin-bottom:8px}
 @media (max-width: 1180px){.theme-lib .mainnav .cta-num{display:none}} /* just "Call" when space is tight */
 @media (max-width: 1000px){.theme-lib .mainnav{gap:20px}}
 .drawer a.dl[aria-current="page"]{font-weight:700}
+
+/* ================================================================
+   DARK THEME: warm dark-brown textured background, oxblood header and footer,
+   green feature panels and selected states, gold buttons and details. See DESIGN.md.
+   It overrides the original light styles above. To go back to the light site, delete
+   everything from here to the end and point the pages back to images/library-logo-badge.jpg.
+   ================================================================ */
+.theme-lib{
+  color-scheme:dark;
+  --bg:#211b16; --surface:#2a231d; --surface2:#332a22; --line:#463b31;
+  --ink:#efe6d6; --ink2:#d2c7b4; --muted:#a69a88; --field:#6f6455;
+  --ox:#7c2331; --maroon:#7c2331; --maroon-tint:#3a1a20;
+  --dark:var(--ox); --btn:var(--ox); --tint:var(--surface);
+  --gold:#c9a45c; --cream:var(--surface2); --sand:var(--surface);
+  --err:#e5776d; --ok:#4f9a6c;
+}
+.theme-lib a:not([class]):hover{color:var(--gold3)} /* plain text links only; buttons keep their own text colour */
+.theme-lib .eyebrow,.theme-lib .daside .det{color:var(--gold2)}
+.theme-lib .photo{background:var(--surface2)}
+.theme-lib .photo::after{color:rgba(239,230,214,.35)}
+.theme-lib .skip{background:var(--gold2);color:#15110d}
+
+/* headings and links that were green or maroon on white */
+.theme-lib .intro h1,.theme-lib .mhead h2,.theme-lib .visit-info h2,.theme-lib .daside h2,
+.theme-lib h2[style*="--lib"]{color:var(--ink)!important}
+.theme-lib .crumb [aria-current]{color:var(--gold3)}
+.theme-lib .visit-info a:not(.btn),.theme-lib .strip a.v,.theme-lib .mhead a,
+.theme-lib a[style*="--lib"]{color:var(--gold3)!important}
+
+/* buttons (first pass; the final button rules are at the end of this block) */
+.theme-lib .btn-dark{background:var(--ox);border-color:var(--ox)}
+.theme-lib .btn-line,.theme-lib .btn-ghost{background:transparent;color:var(--gold3);border-color:var(--gold2)}
+.theme-lib .btn-line:hover,.theme-lib .btn-ghost:hover{color:var(--gold3)}
+.theme-lib .visit-info .btn-ghost{color:var(--gold3)}
+
+/* home */
+.theme-lib .strip{background:var(--line);border-bottom-color:var(--line)}
+.theme-lib .strip > div{background:var(--surface)}
+.theme-lib .split[style]{background:var(--surface)!important}
+.theme-lib .hh[style]{border-right-color:var(--line)!important}
+.theme-lib .hh dl div{border-bottom-color:var(--line)}
+.theme-lib .flight-photo{background:var(--surface2)!important}
+.theme-lib .lib-hero .photo,.theme-lib .slider .slide{background:var(--surface2)}
+.theme-lib .slider-btn{background:transparent;border-color:var(--gold2);color:var(--gold3)}
+.theme-lib .slider-btn:hover:not(:disabled){background:var(--ox);border-color:var(--ox);color:#fff}
+.theme-lib .visit{border-top-color:var(--line)}
+
+/* menu */
+.theme-lib .chipbar{background:var(--bg);border-color:var(--line)}
+.theme-lib .chip{background:transparent;color:var(--ink);border-color:var(--line)}
+.theme-lib .chip:hover{color:var(--ink);border-color:var(--gold2)}
+.theme-lib .chip[aria-current="true"]{background:var(--ox);border-color:var(--ox);color:#fff}
+.theme-lib .plan{background:var(--surface)}
+.theme-lib .tag{border-color:var(--ink2);color:var(--ink2)}
+
+/* on tap */
+.theme-lib .tabs{border-bottom-color:var(--ox)}
+.theme-lib .tab{background:transparent;color:var(--ink);border-color:var(--line)}
+.theme-lib .tab[aria-selected="true"]{background:var(--ox);border-color:var(--ox);color:#fff}
+.theme-lib .drow[aria-pressed="true"]{background:var(--surface2)}
+.theme-lib .drow[aria-pressed="true"] .mk::after{color:var(--gold2)}
+.theme-lib .daside{background:var(--surface);border-color:var(--line);border-top-color:var(--ox)}
+.theme-lib .badge{background:var(--maroon-tint);color:#f0d3d6}
+
+/* forms */
+.theme-lib .form-card{background:var(--surface);border-color:var(--line)}
+.theme-lib .input,.theme-lib .select,.theme-lib .textarea{background:var(--bg);color:var(--ink);border-color:var(--field)}
+.theme-lib .input:focus,.theme-lib .select:focus,.theme-lib .textarea:focus{border-color:var(--gold2)}
+.theme-lib .pills span{background:transparent;color:var(--ink);border-color:var(--field)}
+.theme-lib .pills input:checked + span{background:var(--gold2);border-color:var(--gold2);color:#15110d}
+.theme-lib .form-foot,.theme-lib .review,.theme-lib .review div,.theme-lib .steps li{border-color:var(--line)}
+.theme-lib .steps li span{background:transparent}
+.theme-lib .steps li.cur span{background:var(--gold2);border-color:var(--gold2);color:#15110d}
+.theme-lib .stepbar .bars i{background:var(--line)}
+.theme-lib .stepbar .bars i.on{background:var(--gold2)}
+.theme-lib .linkbtn{color:var(--gold3)}
+.theme-lib .backbtn{color:var(--ink)}
+
+/* mobile bits */
+.theme-lib .drawer{background:var(--bg)}
+.theme-lib .drawer a.dl::after{color:var(--gold2)}
+.theme-lib .mbar a.alt{background:var(--surface);color:var(--ink);border-top-color:var(--line)}
+@media (max-width: 820px){
+  .theme-lib .drow .db::after{border-color:var(--field);color:var(--ink)}
+  .theme-lib .dinline{background:var(--surface);border-bottom-color:var(--line)}
+  .theme-lib .swipe i{background:var(--line)}.theme-lib .swipe i:first-child{background:var(--gold2)}
+  .theme-lib .taps{border-top-color:var(--line)}
+}
+
+/* header: dark oxblood (logo uses images/library-logo-badge.png, which has a transparent background) */
+.theme-lib .site-header{background:#5c1a24;border-bottom:2px solid var(--gold2);box-shadow:none}
+.theme-lib .mainnav a.nl{color:#eadccf}
+.theme-lib .mainnav a.nl:hover,.theme-lib .mainnav a.nl[aria-current="page"]{color:#fff}
+.theme-lib .call-sm{background:var(--gold2);border-color:var(--gold2);color:#15110d}
+.theme-lib .call-sm:hover{color:#15110d}
+
+/* footer matches the header; hero panel back to brand green */
+.theme-lib .site-footer{background-color:#5c1a24;border-top:2px solid var(--gold2);box-shadow:none}
+.theme-lib .lib-hero .copy{background-color:var(--lib)}
+.theme-lib .lib-hero .copy p,.theme-lib .lib-hero blockquote{color:#e4ece0}
+.theme-lib .lib-hero .btn-goldfill,.theme-lib .lib-hero .btn-goldfill:hover{color:#1a3016}
+
+/* grungy texture: fine grain plus faint darker patches, on the page and on the dark panels, header and footer */
+.theme-lib{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .93 0 0 0 0 .82 .2 0 0 0 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--blotch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E")}
+.theme-lib body,body.theme-lib,
+.theme-lib .site-header,.theme-lib .site-footer,.theme-lib .lib-hero .copy,.theme-lib .strip > div,.theme-lib .split[style],
+.theme-lib .plan,.theme-lib .form-card,.theme-lib .daside,.theme-lib .chipbar,.theme-lib .drawer,.theme-lib .dband{
+  background-image:var(--grain),var(--blotch)}
+.theme-lib .split[style]{background-image:var(--grain),var(--blotch)!important}
+
+/* On Tap happy hour banner: green, like the home page hero */
+.theme-lib .dband{background-color:var(--lib)}
+.theme-lib .dband .btn-gold2,.theme-lib .dband .btn-gold2:hover{color:#1a3016!important}
+
+/* less red in decorative spots: green and gold accents */
+.theme-lib .badge{background-color:var(--lib);background-image:var(--grain);color:#e4ece0}
+.theme-lib .mhead{border-bottom-color:var(--gold2)}
+.theme-lib .drow[aria-pressed="true"]{box-shadow:inset 3px 0 0 var(--gold2)}
+.theme-lib .daside{border-top-color:var(--gold2)}
+.theme-lib .slider .slide{border-bottom-color:var(--lib)}
+
+/* less red: selected tab and menu section are green; red stays on the header and footer only */
+.theme-lib .tabs{border-bottom-color:var(--lib)}
+.theme-lib .tab[aria-selected="true"],.theme-lib .chip[aria-current="true"]{background-color:var(--lib);border-color:var(--lib);color:#fff}
+
+/* ===== buttons: one hover style for the dark theme =====
+   Solid buttons get slightly brighter. Outline buttons fill with a faint gold tint and their border lightens.
+   Nothing moves or changes size, and every hover fades in at the same speed. */
+.theme-lib .btn,.theme-lib .cta,.theme-lib .call-sm,.theme-lib .drawer .dcta,.theme-lib .slider-btn,
+.theme-lib .chip,.theme-lib .tab,.theme-lib .pills span,.theme-lib .drow{
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease,filter .15s ease}
+/* solid */
+.theme-lib .btn-dark:hover,.theme-lib .btn-solid:hover,.theme-lib .btn-gold:hover,.theme-lib .btn-goldfill:hover,.theme-lib .btn-gold2:hover,
+.theme-lib .mainnav .cta:hover,.theme-lib .call-sm:hover,.theme-lib .drawer .dcta:hover,
+.theme-lib .tab[aria-selected="true"]:hover,.theme-lib .chip[aria-current="true"]:hover,.theme-lib .pills input:checked + span:hover{
+  filter:brightness(1.15);box-shadow:none}
+.theme-lib .mainnav .cta:hover{background:var(--gold2)}
+/* gold outline */
+.theme-lib .btn-line:hover,.theme-lib .btn-ghost:hover,.theme-lib .slider-btn:hover:not(:disabled){
+  background:rgba(201,164,92,.14);border-color:var(--gold3);color:var(--gold3);box-shadow:none}
+/* menu sections and drink tabs preview their green selected state */
+.theme-lib .chip:not([aria-current="true"]):hover,.theme-lib .tab:not([aria-selected="true"]):hover{background:rgba(38,70,33,.55);border-color:#4d7a44;color:var(--ink)}
+/* form options preview their gold selected state */
+.theme-lib .pills input:not(:checked) + span:hover{background:rgba(201,164,92,.14);border-color:var(--gold2);color:var(--ink)}
+/* white outline on the green hero */
+.theme-lib .btn-white:hover{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
+/* drink rows: faint highlight */
+.theme-lib .drow:not([aria-pressed="true"]):hover{background:rgba(239,230,214,.04)}
+
+/* ===== button rules (dark theme) =====
+   1. Primary = solid gold with dark text, on every background. Classes: .btn-dark, .btn-goldfill, .btn-gold2, .btn-solid
+   2. Secondary = outline, no fill: gold on the dark page, cream on green or red panels. Classes: .btn-line, .btn-ghost, .btn-white
+   3. One primary per group, first; then up to two secondaries.
+   4. Red is a surface colour (header, footer), never a button colour.
+   5. Every button is 48px tall and uses the shared hovers above. */
+.theme-lib .btn-dark,.theme-lib .btn-goldfill,.theme-lib .btn-gold2,.theme-lib .btn-solid,
+.theme-lib .btn-dark:hover,.theme-lib .btn-goldfill:hover,.theme-lib .btn-gold2:hover,.theme-lib .btn-solid:hover{
+  background:var(--gold2);border-color:var(--gold2);color:#1a1410!important;font-weight:700}
+.theme-lib .btn-line,.theme-lib .btn-ghost{background:transparent;border-color:var(--gold2);color:var(--gold3)}
+.theme-lib .btn-white,.theme-lib .lib-hero .btn-line,.theme-lib .lib-hero .btn-ghost,.theme-lib .dband .btn-line,.theme-lib .dband .btn-ghost{
+  background:transparent;border-color:#efe6d6;color:#efe6d6!important}
+.theme-lib .btn-white:hover,.theme-lib .lib-hero .btn-line:hover,.theme-lib .dband .btn-line:hover{background:rgba(255,255,255,.16);border-color:#fff}
+/* mobile: menu Call button and bottom bar follow the same rules */
+.theme-lib .drawer .dcta{background:var(--gold2);color:#1a1410}
+.theme-lib .mbar a:not(.alt){background:var(--gold2)!important;color:#1a1410}
+.theme-lib .mbar a.alt{background:var(--bg);color:var(--gold3);border-top:1.5px solid var(--gold2)}
