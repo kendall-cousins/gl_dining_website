@@ -21,6 +21,14 @@ var HOURS = {
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var EMAIL = /^\S+@\S+\.\S+$/;
 
+  /* page loader: fade out the book once everything (images, fonts) has loaded */
+  var loader = $('[data-loader]');
+  if (loader) {
+    var hideLoader = function () { loader.classList.add('done'); };
+    if (document.readyState === 'complete') hideLoader(); else window.addEventListener('load', hideLoader);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) hideLoader(); }); // back/forward cache
+  }
+
   /* header height -> CSS variable (used by the sticky menu bar) */
   var header = $('[data-header]');
   function setHeaderH() { if (header) document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px'); }
@@ -36,6 +44,9 @@ var HOURS = {
       drawer.classList.toggle('open', open);
     });
     $$('a', drawer).forEach(function (a) { a.addEventListener('click', function () { burger.click(); }); });
+    document.addEventListener('keydown', function (e) { // Escape closes the menu and returns focus to its button
+      if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') { burger.click(); burger.focus(); }
+    });
   }
 
   /* popups: a link with data-open-dialog="id" opens <dialog id="id">.
@@ -54,11 +65,6 @@ var HOURS = {
 
   /* footer year */
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
-
-  /* current month on the on tap "Updated monthly" badge, e.g. "Nov 2026" */
-  $$('[data-month-year]').forEach(function (el) {
-    el.textContent = new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
-  });
 
   /* "Open today" hours (Norman, OK time) */
   function fmt(h) { h = h % 24; return h === 0 ? '12am' : h === 12 ? '12pm' : h < 12 ? h + 'am' : (h - 12) + 'pm'; }
@@ -79,12 +85,27 @@ var HOURS = {
   });
 
   /* "Inside The Library" photo carousel: advances on its own every few seconds and loops.
-     The arrows are a manual override; using them (or touching/hovering the photos) pauses autoplay briefly. */
+     The arrows are a manual override; using them (or touching/hovering the photos) pauses autoplay briefly.
+     The pause button stops it for good (WCAG 2.2.2); keyboard focus inside the gallery also holds it still. */
   $$('[data-slider]').forEach(function (track) {
     var sec = track.closest('section'), slides = $$('.slide', track);
     var prev = $('[data-slider-prev]', sec), next = $('[data-slider-next]', sec), count = $('[data-slider-count]', sec);
-    var DELAY = 2500, RESUME = 6000, timer = null, resumeT = null, hovering = false;
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var toggle = $('[data-slider-toggle]', sec), icon = toggle && $('[data-slider-icon]', toggle);
+    var DELAY = 2500, RESUME = 6000, timer = null, resumeT = null, hovering = false, focused = false;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches, stopped = still;
+    slides.forEach(function (s, k) { s.setAttribute('aria-label', (k + 1) + ' of ' + slides.length); });
+    function setToggle() {
+      if (!toggle) return;
+      toggle.setAttribute('aria-label', stopped ? 'Play slideshow' : 'Pause slideshow');
+      if (icon) icon.textContent = stopped ? '▶' : '❚❚';
+      if (count) count.setAttribute('aria-live', stopped ? 'polite' : 'off'); // don't chatter while it auto-advances
+    }
+    if (toggle) toggle.addEventListener('click', function () {
+      stopped = !stopped; clearTimeout(resumeT); clearInterval(timer); timer = null;
+      if (!stopped) play(); setToggle();
+    });
+    track.addEventListener('focusout', function (e) { if (!track.contains(e.relatedTarget)) { focused = false; } });
+    setToggle();
     function step() { return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; }
     function max() { return track.scrollWidth - track.clientWidth - 2; }
     function update() {
@@ -97,45 +118,83 @@ var HOURS = {
       else if (dir < 0 && track.scrollLeft <= 2) track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
       else track.scrollBy({ left: dir * step(), behavior: 'smooth' });
     }
-    function play() { if (still || timer) return; timer = setInterval(function () { if (!hovering && !document.hidden) go(1); }, DELAY); }
+    function play() { if (stopped || timer) return; timer = setInterval(function () { if (!hovering && !focused && !document.hidden) { if (count) count.setAttribute('aria-live', 'off'); go(1); } }, DELAY); }
     function pause() { clearInterval(timer); timer = null; clearTimeout(resumeT); resumeT = setTimeout(play, RESUME); }
-    if (prev) prev.addEventListener('click', function () { pause(); go(-1); });
-    if (next) next.addEventListener('click', function () { pause(); go(1); });
+    if (prev) prev.addEventListener('click', function () { pause(); go(-1); if (count) count.setAttribute('aria-live', 'polite'); });
+    if (next) next.addEventListener('click', function () { pause(); go(1); if (count) count.setAttribute('aria-live', 'polite'); });
     track.addEventListener('mouseenter', function () { hovering = true; });
     track.addEventListener('mouseleave', function () { hovering = false; });
     track.addEventListener('touchstart', pause, { passive: true });
-    track.addEventListener('focusin', pause);
+    track.addEventListener('focusin', function () { focused = true; pause(); });
     track.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     update(); play();
   });
 
-  /* drinks: build the lists, counts and flight list from DRINKS (assets/js/drinks.js) */
-  var DRINK_LISTS = window.DRINKS || {};
-  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  $$('[data-drinks]').forEach(function (spot) {
-    var list = DRINK_LISTS[spot.getAttribute('data-drinks')] || [], root = spot.getAttribute('data-root') || '';
-    list.forEach(function (d, i) {
-      var detail = [d.note, d.style].filter(Boolean).join(' · ');
-      var b = el('button', 'drow'); b.type = 'button';
-      b.setAttribute('aria-pressed', String(i === 0));
-      b.setAttribute('data-name', d.name); b.setAttribute('data-detail', detail); b.setAttribute('data-price', d.price || '');
-      if (d.img) b.setAttribute('data-img', root + d.img);
-      if (d.url) b.setAttribute('data-url', d.url);
-      var t = el('span'); t.appendChild(el('span', 'dn', d.name));
-      if (d.note) t.appendChild(el('span', 'dm d-only', d.note));
-      if (detail) t.appendChild(el('span', 'dm m-only', detail));
-      b.appendChild(t); b.appendChild(el('span', 'da', d.style || '')); b.appendChild(el('span', 'db', d.price || '')); b.appendChild(el('span', 'mk'));
-      spot.parentNode.insertBefore(b, spot);
+  /* ===== drink list + food menu: built from content/drinks.js and content/menu.js =====
+     The owner edits those two files; nothing in the page HTML needs to change. */
+  var me = document.currentScript && document.currentScript.src;
+  var ROOT = me ? me.replace(/assets\/js\/site\.js(\?.*)?$/, '') : '../'; // site root, so paths work from any page and from file://
+  var DEFAULT_PHOTO = 'interior/pour 2.jpg';
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function str(v) { return v == null ? '' : String(v).trim(); }
+  function link(href) { href = str(href); return /^([a-z]+:|\/\/|#)/i.test(href) ? href : ROOT + href; }
+  function photoUrl(p) { p = str(p) || DEFAULT_PHOTO; return /^([a-z]+:|\/\/)/i.test(p) ? p : ROOT + 'images/media/' + encodeURI(p); }
+  function oops(box, what, file) { // shown instead of a blank list if a content file has a typo
+    var p = el('p', 'dmore', 'Sorry, the ' + what + ' could not load right now. ');
+    var a = el('a', null, 'See the PDF menu'); a.href = ROOT + 'menus/the-library-menu.pdf'; p.appendChild(a);
+    box.appendChild(p);
+    if (window.console) console.error('[The Library] Could not read ' + file + '. Check it for a missing comma or quote mark near the last change.');
+  }
+
+  var DRINKS = window.DRINKS;
+  $$('[data-drink-list]').forEach(function (box) {
+    var key = box.getAttribute('data-drink-list'), list = DRINKS && DRINKS[key];
+    if (!Array.isArray(list)) { oops(box, 'drink list', 'content/drinks.js'); return; }
+    list = list.filter(function (d) { return d && str(d.name); });
+    list.forEach(function (d, k) {
+      var name = str(d.name), style = str(d.style), note = str(d.note), detail = [note, style].filter(Boolean).join(' · ');
+      var b = el('button', 'drow'); b.type = 'button'; b.setAttribute('aria-pressed', String(k === 0));
+      b.setAttribute('data-name', name); b.setAttribute('data-detail', detail); b.setAttribute('data-price', str(d.price));
+      b.setAttribute('data-img', photoUrl(d.photo)); if (str(d.website)) b.setAttribute('data-url', link(d.website));
+      var first = el('span'); first.appendChild(el('span', 'dn', name));
+      if (note) first.appendChild(el('span', 'dm d-only', note));
+      if (detail) first.appendChild(el('span', 'dm m-only', detail));
+      b.appendChild(first); b.appendChild(el('span', 'da', style)); b.appendChild(el('span', 'db', str(d.price))); b.appendChild(el('span', 'mk'));
+      box.appendChild(b);
     });
-    spot.parentNode.removeChild(spot);
+    $$('[data-drink-count="' + key + '"]').forEach(function (c) { c.textContent = list.length; });
   });
-  $$('[data-drink-count]').forEach(function (n) { var list = DRINK_LISTS[n.getAttribute('data-drink-count')]; if (list) n.textContent = list.length; });
-  $$('[data-flights]').forEach(function (p) {
-    var names = (DRINK_LISTS.drafts || []).filter(function (d) { return d.flight; }).map(function (d) { return d.name; });
-    if (!names.length) { p.hidden = true; return; }
-    var last = names.pop();
-    p.textContent = 'MIO (Made in Oklahoma) beer flights: pick any 4 of ' + (names.length ? names.join(', ') + ' or ' : '') + last + '. Price will vary slightly.';
+  if (DRINKS) {
+    $$('[data-drinks-updated]').forEach(function (e) { if (str(DRINKS.updated)) e.textContent = str(DRINKS.updated); });
+    $$('[data-mio-list]').forEach(function (e) { // "pick any 4 of A, B or C": built from drafts marked madeInOklahoma
+      var names = (DRINKS.draft || []).filter(function (d) { return d && d.madeInOklahoma === true && str(d.name); }).map(function (d) { return str(d.name); });
+      var p = e.closest('p'); if (!names.length) { if (p) p.hidden = true; return; }
+      e.textContent = names.length > 1 ? names.slice(0, -1).join(', ') + ' or ' + names[names.length - 1] : names[0];
+    });
+  }
+
+  $$('[data-menu]').forEach(function (wrap) {
+    var MENU = window.MENU, chips = $('[data-chips]');
+    if (!Array.isArray(MENU)) { oops(wrap, 'menu', 'content/menu.js'); return; }
+    MENU.filter(function (s) { return s && str(s.section); }).forEach(function (s, k) {
+      var id = 'menu-' + k, sec = el('section', 'msec'), head = el('div', 'mhead'), items = el('div', 'mitems');
+      sec.id = id; head.appendChild(el('h2', null, str(s.section)));
+      if (str(s.linkText) && str(s.linkTo)) {
+        var a = el('a', null, str(s.linkText) + ' '), arrow = el('span', null, '→'); arrow.setAttribute('aria-hidden', 'true');
+        a.href = link(s.linkTo); a.appendChild(arrow); head.appendChild(a);
+      }
+      sec.appendChild(head);
+      if (str(s.note)) sec.appendChild(el('p', 'mnote', str(s.note)));
+      (s.items || []).forEach(function (it) {
+        if (!it || !str(it.name)) return;
+        var m = el('div', 'mitem'), t = el('div', 't');
+        t.appendChild(el('h3', 'n', str(it.name))); if (str(it.description)) t.appendChild(el('div', 'd', str(it.description)));
+        m.appendChild(t); m.appendChild(el('span', 'p', str(it.price))); items.appendChild(m);
+      });
+      sec.appendChild(items); wrap.appendChild(sec);
+      if (chips) { var c = el('a', 'chip', str(s.section)); c.href = '#' + id; c.setAttribute('aria-current', String(k === 0)); chips.appendChild(c); }
+    });
   });
 
   /* drinks: tabs + selectable rows */
@@ -147,7 +206,7 @@ var HOURS = {
     tabs.forEach(function (t, k) {
       t.addEventListener('click', function () { select(t); });
       t.addEventListener('keydown', function (e) {
-        var n = e.key === 'ArrowRight' ? k + 1 : e.key === 'ArrowLeft' ? k - 1 : null; if (n === null) return;
+        var n = e.key === 'ArrowRight' ? k + 1 : e.key === 'ArrowLeft' ? k - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null; if (n === null) return;
         var nt = tabs[(n + tabs.length) % tabs.length]; select(nt); nt.focus(); e.preventDefault();
       });
     });
@@ -155,7 +214,8 @@ var HOURS = {
   $$('.dpanel').forEach(function (panel) {
     var rows = $$('.drow', panel), aside = $('.daside', panel);
     var mobile = window.matchMedia('(max-width: 820px)');
-    function feature(r) { // show a drink in the photo panel beside the list
+    function feature(r) { // show a drink in the side panel
+      if (!aside) return;
       $('[data-f="name"]', aside).textContent = r.getAttribute('data-name');
       $('[data-f="detail"]', aside).textContent = r.getAttribute('data-detail');
       $('[data-f="price"]', aside).textContent = r.getAttribute('data-price');
@@ -165,10 +225,10 @@ var HOURS = {
         if (!img) { img = document.createElement('img'); img.onerror = function () { this.remove(); }; box.appendChild(img); }
         img.src = src; img.alt = r.getAttribute('data-name');
       }
-      var link = $('[data-f="url"]', aside), url = r.getAttribute('data-url');
-      if (link) { link.hidden = !url; if (url) link.href = url; } // no brewer (e.g. Random Rotator) hides the button
+      var a = $('[data-f="url"]', aside), url = r.getAttribute('data-url');
+      if (a) { a.hidden = !url; if (url) a.href = url; } // no brewer (e.g. Random Rotator) hides the button
     }
-    var first = $('.drow[aria-pressed="true"]', panel); if (aside && first) feature(first);
+    if (rows[0]) feature(rows[0]); else if (aside) aside.hidden = true;
     rows.forEach(function (r) {
       r.addEventListener('click', function () {
         var wasOn = r.getAttribute('aria-pressed') === 'true';
@@ -176,7 +236,7 @@ var HOURS = {
         if (mobile.matches && wasOn) return; // tap again to collapse on phones
         r.setAttribute('aria-pressed', 'true');
         var det = r.nextElementSibling; if (det && det.classList.contains('dinline')) det.classList.add('open');
-        if (aside) feature(r);
+        feature(r);
       });
     });
   });
@@ -184,6 +244,7 @@ var HOURS = {
   /* menu: highlight the section chip while scrolling */
   $$('[data-chips]').forEach(function (bar) {
     var chips = $$('.chip', bar);
+    if (!chips.length) return; // menu didn't load
     var secs = chips.map(function (c) { return document.getElementById(c.getAttribute('href').slice(1)); });
     var sticky = bar.closest('.chipbar') || bar, lock = null;
     function setChipsH() { document.documentElement.style.setProperty('--chips-h', sticky.offsetHeight + 'px'); }
@@ -290,7 +351,7 @@ var HOURS = {
   $$('[data-form="application"]').forEach(function (form) {
     var steps = $$('.astep', form), step = 0;
     var labels = $$('[data-steps] li').map(function (li) { return li.textContent.replace(/^\d+/, '').trim(); });
-    var back = $('[data-back]', form), next = $('[data-next]', form), bars = $$('.stepbar .bars i', form), stepLabel = $('[data-steplabel]', form);
+    var back = $('[data-back]', form), next = $('[data-next]', form), bars = $$('.stepbar .bars i', form), stepLabel = $('[data-steplabel]', form), announce = $('[data-step-announce]', form);
     var file = $('[data-resume]', form), fileLabel = $('[data-resume-label]', form), fileDefault = fileLabel.innerHTML;
     function val(n) { var el = form.elements[n]; return el ? (el.value || '').trim() : ''; }
     function checked(n) { return $$('input[name="' + n + '"]:checked', form).map(function (i) { return i.value; }); }
@@ -300,6 +361,7 @@ var HOURS = {
       $$('[data-steps] li').forEach(function (li, k) { li.className = k < n ? 'done' : k === n ? 'cur' : ''; li.firstChild.textContent = k < n ? '✓' : String(k + 1); if (k === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
       bars.forEach(function (b, k) { b.classList.toggle('on', k <= n); });
       stepLabel.textContent = 'Step ' + (n + 1) + ' of 4 · ' + labels[n];
+      if (announce) announce.textContent = 'Step ' + (n + 1) + ' of 4: ' + labels[n]; // tell screen-reader users the step changed
       back.hidden = n === 0; next.textContent = n === 3 ? 'Submit application' : 'Continue';
       if (n === 3) review();
       var apply = document.getElementById('apply'); if (apply && apply.getBoundingClientRect().top < 0) apply.scrollIntoView({ behavior: 'smooth' });
@@ -310,7 +372,7 @@ var HOURS = {
       var dl = $('[data-review]', form); dl.innerHTML = '';
       rows.forEach(function (r) {
         var d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'), a = document.createElement('a');
-        dt.textContent = r[0]; dd.textContent = r[1] || '—'; a.href = '#apply'; a.textContent = 'Edit';
+        dt.textContent = r[0]; dd.textContent = r[1] || '—'; a.href = '#apply'; a.textContent = 'Edit'; a.setAttribute('aria-label', 'Edit ' + r[0]);
         a.addEventListener('click', function (e) { e.preventDefault(); show(r[2]); });
         d.appendChild(dt); d.appendChild(dd); d.appendChild(a); dl.appendChild(d);
       });
