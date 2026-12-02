@@ -2,24 +2,19 @@
 
 Plain HTML, CSS and JavaScript. No build step, no frameworks. Every page works on GitHub Pages and also opens straight from your computer.
 
-Design standards (colours, buttons, hover effects, type, conventions) are in [DESIGN.md](DESIGN.md).
+Contact and Careers are sections on the home page (`#contact` and `#apply`).
 
 ## Pages
 
 | Page | File |
 |---|---|
-| Home (The Library) | `index.html` |
+| Home (The Library), including Visit, Contact (`#contact`) and Careers application (`#apply`) | `index.html` |
 | Menu | `menu/index.html` |
-| On Tap | `on-tap/index.html` |
-| Visit (hours, map, parking) | `visit/index.html` |
-| Contact form | `contact/index.html` |
-| Careers (job application) | `careers/index.html` |
+| On tap | `on-tap/index.html` |
 | Not found | `404.html` |
 
-Shared files: `assets/css/styles.css` (all styling), `assets/js/drinks.js` (the drinks list) and `assets/js/site.js` (mobile menu, drink tabs, menu section bar, form checks, today's hours).
+Shared files: `assets/css/styles.css` (all styling) and `assets/js/site.js` (mobile menu, drink tabs, menu section bar, form checks, today's hours).
 The menu PDF used by the Download PDF buttons is in `menus/`.
-
-Old links to `index.html#visit`, `#contact` and `#apply` automatically forward to the new pages.
 
 ## Publish on GitHub Pages
 
@@ -33,20 +28,22 @@ Every photo spot shows a labelled placeholder until a matching file exists. Put 
 
 ## Make the forms send
 
-Both the contact form and the job application send through FormSubmit. Each form's address is set in `FORM_ENDPOINTS` at the top of `assets/js/site.js`. If you clear an address, that form still checks what people type and shows its confirmation, but sends nothing.
+The contact form sends through FormSubmit (address set in `FORM_ENDPOINTS` at the top of `assets/js/site.js`). The job application checks what people type and shows a confirmation, but **sends nothing until you connect it**: create a form at formspree.io and paste its URL into `FORM_ENDPOINTS.application`.
 
-Send a test application with a résumé attached and check that the file arrives.
+File uploads (the résumé field) need a paid Formspree plan. On the free plan, applications arrive without the attachment.
 
 ## Editing content
 
-Text, food prices and hours are written directly in each page's HTML. Drinks are the exception: they live in `assets/js/drinks.js`.
+**For the owner:** see [HOW-TO-UPDATE.md](HOW-TO-UPDATE.md), a step-by-step guide to changing the tap list and menu.
 
-- **Hours** appear on the Visit page. The "Open today" box uses the `HOURS` table at the top of `assets/js/site.js`, so update that too when hours change.
-- **Food** is on the menu page.
-- **Drinks** are all in `assets/js/drinks.js`, one line per drink (instructions are at the top of that file). Adding, removing or reordering a line updates the on tap page, its tab counts and the beer flight list, plus the "beers on tap" count on the home page. The menu's Drinks section just links to the on tap page.
-- Replace `menus/the-library-menu.pdf` with a new PDF of the same name to update the downloads.
+- **Drinks and food menu** live in `content/drinks.js` and `content/menu.js`. `site.js` builds the On tap and Menu pages from them, including the tab counts, the "Updated" badge and the MIO flight list. Don't edit those rows in the page HTML. They're no longer there. If a data file has a syntax error, the page shows a "could not load" message with a link to the PDF, and logs the reason to the browser console.
+- **Hours** appear in the home page Visit section. The "Open today" box uses the `HOURS` table at the top of `assets/js/site.js`, so update that too when hours change.
+- **PDF menu:** replace `menus/the-library-menu.pdf` with a new PDF of the same name to update the downloads.
+- Other text (happy hour wording, page intros) is written directly in each page's HTML.
 
 ## Things to check before launch
 
-- **Form inbox:** both forms currently send to a personal address. Point `FORM_ENDPOINTS` at the restaurant's inbox before launch.
+- **Social links:** the Instagram and Facebook links in the footer point to the generic sites. Replace them with The Library's real pages.
+- **"Updated" label:** the on tap page's "Updated monthly · …" date comes from `updated` in `content/drinks.js`. The © year updates itself.
+- **Happy hour wording:** the home page and the menu/on tap pages describe happy hour differently. Make them consistent.
 - **Custom domain:** if you use a custom domain or a `username.github.io` repository, set `SITE_ROOT` to `"/"` in the small script at the top of `404.html`.
