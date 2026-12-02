@@ -16,7 +16,10 @@ button,input,select,textarea{font:inherit}
 img{max-width:100%;display:block}
 h1,h2,h3{font-weight:400;font-family:var(--serif);margin:0}
 p{margin:0}
-:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+/* focus ring: dark outline + white halo reads on light AND dark backgrounds (WCAG 2.4.7 / 1.4.11) */
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.site-header .navrow :focus-visible,.site-footer :focus-visible,.lib-hero .copy :focus-visible,.dband :focus-visible,.mbar :focus-visible,.tab[aria-selected="true"]:focus-visible,.chip[aria-current="true"]:focus-visible{outline-color:var(--gold3);box-shadow:0 0 0 2px var(--ink)}
+main:focus{outline:none} /* skip-link target; focus is moved there programmatically */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px}
 .skip:focus{top:12px;color:#fff}
@@ -78,7 +81,7 @@ p{margin:0}
 .drawer{display:none;border-top:1px solid var(--line);background:var(--bg);padding:8px 20px 24px;flex-direction:column;box-shadow:0 18px 30px rgba(33,28,22,.12)}
 .drawer.open{display:flex}
 .drawer a.dl{min-height:56px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font:400 22px var(--serif);color:var(--ink);text-decoration:none}
-.drawer a.dl::after{content:'→';font:500 16px var(--sans);color:var(--gold)}
+.drawer a.dl::after{content:'→';content:'→' / '';font:500 16px var(--sans);color:var(--gold)}
 .drawer .dcta{margin-top:20px;min-height:52px;display:flex;align-items:center;justify-content:center;background:var(--btn);color:#fff;font-weight:600;font-size:16px;text-decoration:none}
 .drawer .back{margin-top:16px;font-size:14px;color:var(--ink2)}
 
@@ -194,7 +197,7 @@ p{margin:0}
 .drow{width:100%;border:none;border-bottom:1px solid var(--line);background:transparent;text-align:left;cursor:pointer;color:var(--ink)}
 .drow[aria-pressed="true"]{background:var(--tint)}
 .drow[aria-pressed="true"] .dn{font-weight:700}
-.drow[aria-pressed="true"] .mk::after{content:'→';color:var(--gold);font-weight:700}
+.drow[aria-pressed="true"] .mk::after{content:'→';content:'→' / '';color:var(--gold);font-weight:700}
 .dn{font-size:16px;font-weight:500;display:block}
 .dm{font-size:14px;color:var(--muted);display:block}
 .da{font-size:15px}.db{font-size:15px;font-weight:600}
@@ -231,7 +234,7 @@ p{margin:0}
 .mitems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
 .mitem{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
 .mitem .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.mitem .n{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:17px;font-weight:600}
+.mitem .n{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:600 17px/1.5 var(--sans)} /* h3 for heading navigation, styled as before */
 .mitem .d{font-size:14px;line-height:1.5;color:var(--muted)}
 .mitem .p{font-size:16px;font-weight:600;white-space:nowrap}
 .plan{margin:0 var(--px) 72px;padding:var(--card-pad);background:var(--tint);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
@@ -248,7 +251,7 @@ p{margin:0}
 .input,.select,.textarea{width:100%;padding:0 14px;border:1.5px solid var(--field);background:#fff;font-size:16px;color:var(--ink);border-radius:0;outline:none}
 .input,.select{height:48px}
 .textarea{padding:12px 14px;line-height:1.5;resize:vertical}
-.input:focus,.select:focus,.textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(201,164,92,.6)}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(201,164,92,.6);outline:3px solid var(--ink);outline-offset:2px}
 [aria-invalid="true"]{border-color:var(--err)!important}
 .err{font-size:13px;font-weight:500;color:var(--err);min-height:0}
 .err:empty{display:none}
@@ -262,7 +265,9 @@ legend{padding:0;margin-bottom:8px}
 .pills input:checked + span{background:var(--gold);border-color:var(--gold);color:#fff}
 .pills input:checked + span::before{content:'✓'}
 .pills.sm input:checked + span::before{content:none}
-.pills input:focus-visible + span{outline:3px solid var(--gold2);outline-offset:2px}
+.pills input:focus-visible + span{outline:3px solid var(--ink);outline-offset:2px}
+.pills input:checked + span::before{content:'✓' / ''} /* decorative: checked state is already announced */
+.pills.sm input:checked + span::before{content:none}
 .form-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:20px;border-top:1px solid #e2d6c1;flex-wrap:wrap}
 .linkbtn{min-height:44px;padding:0;background:none;border:none;color:var(--gold);font-weight:600;font-size:15px;cursor:pointer;text-decoration:underline}
 .backbtn{min-height:48px;padding:0 18px 0 0;background:none;border:none;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;text-decoration:underline}
@@ -290,6 +295,7 @@ legend{padding:0;margin-bottom:8px}
 .file{min-height:88px;border:1.5px dashed var(--field);background:var(--cream);font-size:15px;color:var(--ink2);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:12px;text-align:center}
 .file:hover{border-color:var(--ink)}
 .file input{position:absolute;opacity:0;width:1px;height:1px}
+.file:focus-within{border-color:var(--ink);outline:3px solid var(--ink);outline-offset:2px} /* the real input is invisible, so show focus on the drop zone */
 .contact-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:24px var(--px) var(--sec)}
 .ccard{background:#fff;border:1px solid var(--cl);border-top:4px solid var(--cd);padding:var(--card-pad);display:flex;flex-direction:column;gap:16px}
 .ccard h2{font-size:34px;line-height:1;color:var(--cd)}
@@ -398,6 +404,16 @@ legend{padding:0;margin-bottom:8px}
 }
 [hidden]{display:none!important}
 
+/* ===== accessibility: keep focused items out from under sticky/fixed bars (WCAG 2.4.11) ===== */
+html:has(.chipbar){scroll-padding-top:calc(var(--header-h) + var(--chips-h, 70px) + 16px)}
+@media (max-width: 820px){html{scroll-padding-bottom:72px}}
+/* Windows High Contrast / forced colors: keep custom controls visible */
+@media (forced-colors: active){
+  .pills input:checked + span,.tab[aria-selected="true"],.chip[aria-current="true"],.drow[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}
+  .burger span{background:ButtonText}
+  .file:focus-within,:focus-visible{outline-color:Highlight}
+}
+
 /* ===== The Library brand: logo green (#264621) + bronze ===== */
 .theme-lib .site-header{border-bottom:3px solid var(--gold2)}
 .logo-img{display:block;height:58px;width:auto}
@@ -473,184 +489,29 @@ legend{padding:0;margin-bottom:8px}
 @media (prefers-reduced-motion: reduce){.slider{scroll-behavior:auto}}
 
 /* call popup */
-/* ===== Main nav (desktop; .mainnav is hidden on mobile) =====
-   Small uppercase sans links (same style as the site's labels); a gold underline marks hover and the current page. */
-.theme-lib .mainnav{align-self:stretch;align-items:center;gap:30px}
-.theme-lib .mainnav a.nl{position:relative;align-self:stretch;display:flex;align-items:center;padding:0;border:0;
-  font:600 12.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#d5ddcf;text-decoration:none;transition:color .15s ease}
-.theme-lib .mainnav a.nl:hover,.theme-lib .mainnav a.nl[aria-current="page"]{color:#fff}
-.theme-lib .mainnav a.nl::after{content:"";position:absolute;left:0;right:.14em;bottom:calc(50% - 15px);height:2px;background:var(--gold2);
-  transform:scaleX(0);transition:transform .15s ease}
-.theme-lib .mainnav a.nl:hover::after,.theme-lib .mainnav a.nl[aria-current="page"]::after{transform:scaleX(1)}
-.theme-lib .mainnav .cta{gap:.3em;height:42px;min-height:0;padding:0 18px;margin-left:10px;border:0;background:var(--gold2);color:#1a3016;
-  font:600 12.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;transition:background-color .15s ease}
-.theme-lib .mainnav .cta:hover{background:var(--gold3);color:#1a3016;filter:none}
-@media (max-width: 1180px){.theme-lib .mainnav .cta-num{display:none}} /* just "Call" when space is tight */
-@media (max-width: 1000px){.theme-lib .mainnav{gap:20px}}
-.drawer a.dl[aria-current="page"]{font-weight:700}
 
-/* ================================================================
-   DARK THEME: warm dark-brown textured background, oxblood header and footer,
-   green feature panels and selected states, gold buttons and details. See DESIGN.md.
-   It overrides the original light styles above. To go back to the light site, delete
-   everything from here to the end and point the pages back to images/library-logo-badge.jpg.
-   ================================================================ */
-.theme-lib{
-  color-scheme:dark;
-  --bg:#211b16; --surface:#2a231d; --surface2:#332a22; --line:#463b31;
-  --ink:#efe6d6; --ink2:#d2c7b4; --muted:#a69a88; --field:#6f6455;
-  --ox:#7c2331; --maroon:#7c2331; --maroon-tint:#3a1a20;
-  --dark:var(--ox); --btn:var(--ox); --tint:var(--surface);
-  --gold:#c9a45c; --cream:var(--surface2); --sand:var(--surface);
-  --err:#e5776d; --ok:#4f9a6c;
+/* ===== page loader: a book whose cover swings open, then pages flip ===== */
+.loader{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:var(--lib);transition:opacity .45s ease, visibility .45s;animation:loader-bail .45s 10s forwards} /* bail-out: hides itself after 10s even if JS never runs */
+.loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-t{font:italic 400 16px/1 var(--serif);color:var(--gold3);letter-spacing:.02em}
+.book{position:relative;width:132px;height:88px;perspective:700px}
+.book i{position:absolute;top:0;height:100%;display:block}
+.bk-cover{left:-8px!important;right:-8px;top:-7px!important;height:calc(100% + 14px)!important;background:var(--maroon);border-radius:4px;box-shadow:0 0 0 2px var(--gold2), 0 14px 24px rgba(0,0,0,.35);animation:bk-unclip .95s steps(1,end) both} /* only the right half shows while the book is closed */
+.bk-left,.bk-right,.bk-page{width:50%;background-color:var(--cream);background-image:repeating-linear-gradient(transparent 0 13px, rgba(134,102,44,.22) 13px 14px);background-size:70% 100%;background-position:center 14px;background-repeat:no-repeat}
+.bk-left{left:0;z-index:2;border-radius:3px 0 0 3px;box-shadow:inset -8px 0 10px -6px rgba(0,0,0,.25);animation:bk-show 1.7s steps(1,end) both} /* appears once the first page has turned onto it */
+.bk-right{left:50%;border-radius:0 3px 3px 0;box-shadow:inset 8px 0 10px -6px rgba(0,0,0,.25)}
+.bk-page{left:50%;z-index:3;transform-origin:left center;border-radius:0 3px 3px 0;animation:bk-flip 2.4s ease-in-out infinite}
+.bk-page:nth-of-type(4){animation-delay:.8s}
+.bk-page:nth-of-type(5){animation-delay:1.1s}
+.bk-page:nth-of-type(6){animation-delay:1.4s}
+.bk-front{left:50%;width:calc(50% + 8px);top:-7px!important;height:calc(100% + 14px)!important;background:var(--maroon);border-radius:0 4px 4px 0;box-shadow:inset 0 0 0 2px var(--gold2);transform-origin:left center;transform-style:preserve-3d;z-index:5;animation:bk-open .8s .15s cubic-bezier(.5,0,.3,1) forwards}
+.bk-front::after{content:'';position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:2px solid var(--gold2);transform:rotate(45deg);backface-visibility:hidden} /* diamond only on the outside of the cover */
+@keyframes bk-open{to{transform:rotateY(-180deg);z-index:1}} /* lands on the left as the inside of the cover, beneath the turning pages */
+@keyframes bk-unclip{from{clip-path:inset(-40px -40px -40px 50%)}to{clip-path:inset(-40px)}}
+@keyframes bk-show{from{opacity:0}to{opacity:1}}
+@keyframes bk-flip{0%,8%{transform:rotateY(0);filter:brightness(1)}50%{filter:brightness(.82)}70%,100%{transform:rotateY(-180deg);filter:brightness(1)}}
+@keyframes loader-bail{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion: reduce){
+  .bk-page,.bk-front,.bk-cover,.bk-left{animation:none}
+  .bk-front{display:none}
 }
-.theme-lib a:not([class]):hover{color:var(--gold3)} /* plain text links only; buttons keep their own text colour */
-.theme-lib .eyebrow,.theme-lib .daside .det{color:var(--gold2)}
-.theme-lib .photo{background:var(--surface2)}
-.theme-lib .photo::after{color:rgba(239,230,214,.35)}
-.theme-lib .skip{background:var(--gold2);color:#15110d}
-
-/* headings and links that were green or maroon on white */
-.theme-lib .intro h1,.theme-lib .mhead h2,.theme-lib .visit-info h2,.theme-lib .daside h2,
-.theme-lib h2[style*="--lib"]{color:var(--ink)!important}
-.theme-lib .crumb [aria-current]{color:var(--gold3)}
-.theme-lib .visit-info a:not(.btn),.theme-lib .strip a.v,.theme-lib .mhead a,
-.theme-lib a[style*="--lib"]{color:var(--gold3)!important}
-
-/* buttons (first pass; the final button rules are at the end of this block) */
-.theme-lib .btn-dark{background:var(--ox);border-color:var(--ox)}
-.theme-lib .btn-line,.theme-lib .btn-ghost{background:transparent;color:var(--gold3);border-color:var(--gold2)}
-.theme-lib .btn-line:hover,.theme-lib .btn-ghost:hover{color:var(--gold3)}
-.theme-lib .visit-info .btn-ghost{color:var(--gold3)}
-
-/* home */
-.theme-lib .strip{background:var(--line);border-bottom-color:var(--line)}
-.theme-lib .strip > div{background:var(--surface)}
-.theme-lib .split[style]{background:var(--surface)!important}
-.theme-lib .hh[style]{border-right-color:var(--line)!important}
-.theme-lib .hh dl div{border-bottom-color:var(--line)}
-.theme-lib .flight-photo{background:var(--surface2)!important}
-.theme-lib .lib-hero .photo,.theme-lib .slider .slide{background:var(--surface2)}
-.theme-lib .slider-btn{background:transparent;border-color:var(--gold2);color:var(--gold3)}
-.theme-lib .slider-btn:hover:not(:disabled){background:var(--ox);border-color:var(--ox);color:#fff}
-.theme-lib .visit{border-top-color:var(--line)}
-
-/* menu */
-.theme-lib .chipbar{background:var(--bg);border-color:var(--line)}
-.theme-lib .chip{background:transparent;color:var(--ink);border-color:var(--line)}
-.theme-lib .chip:hover{color:var(--ink);border-color:var(--gold2)}
-.theme-lib .chip[aria-current="true"]{background:var(--ox);border-color:var(--ox);color:#fff}
-.theme-lib .plan{background:var(--surface)}
-.theme-lib .tag{border-color:var(--ink2);color:var(--ink2)}
-
-/* on tap */
-.theme-lib .tabs{border-bottom-color:var(--ox)}
-.theme-lib .tab{background:transparent;color:var(--ink);border-color:var(--line)}
-.theme-lib .tab[aria-selected="true"]{background:var(--ox);border-color:var(--ox);color:#fff}
-.theme-lib .drow[aria-pressed="true"]{background:var(--surface2)}
-.theme-lib .drow[aria-pressed="true"] .mk::after{color:var(--gold2)}
-.theme-lib .daside{background:var(--surface);border-color:var(--line);border-top-color:var(--ox)}
-.theme-lib .badge{background:var(--maroon-tint);color:#f0d3d6}
-
-/* forms */
-.theme-lib .form-card{background:var(--surface);border-color:var(--line)}
-.theme-lib .input,.theme-lib .select,.theme-lib .textarea{background:var(--bg);color:var(--ink);border-color:var(--field)}
-.theme-lib .input:focus,.theme-lib .select:focus,.theme-lib .textarea:focus{border-color:var(--gold2)}
-.theme-lib .pills span{background:transparent;color:var(--ink);border-color:var(--field)}
-.theme-lib .pills input:checked + span{background:var(--gold2);border-color:var(--gold2);color:#15110d}
-.theme-lib .form-foot,.theme-lib .review,.theme-lib .review div,.theme-lib .steps li{border-color:var(--line)}
-.theme-lib .steps li span{background:transparent}
-.theme-lib .steps li.cur span{background:var(--gold2);border-color:var(--gold2);color:#15110d}
-.theme-lib .stepbar .bars i{background:var(--line)}
-.theme-lib .stepbar .bars i.on{background:var(--gold2)}
-.theme-lib .linkbtn{color:var(--gold3)}
-.theme-lib .backbtn{color:var(--ink)}
-
-/* mobile bits */
-.theme-lib .drawer{background:var(--bg)}
-.theme-lib .drawer a.dl::after{color:var(--gold2)}
-.theme-lib .mbar a.alt{background:var(--surface);color:var(--ink);border-top-color:var(--line)}
-@media (max-width: 820px){
-  .theme-lib .drow .db::after{border-color:var(--field);color:var(--ink)}
-  .theme-lib .dinline{background:var(--surface);border-bottom-color:var(--line)}
-  .theme-lib .swipe i{background:var(--line)}.theme-lib .swipe i:first-child{background:var(--gold2)}
-  .theme-lib .taps{border-top-color:var(--line)}
-}
-
-/* header: dark oxblood (logo uses images/library-logo-badge.png, which has a transparent background) */
-.theme-lib .site-header{background:#5c1a24;border-bottom:2px solid var(--gold2);box-shadow:none}
-.theme-lib .mainnav a.nl{color:#eadccf}
-.theme-lib .mainnav a.nl:hover,.theme-lib .mainnav a.nl[aria-current="page"]{color:#fff}
-.theme-lib .call-sm{background:var(--gold2);border-color:var(--gold2);color:#15110d}
-.theme-lib .call-sm:hover{color:#15110d}
-
-/* footer matches the header; hero panel back to brand green */
-.theme-lib .site-footer{background-color:#5c1a24;border-top:2px solid var(--gold2);box-shadow:none}
-.theme-lib .lib-hero .copy{background-color:var(--lib)}
-.theme-lib .lib-hero .copy p,.theme-lib .lib-hero blockquote{color:#e4ece0}
-.theme-lib .lib-hero .btn-goldfill,.theme-lib .lib-hero .btn-goldfill:hover{color:#1a3016}
-
-/* grungy texture: fine grain plus faint darker patches, on the page and on the dark panels, header and footer */
-.theme-lib{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .93 0 0 0 0 .82 .2 0 0 0 -.06'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--blotch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E")}
-.theme-lib body,body.theme-lib,
-.theme-lib .site-header,.theme-lib .site-footer,.theme-lib .lib-hero .copy,.theme-lib .strip > div,.theme-lib .split[style],
-.theme-lib .plan,.theme-lib .form-card,.theme-lib .daside,.theme-lib .chipbar,.theme-lib .drawer,.theme-lib .dband{
-  background-image:var(--grain),var(--blotch)}
-.theme-lib .split[style]{background-image:var(--grain),var(--blotch)!important}
-
-/* On Tap happy hour banner: green, like the home page hero */
-.theme-lib .dband{background-color:var(--lib)}
-.theme-lib .dband .btn-gold2,.theme-lib .dband .btn-gold2:hover{color:#1a3016!important}
-
-/* less red in decorative spots: green and gold accents */
-.theme-lib .badge{background-color:var(--lib);background-image:var(--grain);color:#e4ece0}
-.theme-lib .mhead{border-bottom-color:var(--gold2)}
-.theme-lib .drow[aria-pressed="true"]{box-shadow:inset 3px 0 0 var(--gold2)}
-.theme-lib .daside{border-top-color:var(--gold2)}
-.theme-lib .slider .slide{border-bottom-color:var(--lib)}
-
-/* less red: selected tab and menu section are green; red stays on the header and footer only */
-.theme-lib .tabs{border-bottom-color:var(--lib)}
-.theme-lib .tab[aria-selected="true"],.theme-lib .chip[aria-current="true"]{background-color:var(--lib);border-color:var(--lib);color:#fff}
-
-/* ===== buttons: one hover style for the dark theme =====
-   Solid buttons get slightly brighter. Outline buttons fill with a faint gold tint and their border lightens.
-   Nothing moves or changes size, and every hover fades in at the same speed. */
-.theme-lib .btn,.theme-lib .cta,.theme-lib .call-sm,.theme-lib .drawer .dcta,.theme-lib .slider-btn,
-.theme-lib .chip,.theme-lib .tab,.theme-lib .pills span,.theme-lib .drow{
-  transition:background-color .15s ease,border-color .15s ease,color .15s ease,filter .15s ease}
-/* solid */
-.theme-lib .btn-dark:hover,.theme-lib .btn-solid:hover,.theme-lib .btn-gold:hover,.theme-lib .btn-goldfill:hover,.theme-lib .btn-gold2:hover,
-.theme-lib .mainnav .cta:hover,.theme-lib .call-sm:hover,.theme-lib .drawer .dcta:hover,
-.theme-lib .tab[aria-selected="true"]:hover,.theme-lib .chip[aria-current="true"]:hover,.theme-lib .pills input:checked + span:hover{
-  filter:brightness(1.15);box-shadow:none}
-.theme-lib .mainnav .cta:hover{background:var(--gold2)}
-/* gold outline */
-.theme-lib .btn-line:hover,.theme-lib .btn-ghost:hover,.theme-lib .slider-btn:hover:not(:disabled){
-  background:rgba(201,164,92,.14);border-color:var(--gold3);color:var(--gold3);box-shadow:none}
-/* menu sections and drink tabs preview their green selected state */
-.theme-lib .chip:not([aria-current="true"]):hover,.theme-lib .tab:not([aria-selected="true"]):hover{background:rgba(38,70,33,.55);border-color:#4d7a44;color:var(--ink)}
-/* form options preview their gold selected state */
-.theme-lib .pills input:not(:checked) + span:hover{background:rgba(201,164,92,.14);border-color:var(--gold2);color:var(--ink)}
-/* white outline on the green hero */
-.theme-lib .btn-white:hover{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
-/* drink rows: faint highlight */
-.theme-lib .drow:not([aria-pressed="true"]):hover{background:rgba(239,230,214,.04)}
-
-/* ===== button rules (dark theme) =====
-   1. Primary = solid gold with dark text, on every background. Classes: .btn-dark, .btn-goldfill, .btn-gold2, .btn-solid
-   2. Secondary = outline, no fill: gold on the dark page, cream on green or red panels. Classes: .btn-line, .btn-ghost, .btn-white
-   3. One primary per group, first; then up to two secondaries.
-   4. Red is a surface colour (header, footer), never a button colour.
-   5. Every button is 48px tall and uses the shared hovers above. */
-.theme-lib .btn-dark,.theme-lib .btn-goldfill,.theme-lib .btn-gold2,.theme-lib .btn-solid,
-.theme-lib .btn-dark:hover,.theme-lib .btn-goldfill:hover,.theme-lib .btn-gold2:hover,.theme-lib .btn-solid:hover{
-  background:var(--gold2);border-color:var(--gold2);color:#1a1410!important;font-weight:700}
-.theme-lib .btn-line,.theme-lib .btn-ghost{background:transparent;border-color:var(--gold2);color:var(--gold3)}
-.theme-lib .btn-white,.theme-lib .lib-hero .btn-line,.theme-lib .lib-hero .btn-ghost,.theme-lib .dband .btn-line,.theme-lib .dband .btn-ghost{
-  background:transparent;border-color:#efe6d6;color:#efe6d6!important}
-.theme-lib .btn-white:hover,.theme-lib .lib-hero .btn-line:hover,.theme-lib .dband .btn-line:hover{background:rgba(255,255,255,.16);border-color:#fff}
-/* mobile: menu Call button and bottom bar follow the same rules */
-.theme-lib .drawer .dcta{background:var(--gold2);color:#1a1410}
-.theme-lib .mbar a:not(.alt){background:var(--gold2)!important;color:#1a1410}
-.theme-lib .mbar a.alt{background:var(--bg);color:var(--gold3);border-top:1.5px solid var(--gold2)}
