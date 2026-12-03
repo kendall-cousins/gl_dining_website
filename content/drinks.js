@@ -34,7 +34,7 @@ var DRINKS = {
       style: "Light",
       note: "",
       price: "$5.50",
-      photo: "draft beer/pollinator pilsner.jpeg",
+      photo: "images/media/draft-beer/pollinator-pilsner.jpeg",
       website: "https://anthembrewing.com",
       madeInOklahoma: true,
     },
