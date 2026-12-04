@@ -437,7 +437,7 @@ var DRINKS = {
       style: "White",
       note: "",
       price: "$11/42",
-      photo: "wine/kendall jackson chardonney.webp",
+      photo: "wine/kendall-jackson-chardonney.webp",
       website: "https://www.kj.com",
     },
     {
@@ -445,7 +445,7 @@ var DRINKS = {
       style: "White",
       note: "",
       price: "$9.5/36",
-      photo: "wine/riff pinot grigio.jpg",
+      photo: "wine/riff-pinot-grigio.jpg",
       website: "https://www.aloislageder.eu",
     },
     {
@@ -453,7 +453,7 @@ var DRINKS = {
       style: "White",
       note: "",
       price: "$8.5/33",
-      photo: "wine/atlantique sb.jpeg",
+      photo: "wine/atlantique-sb.jpeg",
       website: "",
     },
     {
@@ -461,7 +461,7 @@ var DRINKS = {
       style: "White",
       note: "",
       price: "$9/34",
-      photo: "wine/wente reisling.jpg",
+      photo: "wine/wente-reisling.jpg",
       website: "https://wentevineyards.com",
     },
     {
@@ -469,7 +469,7 @@ var DRINKS = {
       style: "Rosé",
       note: "Bottle only",
       price: "$41",
-      photo: "wine/and why am i mr pink rose.webp",
+      photo: "wine/and-why-am-i-mr-pink-rose.webp",
       website: "",
     },
     {
@@ -477,7 +477,7 @@ var DRINKS = {
       style: "Sparkling",
       note: "",
       price: "$4/17",
-      photo: "wine/brut opera prima.webp",
+      photo: "wine/brut-opera-prima.webp",
       website: "https://operaprimausa.com/products/brut/",
     },
     {
@@ -485,7 +485,7 @@ var DRINKS = {
       style: "Red",
       note: "",
       price: "$9/34",
-      photo: "wine/pullus halozen red.jpg",
+      photo: "wine/pullus-halozen-red.jpg",
       website: "https://www.ptujska-klet.si/en/",
     },
     {
@@ -493,7 +493,7 @@ var DRINKS = {
       style: "Red",
       note: "",
       price: "$7/26",
-      photo: "wine/bodini malbec.webp",
+      photo: "wine/bodini-malbec.webp",
       website: "https://www.vineconnections.com/argentine-wine/bodini/",
     },
     {
@@ -501,7 +501,7 @@ var DRINKS = {
       style: "Red",
       note: "Bottle only",
       price: "$33",
-      photo: "wine/pavette pinot noir.webp",
+      photo: "wine/pavette-pinot-noir.webp",
       website: "",
     },
     {
@@ -509,7 +509,7 @@ var DRINKS = {
       style: "Red",
       note: "Bottle only",
       price: "$30",
-      photo: "wine/colores del sol.jpg",
+      photo: "wine/colores-del-sol.jpg",
       website: "https://www.coloresdelsolwines.com/wines/malbec",
     },
     {
@@ -517,7 +517,7 @@ var DRINKS = {
       style: "Red",
       note: "",
       price: "$8/31",
-      photo: "wine/ultraviolet cs.webp",
+      photo: "wine/ultraviolet-cs.webp",
       website: "",
     },
     {
@@ -525,7 +525,7 @@ var DRINKS = {
       style: "Red",
       note: "",
       price: "$7/27",
-      photo: "wine/carnivor zin.webp",
+      photo: "wine/carnivor-zin.webp",
       website: "https://www.carnivorwine.com/",
     },
     {
@@ -533,7 +533,7 @@ var DRINKS = {
       style: "Canned",
       note: "Can (2 glasses)",
       price: "$12",
-      photo: "wine/the pinot project.jpg",
+      photo: "wine/the-pinot-project.jpg",
       website: "https://www.skurnik.com/producer/the-pinot-project/",
     },
     {
@@ -541,7 +541,7 @@ var DRINKS = {
       style: "Canned",
       note: "Can (2 glasses)",
       price: "$12",
-      photo: "wine/the pinotproject noir.webp",
+      photo: "wine/the-pinotproject-noir.webp",
       website: "https://www.skurnik.com/producer/the-pinot-project/",
     },
     {
@@ -549,7 +549,7 @@ var DRINKS = {
       style: "White",
       note: "House wine",
       price: "$7",
-      photo: "wine/angeline chardonney.jpg",
+      photo: "wine/angeline-chardonney.jpg",
       website: "https://www.martinraywinery.com/angeline/",
     },
     {
@@ -557,7 +557,7 @@ var DRINKS = {
       style: "Red",
       note: "House wine",
       price: "$7",
-      photo: "wine/angeline cab.jpg",
+      photo: "wine/angeline-cab.jpg",
       website: "https://www.martinraywinery.com/angeline/",
     },
   ],
