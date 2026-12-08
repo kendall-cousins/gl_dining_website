@@ -28,7 +28,7 @@ Every photo spot shows a labelled placeholder until a matching file exists. Put 
 
 ## Make the forms send
 
-The contact form sends through FormSubmit (address set in `FORM_ENDPOINTS` at the top of `assets/js/site.js`). The job application checks what people type and shows a confirmation, but **sends nothing until you connect it**: create a form at formspree.io and paste its URL into `FORM_ENDPOINTS.application`.
+The contact form sends to a Google Apps Script (`google-apps-script/contact-form.gs`) that adds each message as a row in a Google Sheet and emails it to the Sheet's owner. Its Web app URL goes in `FORM_ENDPOINTS.contact` at the top of `assets/js/site.js`. The job application checks what people type and shows a confirmation, but **sends nothing until you connect it**: create a form at formspree.io and paste its URL into `FORM_ENDPOINTS.application`.
 
 File uploads (the résumé field) need a paid Formspree plan. On the free plan, applications arrive without the attachment.
 
