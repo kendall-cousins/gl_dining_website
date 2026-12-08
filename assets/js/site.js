@@ -6,8 +6,19 @@
    While an endpoint is empty, the form validates and shows its success message but sends nothing. */
 var FORM_ENDPOINTS = {
   newsletter: '',
-  contact: 'https://script.google.com/macros/s/AKfycbxKYeisCyRjuVWu-7DYzqb8-RUZKpBBGIZJwab8h33MSfLf0grI4D-Vi3dh-qn4_0pk/exec', // paste your Google Apps Script Web app URL here (see google-apps-script/contact-form.gs); saves to the Sheet and emails you
+  contact: 'https://docs.google.com/forms/d/e/1FAIpQLSeouaeo8VN2U46WP-9A7UwreatG8WNQj2hHzEXLhjMavzP4vA/formResponse', // Google Form (ends in formResponse, not viewform)
   application: 'https://formsubmit.co/ajax/kendall.cousins.05@gmail.com' // emails each application (with résumé) via FormSubmit
+};
+
+/* Google Form question IDs for the contact form (from the form's "Get pre-filled link": entry.###).
+   If you add, delete or recreate a question in the Google Form, its ID changes: update it here. */
+var GOOGLE_FORM_FIELDS = {
+  First: 'entry.581600195',    // First Name
+  Last: 'entry.748452907',     // Last Name (required in the Google Form)
+  Email: 'entry.1545818386',   // Email
+  Phone: 'entry.1110471203',   // Phone Number
+  Topic: 'entry.1215784795',   // Topic (choices must match the site's: General, Private event, Feedback, Press)
+  Message: 'entry.502309698'   // Message
 };
 
 /* Opening hours, Sunday..Saturday: [open hour, close hour] in 24h; 26 = 2am the next day. */
@@ -284,10 +295,17 @@ var HOURS = {
   function send(kind, form, data) {
     var url = FORM_ENDPOINTS[kind];
     if (!url) { if (window.console) console.info('[The Library] No endpoint set for the ' + kind + ' form, so nothing was sent. Add one in assets/js/site.js.'); return Promise.resolve(true); }
-    /* Google Apps Script can't answer a CORS preflight, so it gets the JSON as plain text */
-    var ctype = url.indexOf('script.google.com') > -1 ? 'text/plain;charset=utf-8' : 'application/json';
+    /* Google Forms: send the answers to the form's entry IDs. Google doesn't let the page read its reply
+       ('no-cors'), so if the request goes out, it counts as sent. */
+    if (data && url.indexOf('docs.google.com/forms') > -1) {
+      var fields = new URLSearchParams();
+      Object.keys(GOOGLE_FORM_FIELDS).forEach(function (k) { if (data[k] != null) fields.append(GOOGLE_FORM_FIELDS[k], data[k]); });
+      return fetch(url, { method: 'POST', mode: 'no-cors', body: fields })
+        .then(function () { return true; })
+        .catch(function (err) { if (window.console) console.warn('[The Library] ' + kind + ' form could not reach Google Forms: ' + err); return false; });
+    }
     var opts = data
-      ? { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': ctype, Accept: 'application/json' } }
+      ? { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'application/json', Accept: 'application/json' } }
       : { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } };
     return fetch(url, opts)
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
@@ -340,16 +358,12 @@ var HOURS = {
       var mok = msg.value.trim().length >= 10; setErr(msg, mok ? '' : 'Write a message of at least 10 characters.'); if (!mok) bad = bad || msg;
       if (bad) { bad.focus(); return; }
       var topic = $('input[name="topic"]:checked', form), v = function (id) { return $(id, form).value.trim(); };
-      var payload = {
-        _subject: 'Contact: ' + who.value + ', ' + (topic ? topic.value : 'General'),
-        _replyto: email.value.trim(),   // hitting Reply answers the sender
-        _template: 'table',
-        _captcha: 'false',
-        Name: (v('#c-first') + ' ' + v('#c-last')).trim(),
+      var payload = {   // keys match GOOGLE_FORM_FIELDS at the top of this file
+        First: v('#c-first'),
+        Last: v('#c-last') || 'Not given',   // Last Name is required in the Google Form
         Email: email.value.trim(),
         Phone: v('#c-phone') || 'Not given',
         Topic: topic ? topic.value : 'General',
-        For: who.value,
         Message: msg.value.trim()
       };
       send('contact', form, payload).then(function (ok) { if (ok) done(form, { first: first.value.trim(), email: email.value.trim() }); else failed(form); });
@@ -421,4 +435,3 @@ var HOURS = {
     });
   });
 })();
-
