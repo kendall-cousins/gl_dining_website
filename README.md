@@ -28,7 +28,7 @@ Every photo spot shows a labelled placeholder until a matching file exists. Put 
 
 ## Make the forms send
 
-The contact form sends to a Google Apps Script (`google-apps-script/contact-form.gs`) that adds each message as a row in a Google Sheet and emails it to the Sheet's owner. Its Web app URL goes in `FORM_ENDPOINTS.contact` at the top of `assets/js/site.js`. The job application checks what people type and shows a confirmation, but **sends nothing until you connect it**: create a form at formspree.io and paste its URL into `FORM_ENDPOINTS.application`.
+The contact form keeps the site's own design but sends its answers to a Google Form, which saves them to a linked Google Sheet and can email you for each new response. The Form's `formResponse` URL is in `FORM_ENDPOINTS.contact`, and each question's `entry.###` ID is in `GOOGLE_FORM_FIELDS`, both at the top of `assets/js/site.js`. If you add, delete or recreate a question in the Google Form, update its ID there. The job application checks what people type and shows a confirmation, but **sends nothing until you connect it**: create a form at formspree.io and paste its URL into `FORM_ENDPOINTS.application`.
 
 File uploads (the résumé field) need a paid Formspree plan. On the free plan, applications arrive without the attachment.
 
