@@ -6,7 +6,7 @@
    While an endpoint is empty, the form validates and shows its success message but sends nothing. */
 var FORM_ENDPOINTS = {
   newsletter: '',
-  contact: 'https://formsubmit.co/ajax/kendall.cousins.05@gmail.com', // emails each message via FormSubmit
+  contact: 'https://script.google.com/macros/s/AKfycbxKYeisCyRjuVWu-7DYzqb8-RUZKpBBGIZJwab8h33MSfLf0grI4D-Vi3dh-qn4_0pk/exec', // paste your Google Apps Script Web app URL here (see google-apps-script/contact-form.gs); saves to the Sheet and emails you
   application: 'https://formsubmit.co/ajax/kendall.cousins.05@gmail.com' // emails each application (with résumé) via FormSubmit
 };
 
@@ -220,9 +220,14 @@ var HOURS = {
       $('[data-f="detail"]', aside).textContent = r.getAttribute('data-detail');
       $('[data-f="price"]', aside).textContent = r.getAttribute('data-price');
       var src = r.getAttribute('data-img'), box = $('.photo', aside);
-      if (src && box) { // swap the featured photo (img is re-created if an earlier one failed to load)
+      if (src && box) { // swap the featured photo; a missing file is hidden (the grey label shows) and logged
         var img = $('img', box);
-        if (!img) { img = document.createElement('img'); img.onerror = function () { this.remove(); }; box.appendChild(img); }
+        if (!img) {
+          img = document.createElement('img');
+          img.onerror = function () { this.hidden = true; if (window.console) console.warn('[The Library] Photo not found: ' + this.src + '. Check the photo name in content/drinks.js matches the file exactly (capital letters, spaces, .jpg/.jpeg).'); };
+          img.onload = function () { this.hidden = false; };
+          box.appendChild(img);
+        }
         img.src = src; img.alt = r.getAttribute('data-name');
       }
       var a = $('[data-f="url"]', aside), url = r.getAttribute('data-url');
@@ -279,8 +284,10 @@ var HOURS = {
   function send(kind, form, data) {
     var url = FORM_ENDPOINTS[kind];
     if (!url) { if (window.console) console.info('[The Library] No endpoint set for the ' + kind + ' form, so nothing was sent. Add one in assets/js/site.js.'); return Promise.resolve(true); }
+    /* Google Apps Script can't answer a CORS preflight, so it gets the JSON as plain text */
+    var ctype = url.indexOf('script.google.com') > -1 ? 'text/plain;charset=utf-8' : 'application/json';
     var opts = data
-      ? { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'application/json', Accept: 'application/json' } }
+      ? { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': ctype, Accept: 'application/json' } }
       : { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } };
     return fetch(url, opts)
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
@@ -341,6 +348,8 @@ var HOURS = {
         Name: (v('#c-first') + ' ' + v('#c-last')).trim(),
         Email: email.value.trim(),
         Phone: v('#c-phone') || 'Not given',
+        Topic: topic ? topic.value : 'General',
+        For: who.value,
         Message: msg.value.trim()
       };
       send('contact', form, payload).then(function (ok) { if (ok) done(form, { first: first.value.trim(), email: email.value.trim() }); else failed(form); });
@@ -412,3 +421,4 @@ var HOURS = {
     });
   });
 })();
+
