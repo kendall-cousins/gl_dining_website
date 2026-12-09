@@ -268,6 +268,11 @@ legend{padding:0;margin-bottom:8px}
 .pills input:focus-visible + span{outline:3px solid var(--ink);outline-offset:2px}
 .pills input:checked + span::before{content:'✓' / ''} /* decorative: checked state is already announced */
 .pills.sm input:checked + span::before{content:none}
+/* job application: shifts per day (one row per day) */
+.shiftgrid{gap:10px}
+.shiftrow{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line,#e5ddd0)}
+.shiftrow .day{width:104px;font-weight:600;font-size:15px;color:var(--ink)}
+.shiftrow .pills.sm span{min-width:88px}
 .form-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:20px;border-top:1px solid #e2d6c1;flex-wrap:wrap}
 .linkbtn{min-height:44px;padding:0;background:none;border:none;color:var(--gold);font-weight:600;font-size:15px;cursor:pointer;text-decoration:underline}
 .backbtn{min-height:48px;padding:0 18px 0 0;background:none;border:none;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer;text-decoration:underline}
