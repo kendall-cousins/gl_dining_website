@@ -28,9 +28,11 @@ Every photo spot shows a labelled placeholder until a matching file exists. Put 
 
 ## Make the forms send
 
-The contact form keeps the site's own design but sends its answers to a Google Form, which saves them to a linked Google Sheet and can email you for each new response. The Form's `formResponse` URL is in `FORM_ENDPOINTS.contact`, and each question's `entry.###` ID is in `GOOGLE_FORM_FIELDS`, both at the top of `assets/js/site.js`. If you add, delete or recreate a question in the Google Form, update its ID there. The job application checks what people type and shows a confirmation, but **sends nothing until you connect it**: create a form at formspree.io and paste its URL into `FORM_ENDPOINTS.application`.
+The contact form keeps the site's own design but sends its answers to a Google Form, which saves them to a linked Google Sheet and can email you for each new response. The Form's `formResponse` URL is in `FORM_ENDPOINTS.contact`, and each question's `entry.###` ID is in `GOOGLE_FORM_FIELDS`, both at the top of `assets/js/site.js`. If you add, delete or recreate a question in the Google Form, update its ID there.
 
-File uploads (the résumé field) need a paid Formspree plan. On the free plan, applications arrive without the attachment.
+The job application works the same way with its own Google Form ("Work at The Library"): its URL is in `FORM_ENDPOINTS.application` and its question IDs are in `GOOGLE_FORM_FIELDS.application`. Multiple-choice and checkbox answers on the site must match the Google Form's choices exactly (for example "Line Cook" and "18-20" with a plain hyphen).
+
+Google Forms can't accept file uploads from the site, so applicants paste a link to their résumé instead.
 
 ## Editing content
 
