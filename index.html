@@ -158,6 +158,17 @@ Sun 10am–12am</div></div>
     </div>
   </section>
 </main>
+<!-- Winter patio popup: shows automatically in Dec, Jan and Feb (data-season = month numbers), once per visit. Nothing to turn on or off. -->
+<dialog class="season-pop" id="winter-patio" data-season="12,1,2" aria-labelledby="wp-title" aria-describedby="wp-body">
+  <button class="pop-x" type="button" data-close-dialog aria-label="Close">&times;</button>
+  <div class="eyebrow">Winter on the patio</div>
+  <h2 class="h3" id="wp-title">Heaters and blankets are ready for you.</h2>
+  <div id="wp-body" class="stack" style="gap:10px">
+    <p class="body">Want to sit out on the patio in the cold? We have heaters and blankets available. Our staff are trained to be attentive to your needs and will do whatever they can to keep you comfortable!</p>
+    <p class="body">Prefer to stay warm? Inside seating is available too.</p>
+  </div>
+  <div class="btn-row"><button class="btn btn-dark" type="button" data-close-dialog>Sounds good</button><a class="btn btn-line" href="#visit" data-close-dialog>Hours &amp; directions</a></div>
+</dialog>
 <footer class="site-footer">
   <div class="fcols">
     <div class="fcol"><a class="flogo" href="index.html">THE LIBRARY</a><p style="color:#cbbfa9;max-width:280px">Bar &amp; grill. Norman's English-style meeting house since 1997.</p></div>
