@@ -1,24 +1,46 @@
 /* The Library Bar & Grill — site behaviour (no libraries needed) */
 
 /* ===== Form settings =====
-   Paste a form endpoint for each form to make it send real submissions.
-   Free option: create forms at https://formspree.io and paste their URLs, e.g. 'https://formspree.io/f/abcdwxyz'.
+   Each form sends to a Google Form: paste its link ending in /formResponse (not /viewform),
+   and list its question IDs in GOOGLE_FORM_FIELDS below.
    While an endpoint is empty, the form validates and shows its success message but sends nothing. */
 var FORM_ENDPOINTS = {
   newsletter: '',
   contact: 'https://docs.google.com/forms/d/e/1FAIpQLSeouaeo8VN2U46WP-9A7UwreatG8WNQj2hHzEXLhjMavzP4vA/formResponse', // Google Form (ends in formResponse, not viewform)
-  application: 'https://formsubmit.co/ajax/kendall.cousins.05@gmail.com' // emails each application (with résumé) via FormSubmit
+  application: 'https://docs.google.com/forms/d/e/1FAIpQLSd1pxlMYGfKLd1MgWsm9eyhEcSPVTwSKVRO_CoYCtR1A64O5A/formResponse' // Google Form "Work at The Library"
 };
 
-/* Google Form question IDs for the contact form (from the form's "Get pre-filled link": entry.###).
-   If you add, delete or recreate a question in the Google Form, its ID changes: update it here. */
+/* Google Form question IDs (from each form's "Get pre-filled link": entry.###).
+   If you add, delete or recreate a question in a Google Form, its ID changes: update it here.
+   Multiple-choice and checkbox answers must match the Google Form's choices exactly. */
 var GOOGLE_FORM_FIELDS = {
-  First: 'entry.581600195',    // First Name
-  Last: 'entry.748452907',     // Last Name (required in the Google Form)
-  Email: 'entry.1545818386',   // Email
-  Phone: 'entry.1110471203',   // Phone Number
-  Topic: 'entry.1215784795',   // Topic (choices must match the site's: General, Private event, Feedback, Press)
-  Message: 'entry.502309698'   // Message
+  contact: {
+    First: 'entry.581600195',    // First Name
+    Last: 'entry.748452907',     // Last Name (required in the Google Form)
+    Email: 'entry.1545818386',   // Email
+    Phone: 'entry.1110471203',   // Phone Number
+    Topic: 'entry.1215784795',   // Topic: General, Private event, Feedback, Press
+    Message: 'entry.502309698'   // Message
+  },
+  application: {
+    First: 'entry.1940007773',        // First Name
+    Last: 'entry.393220403',          // Last Name
+    Email: 'entry.1541498510',        // Email
+    Phone: 'entry.1547281438',        // Phone
+    Position: 'entry.1123946449',     // Position: Server, Bartender, Line Cook, Host, Dishwasher
+    /* "Availability" grid, one row per day (each optional); answers: Opening shift, Midday, Closing shift */
+    Monday: 'entry.291672929',
+    Tuesday: 'entry.2004863790',
+    Wednesday: 'entry.935673459',
+    Thursday: 'entry.879706619',
+    Friday: 'entry.323142376',
+    Saturday: 'entry.1737076369',
+    Sunday: 'entry.402105034',
+    Availability: 'entry.1774406381', // Anything else about your availability (optional)
+    Age: 'entry.1661669558',          // Age: Under 18, 18-20 (plain hyphen), 21+
+    Experience: 'entry.1887891387',   // Restaurant experience (optional)
+    Resume: 'entry.1839432217'        // Resume link (optional)
+  }
 };
 
 /* Opening hours, Sunday..Saturday: [open hour, close hour] in 24h; 26 = 2am the next day. */
@@ -296,10 +318,13 @@ var HOURS = {
     var url = FORM_ENDPOINTS[kind];
     if (!url) { if (window.console) console.info('[The Library] No endpoint set for the ' + kind + ' form, so nothing was sent. Add one in assets/js/site.js.'); return Promise.resolve(true); }
     /* Google Forms: send the answers to the form's entry IDs. Google doesn't let the page read its reply
-       ('no-cors'), so if the request goes out, it counts as sent. */
+       ('no-cors'), so if the request goes out, it counts as sent. A list (checkboxes) sends one value per box. */
     if (data && url.indexOf('docs.google.com/forms') > -1) {
-      var fields = new URLSearchParams();
-      Object.keys(GOOGLE_FORM_FIELDS).forEach(function (k) { if (data[k] != null) fields.append(GOOGLE_FORM_FIELDS[k], data[k]); });
+      var fields = new URLSearchParams(), ids = GOOGLE_FORM_FIELDS[kind] || {};
+      Object.keys(ids).forEach(function (k) {
+        if (data[k] == null || data[k] === '') return;
+        [].concat(data[k]).forEach(function (one) { fields.append(ids[k], one); });
+      });
       return fetch(url, { method: 'POST', mode: 'no-cors', body: fields })
         .then(function () { return true; })
         .catch(function (err) { if (window.console) console.warn('[The Library] ' + kind + ' form could not reach Google Forms: ' + err); return false; });
@@ -375,7 +400,8 @@ var HOURS = {
     var steps = $$('.astep', form), step = 0;
     var labels = $$('[data-steps] li').map(function (li) { return li.textContent.replace(/^\d+/, '').trim(); });
     var back = $('[data-back]', form), next = $('[data-next]', form), bars = $$('.stepbar .bars i', form), stepLabel = $('[data-steplabel]', form), announce = $('[data-step-announce]', form);
-    var file = $('[data-resume]', form), fileLabel = $('[data-resume-label]', form), fileDefault = fileLabel.innerHTML;
+    var DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    function shifts(day) { return checked('shift-' + day); }
     function val(n) { var el = form.elements[n]; return el ? (el.value || '').trim() : ''; }
     function checked(n) { return $$('input[name="' + n + '"]:checked', form).map(function (i) { return i.value; }); }
     function show(n) {
@@ -390,8 +416,10 @@ var HOURS = {
       var apply = document.getElementById('apply'); if (apply && apply.getBoundingClientRect().top < 0) apply.scrollIntoView({ behavior: 'smooth' });
     }
     function review() {
-      var f = file.files && file.files[0];
-      var rows = [['Name', (val('first') + ' ' + val('last')).trim(), 0], ['Email', val('email'), 0], ['Phone', val('phone'), 0],['Position', val('position'), 1], ['Days', checked('days').join(', '), 1], ['Age', checked('age').join(''), 1], ['Résumé', f ? f.name : 'Not attached', 2]];
+      var short = function (s) { return s.replace(' shift', ''); };
+      var rows = [['Name', (val('first') + ' ' + val('last')).trim(), 0], ['Email', val('email'), 0], ['Phone', val('phone'), 0], ['Position', val('position'), 1]]
+        .concat(DAYS.map(function (d) { return [d, shifts(d).map(short).join(', ') || 'Not available', 1]; }))
+        .concat([['Availability notes', val('availability') || 'None', 1], ['Age', checked('age').join('').replace('-', '–'), 1], ['Experience', val('experience') ? 'Added' : 'None', 2], ['Résumé link', val('resume') || 'None', 2]]);
       var dl = $('[data-review]', form); dl.innerHTML = '';
       rows.forEach(function (r) {
         var d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'), a = document.createElement('a');
@@ -408,30 +436,43 @@ var HOURS = {
           .forEach(function (c) { var el = $('#app-' + c[0], form), ok = c[2](el.value.trim()); setErr(el, ok ? '' : c[1]); if (!ok) bad = bad || el; });
       }
       if (n === 1) {
-        var role = val('position'), days = checked('days'), age = checked('age')[0];
+        var role = val('position'), age = checked('age')[0];
         groupErr(form, 'position', role ? '' : 'Choose a position.'); $('#app-role', form).setAttribute('aria-invalid', role ? 'false' : 'true'); if (!role) bad = bad || $('#app-role', form);
-        groupErr(form, 'days', days.length ? '' : 'Pick at least one day.'); if (!days.length) bad = bad || $('input[name="days"]', form);
+        /* days can be left blank (not available), but an applicant needs at least one shift somewhere in the week */
+        var any = DAYS.some(function (d) { return shifts(d).length; });
+        groupErr(form, 'shifts', any ? '' : 'Pick at least one shift you can work.');
+        if (!any) bad = bad || $('input[name="shift-Monday"]', form);
         var ae = !age ? 'Choose your age range.' : (role === 'Bartender' && age !== '21+') ? 'Bar roles require applicants to be 21 or older.' : age === 'Under 18' ? 'Applicants must be 18 or older.' : '';
         groupErr(form, 'age', ae); if (ae) bad = bad || $('input[name="age"]', form);
       }
       if (n === 2) {
-        var f = file.files && file.files[0], fe = f && f.size > 5 * 1024 * 1024 ? 'That file is over 5 MB. Choose a smaller one.' : '';
-        groupErr(form, 'resume', fe); if (fe) bad = file;
+        var link = $('#app-resume', form), lv = link.value.trim();
+        if (lv && !/^https?:\/\//i.test(lv) && /\.[a-z]{2,}/i.test(lv)) { lv = 'https://' + lv; link.value = lv; } // accept "drive.google.com/…"
+        var le = lv && !/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(lv) ? 'Paste a full link, like https://drive.google.com/…' : '';
+        setErr(link, le); if (le) bad = link;
       }
       if (bad) bad.focus();
       return !bad;
     }
-    $$('input,select,textarea', form).forEach(function (i) { i.addEventListener('input', function () { setErr(i, ''); }); i.addEventListener('change', function () { groupErr(form, i.name, ''); if (i.id === 'app-role') i.setAttribute('aria-invalid', 'false'); }); });
-    file.addEventListener('change', function () { var f = file.files[0]; fileLabel.innerHTML = f ? '<b style="color:var(--ok)">✓</b>&nbsp;' + f.name.replace(/[<>&]/g, '') + ' · ' + Math.max(1, Math.round(f.size / 1024)) + ' KB' : fileDefault; });
+    $$('input,select,textarea', form).forEach(function (i) { i.addEventListener('input', function () { setErr(i, ''); }); i.addEventListener('change', function () { groupErr(form, i.name.indexOf('shift-') === 0 ? 'shifts' : i.name, ''); if (i.id === 'app-role') i.setAttribute('aria-invalid', 'false'); }); });
     back.addEventListener('click', function () { show(Math.max(0, step - 1)); });
-    form._onReset = function () { fileLabel.innerHTML = fileDefault; show(0); };
+    form._onReset = function () { show(0); };
     bindReset(form);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!validate(step)) return;
       if (step < 3) { show(step + 1); return; }
       next.disabled = true;
-      send('application', form).then(function (ok) { next.disabled = false; if (ok) done(form, { first: val('first') || 'there' }); else failed(form); });
+      var payload = {   // keys match GOOGLE_FORM_FIELDS.application at the top of this file
+        First: val('first'), Last: val('last'), Email: val('email'), Phone: val('phone'),
+        Position: val('position'),
+        Availability: val('availability'),
+        Age: checked('age')[0],
+        Experience: val('experience'),
+        Resume: val('resume')
+      };
+      DAYS.forEach(function (d) { payload[d] = shifts(d); });   // e.g. Monday: ['Opening shift', 'Closing shift']
+      send('application', form, payload).then(function (ok) { next.disabled = false; if (ok) done(form, { first: val('first') || 'there' }); else failed(form); });
     });
   });
 })();
