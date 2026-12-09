@@ -84,16 +84,45 @@ var HOURS = {
 
   /* popups: a link with data-open-dialog="id" opens <dialog id="id">.
      The link keeps its own href (e.g. tel:) as a fallback if dialogs aren't supported. */
-  $$('[data-open-dialog]').forEach(function (link) {
-    var dlg = document.getElementById(link.getAttribute('data-open-dialog'));
-    if (!dlg || typeof dlg.showModal !== 'function') return;
-    link.addEventListener('click', function (e) { e.preventDefault(); dlg.showModal(); });
+  function wireDialog(dlg) { // close buttons + click outside the box to close (Escape works on its own)
+    if (dlg._wired) return; dlg._wired = true;
     $$('[data-close-dialog]', dlg).forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
-    dlg.addEventListener('click', function (e) { // click outside the box to close
+    dlg.addEventListener('click', function (e) {
       if (e.target !== dlg) return;
       var r = dlg.getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
     });
+  }
+  $$('[data-open-dialog]').forEach(function (link) {
+    var dlg = document.getElementById(link.getAttribute('data-open-dialog'));
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    wireDialog(dlg);
+    link.addEventListener('click', function (e) { e.preventDefault(); dlg.showModal(); });
+  });
+
+  /* seasonal popups: <dialog data-season="12,1,2"> opens by itself during those months (Norman, OK time),
+     once per visit: it won't come back when the visitor returns to the home page, only after they close the tab and come back later.
+     To preview it any time of year, add ?preview-popup to the address, e.g. index.html?preview-popup */
+  $$('dialog[data-season]').forEach(function (dlg) {
+    if (typeof dlg.showModal !== 'function') return;
+    var month;
+    try { month = Number(new Intl.DateTimeFormat('en-US', { month: 'numeric', timeZone: 'America/Chicago' }).format(new Date())); }
+    catch (e) { month = new Date().getMonth() + 1; }
+    var preview = /[?&]preview-popup\b/.test(location.search);
+    var inSeason = dlg.getAttribute('data-season').split(',').map(Number).indexOf(month) > -1;
+    if (!inSeason && !preview) return;
+    var key = 'popup-seen-' + dlg.id, seen = false;
+    try { seen = !!sessionStorage.getItem(key); } catch (e) {}
+    if (seen && !preview) return;
+    wireDialog(dlg);
+    function open() {
+      setTimeout(function () { // wait for the book loader to fade out
+        if (dlg.open) return;
+        dlg.showModal();
+        try { sessionStorage.setItem(key, '1'); } catch (e) {}
+      }, 700);
+    }
+    if (document.readyState === 'complete') open(); else window.addEventListener('load', open);
   });
 
   /* footer year */
