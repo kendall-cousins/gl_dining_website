@@ -28,7 +28,7 @@ var GOOGLE_FORM_FIELDS = {
     Email: 'entry.1541498510',        // Email
     Phone: 'entry.1547281438',        // Phone
     Position: 'entry.1123946449',     // Position: Server, Bartender, Line Cook, Host, Dishwasher
-    /* "Availability" grid, one row per day (each optional); answers: Opening shift, Midday, Closing shift */
+    /* "Availability" checkbox grid, one row per day (each optional); answers: Opening/Lunches, Closing/Evenings */
     Monday: 'entry.291672929',
     Tuesday: 'entry.2004863790',
     Wednesday: 'entry.935673459',
@@ -37,9 +37,22 @@ var GOOGLE_FORM_FIELDS = {
     Saturday: 'entry.1737076369',
     Sunday: 'entry.402105034',
     Availability: 'entry.1774406381', // Anything else about your availability (optional)
+   /* "When can you start?" is a date question: Google takes it as three parts */
+    StartYear: 'entry.1833681654_year',
+    StartMonth: 'entry.1833681654_month',
+    StartDay: 'entry.1833681654_day',
+    /* Required in the Google Form (Google drops the whole submission if one is missing, so the site requires them too):
+       start date, Hours, WorkAuth, Felony, Removed, Disability, Verify */
+    Hours: 'entry.451865594',         // How many hours per week are you interested in?
     Age: 'entry.1661669558',          // Age: Under 18, 18-20 (plain hyphen), 21+
+    WorkAuth: 'entry.502055839',      // Citizen of / legally permitted to work in the US: Yes, No
+    Felony: 'entry.1215252890',       // Convicted of a felony? If yes, explain
+    Removed: 'entry.1697082715',      // Ever removed from a position? If yes, explain
+    Disability: 'entry.1932650938',   // Physical disabilities that would prevent working the position? If yes, explain
     Experience: 'entry.1887891387',   // Restaurant experience (optional)
-    Resume: 'entry.1839432217'        // Resume link (optional)
+    Resume: 'entry.1839432217',       // Resume link (optional)
+    Verify: 'entry.1414239075',       // Permission to verify these statements: Yes, No
+    Referral: 'entry.1000308304'      // Referred by a former or current employee?
   }
 };
 
@@ -461,11 +474,16 @@ var HOURS = {
       var apply = document.getElementById('apply'); if (apply && apply.getBoundingClientRect().top < 0) apply.scrollIntoView({ behavior: 'smooth' });
     }
     function review() {
-      var short = function (s) { return s.replace(' shift', ''); };
+      var brief = function (s) { return s.length > 60 ? s.slice(0, 57).trim() + '…' : s; };
+      var start = val('start'), startText = '';
+      if (start) { var p = start.split('-'); startText = new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
       var rows = [['Name', (val('first') + ' ' + val('last')).trim(), 0], ['Email', val('email'), 0], ['Phone', val('phone'), 0], ['Position', val('position'), 1]]
-        .concat(DAYS.map(function (d) { return [d, shifts(d).map(short).join(', ') || 'Not available', 1]; }))
-        .concat([['Availability notes', val('availability') || 'None', 1], ['Age', checked('age').join('').replace('-', '–'), 1], ['Experience', val('experience') ? 'Added' : 'None', 2], ['Résumé link', val('resume') || 'None', 2]]);
-      var dl = $('[data-review]', form); dl.innerHTML = '';
+        .concat(DAYS.map(function (d) { return [d, shifts(d).join(', ') || 'Not available', 1]; }))
+        .concat([['Availability notes', val('availability') || 'None', 1], ['Start date', startText || 'Not given', 1], ['Hours per week', val('hours') || 'Not given', 1],
+          ['Age', checked('age').join('').replace('-', '–'), 1], ['Work authorization', checked('workauth')[0] || 'Not given', 1],
+          ['Experience', val('experience') ? 'Added' : 'None', 2], ['Résumé link', val('resume') || 'None', 2],
+          ['Felony', brief(val('felony')) || 'Not given', 2], ['Removed from a position', brief(val('removed')) || 'Not given', 2], ['Physical limitations', brief(val('disability')) || 'Not given', 2],
+          ['Permission to verify', checked('verify')[0] || 'Not given', 2], ['Referred by', val('referral') || 'Not given', 2]]);
       rows.forEach(function (r) {
         var d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'), a = document.createElement('a');
         dt.textContent = r[0]; dd.textContent = r[1] || '—'; a.href = '#apply'; a.textContent = 'Edit'; a.setAttribute('aria-label', 'Edit ' + r[0]);
@@ -487,14 +505,27 @@ var HOURS = {
         var any = DAYS.some(function (d) { return shifts(d).length; });
         groupErr(form, 'shifts', any ? '' : 'Pick at least one shift you can work.');
         if (!any) bad = bad || $('input[name="shift-Monday"]', form);
+        /* start date: the browser reports a half-typed date as empty, so say "full date" */
+        var sd = $('#app-start', form), se = sd.value ? '' : (sd.validity && sd.validity.badInput) ? 'Enter a full date.' : 'Choose the date you could start.';
+        setErr(sd, se); if (se) bad = bad || sd;
+        var hrs = $('#app-hours', form), he = hrs.value.trim() ? '' : 'Enter how many hours a week you want.';
+        setErr(hrs, he); if (he) bad = bad || hrs;
         var ae = !age ? 'Choose your age range.' : (role === 'Bartender' && age !== '21+') ? 'Bar roles require applicants to be 21 or older.' : age === 'Under 18' ? 'Applicants must be 18 or older.' : '';
         groupErr(form, 'age', ae); if (ae) bad = bad || $('input[name="age"]', form);
+        var wa = checked('workauth')[0];
+        groupErr(form, 'workauth', wa ? '' : 'Choose Yes or No.'); if (!wa) bad = bad || $('input[name="workauth"]', form);
       }
       if (n === 2) {
         var link = $('#app-resume', form), lv = link.value.trim();
         if (lv && !/^https?:\/\//i.test(lv) && /\.[a-z]{2,}/i.test(lv)) { lv = 'https://' + lv; link.value = lv; } // accept "drive.google.com/…"
         var le = lv && !/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(lv) ? 'Paste a full link, like https://drive.google.com/…' : '';
         setErr(link, le); if (le) bad = link;
+        ['felony', 'removed', 'disability'].forEach(function (k) { // required by the Google Form: "No" is a fine answer
+          var el = $('#app-' + k, form), ok = !!el.value.trim();
+          setErr(el, ok ? '' : 'Answer "No", or explain.'); if (!ok) bad = bad || el;
+        });
+        var vf = checked('verify')[0];
+        groupErr(form, 'verify', vf ? '' : 'Choose Yes or No.'); if (!vf) bad = bad || $('input[name="verify"]', form);
       }
       if (bad) bad.focus();
       return !bad;
@@ -512,10 +543,16 @@ var HOURS = {
         First: val('first'), Last: val('last'), Email: val('email'), Phone: val('phone'),
         Position: val('position'),
         Availability: val('availability'),
+        Hours: val('hours'),
         Age: checked('age')[0],
+        WorkAuth: checked('workauth')[0],
+        Felony: val('felony'), Removed: val('removed'), Disability: val('disability'),
         Experience: val('experience'),
-        Resume: val('resume')
+        Resume: val('resume'),
+        Verify: checked('verify')[0],
+        Referral: val('referral')
       };
+      if (val('start')) { var sp = val('start').split('-'); payload.StartYear = sp[0]; payload.StartMonth = String(+sp[1]); payload.StartDay = String(+sp[2]); }   // "2027-01-05" -> 2027, 1, 5
       DAYS.forEach(function (d) { payload[d] = shifts(d); });   // e.g. Monday: ['Opening shift', 'Closing shift']
       send('application', form, payload).then(function (ok) { next.disabled = false; if (ok) done(form, { first: val('first') || 'there' }); else failed(form); });
     });
