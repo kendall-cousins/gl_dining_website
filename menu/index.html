@@ -5,17 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Menu · The Library</title>
 <meta name="description" content="The Library menu: nachos, quesadillas, burgers, sammies, pizzas and sweets.">
-<!-- Link previews (iMessage, Facebook, Slack, X...). Image is 1200x630. -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="The Library Bar &amp; Grill">
-<meta property="og:title" content="Menu · The Library Bar &amp; Grill">
-<meta property="og:description" content="The Library menu: nachos, quesadillas, burgers, sammies, pizzas and sweets.">
-<meta property="og:url" content="https://kendall-cousins.github.io/gl_dining_website/menu/">
-<meta property="og:image" content="https://kendall-cousins.github.io/gl_dining_website/images/share-preview.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Library's brick patio and front entrance on Boyd Street, with the Library Bar &amp; Grill sign">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/jpeg" href="../images/library-logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,46 +12,84 @@
 <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
 <body class="theme-lib">
-<div class="loader" data-loader role="status"><div class="book" aria-hidden="true"><i class="bk-cover"></i><i class="bk-left"></i><i class="bk-right"></i><i class="bk-page"></i><i class="bk-page"></i><i class="bk-page"></i><i class="bk-front"></i></div><span class="loader-t">Opening the book…</span></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header" data-header>
   <div class="navrow">
-    <a class="logo" href="../index.html" aria-label="The Library home"><img class="logo-img" src="../images/library-logo-badge.jpg" alt="The Library Bar &amp; Grill" width="993" height="399"></a>
-    <nav class="mainnav" aria-label="Main"><a class="nl" href="../menu/index.html" aria-current="page">Menu</a><a class="nl" href="../on-tap/index.html">On tap</a><a class="nl" href="../index.html#visit">Visit</a><a class="nl" href="../index.html#contact">Contact</a><a class="nl" href="../index.html#apply">Careers</a><a class="cta cta-rest" href="tel:+14053667465">Call (405) 366-7465</a></nav>
+    <a class="logo" href="../index.html" aria-label="The Library home"><img class="logo-img" src="../images/library-logo-badge.png" alt="The Library Bar &amp; Grill" width="360" height="144"><span class="logo-tagline">BY GL DINING</span></a>
+    <nav class="mainnav" aria-label="Main"><a class="nl" href="../index.html">Home</a><a class="nl" href="../menu/index.html" aria-current="page">Menu</a><a class="nl" href="../on-tap/index.html">On Tap</a><a class="nl" href="../visit/index.html">Visit</a><a class="nl" href="../contact/index.html">Contact</a><a class="nl" href="../careers/index.html">Careers</a><a class="cta cta-rest" href="tel:+14053667465">Call<span class="cta-num"> (405) 366-7465</span></a></nav>
     <div class="mobile-actions"><a class="call-sm" href="tel:+14053667465">Call</a><button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button></div>
   </div>
-  <nav class="drawer" id="drawer" aria-label="Mobile"><a class="dl" href="../menu/index.html" aria-current="page">Menu</a><a class="dl" href="../on-tap/index.html">On tap</a><a class="dl" href="../index.html#visit">Visit</a><a class="dl" href="../index.html#contact">Contact</a><a class="dl" href="../index.html#apply">Careers</a><a class="dcta" href="tel:+14053667465">Call (405) 366-7465</a></nav>
-</header><main id="main" tabindex="-1">
+  <nav class="drawer" id="drawer" aria-label="Mobile"><a class="dl" href="../index.html">Home</a><a class="dl" href="../menu/index.html" aria-current="page">Menu</a><a class="dl" href="../on-tap/index.html">On Tap</a><a class="dl" href="../visit/index.html">Visit</a><a class="dl" href="../contact/index.html">Contact</a><a class="dl" href="../careers/index.html">Careers</a><a class="dcta" href="tel:+14053667465">Call (405) 366-7465</a></nav>
+</header><main id="main">
 <section class="intro">
     <nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">The Library</a><span aria-hidden="true">/</span><span aria-current="page">Menu</span></nav>
     <div class="intro-row">
       <div class="stack" style="gap:12px"><h1 class="h1r">Menu</h1><p class="lead">Served all day. Items and prices change with the seasons.</p></div>
       <div class="btn-row" style="align-items:center">
-        <a class="btn btn-line" style="min-height:47px;padding:0 20px" href="../menus/the-library-menu.pdf" target="_blank" rel="noopener">View PDF<span class="sr-only"> (opens in a new tab)</span></a>
+        <a class="btn btn-line" href="../menus/the-library-menu.pdf" target="_blank" rel="noopener">Download PDF</a>
       </div>
     </div>
   </section>
   <div class="chipbar">
-    <!-- The menu sections and dishes live in content/menu.js. Edit that file, not this page. -->
-    <nav class="chips" aria-label="Menu sections" data-chips></nav>
+    <nav class="chips" aria-label="Menu sections" data-chips><a class="chip" href="#menu-0" aria-current="true">Appetizers</a><a class="chip" href="#menu-1">Nachos</a><a class="chip" href="#menu-2">Quesadillas</a><a class="chip" href="#menu-3">Salads &amp; Soups</a><a class="chip" href="#menu-4">Burgers &amp; Sammies</a><a class="chip" href="#menu-5">Pizzas</a><a class="chip" href="#menu-6">Sweets</a><a class="chip" href="#menu-7">Drinks</a></nav>
     
   </div>
-  <div class="msecs" data-menu></div>
+  <div class="msecs">
+    <section class="msec" id="menu-0">
+      <div class="mhead"><h2>Appetizers</h2></div>
+      
+      <div class="mitems"><div class="mitem"><div class="t"><div class="n">House Made Salsa</div><div class="d">Served with chips</div></div><span class="p">$4.95</span></div><div class="mitem"><div class="t"><div class="n">Made-to-Order Guacamole</div><div class="d">Served with chips &amp; salsa</div></div><span class="p">$9.95</span></div><div class="mitem"><div class="t"><div class="n">Spinach Queso Dip</div><div class="d">Served with chips &amp; salsa</div></div><span class="p">$10.95</span></div><div class="mitem"><div class="t"><div class="n">Roasted Garlic Hummus</div><div class="d">Served with toast points &amp; carrots</div></div><span class="p">$8.95</span></div><div class="mitem"><div class="t"><div class="n">Sourdough Pretzel</div><div class="d">Choice of IPA mustard, beer cheese, or ranch. Two pretzels $10.95</div></div><span class="p">$5.95</span></div></div>
+    </section>
+    <section class="msec" id="menu-1">
+      <div class="mhead"><h2>Nachos</h2></div>
+      <p class="mnote">Served with pico de gallo &amp; salsa.</p>
+      <div class="mitems"><div class="mitem"><div class="t"><div class="n">Cheese only</div><div class="d">½ order $5.50</div></div><span class="p">$9.95</span></div><div class="mitem"><div class="t"><div class="n">Veggie</div><div class="d">Green pepper, onion, mushrooms, tomatoes, &amp; black olives. ½ order $6.95</div></div><span class="p">$11.95</span></div><div class="mitem"><div class="t"><div class="n">Chicken</div><div class="d">½ order $7.95</div></div><span class="p">$13.95</span></div><div class="mitem"><div class="t"><div class="n">House-smoked Pulled Pork</div><div class="d">½ order $7.50</div></div><span class="p">$12.95</span></div><div class="mitem"><div class="t"><div class="n">Homemade Pot Roast</div><div class="d">½ order $7.95</div></div><span class="p">$13.95</span></div></div>
+    </section>
+    <section class="msec" id="menu-2">
+      <div class="mhead"><h2>Quesadillas</h2></div>
+      <p class="mnote">Served with salsa.</p>
+      <div class="mitems"><div class="mitem"><div class="t"><div class="n">Veggie</div><div class="d">Cheese, green peppers, red onions, black olives, mushrooms, &amp; tomatoes</div></div><span class="p">$10.95</span></div><div class="mitem"><div class="t"><div class="n">Chicken</div><div class="d">Chicken, cheese, green peppers, red onions, &amp; tomatoes</div></div><span class="p">$12.95</span></div><div class="mitem"><div class="t"><div class="n">House-smoked Pulled Pork</div><div class="d">Pulled pork, cheese, green peppers, red onions, &amp; tomatoes</div></div><span class="p">$12.95</span></div><div class="mitem"><div class="t"><div class="n">Homemade Pot Roast</div><div class="d">Roast, cheese, green peppers, red onions, &amp; tomatoes</div></div><span class="p">$12.95</span></div></div>
+    </section>
+    <section class="msec" id="menu-3">
+      <div class="mhead"><h2>Salads &amp; Soups</h2></div>
+      <p class="mnote">Salad dressings: ranch, honey mustard, Italian, balsamic &amp; oil, or raspberry vinaigrette.</p>
+      <div class="mitems"><div class="mitem"><div class="t"><div class="n">Library Salad</div><div class="d">Greens, cheese, tomatoes, &amp; mushrooms. Add blackened chicken for $4</div></div><span class="p">$10.95</span></div><div class="mitem"><div class="t"><div class="n">Dinner Salad</div><div class="d">Greens, cheese, tomatoes, &amp; mushrooms</div></div><span class="p">$5.95</span></div><div class="mitem"><div class="t"><div class="n">Pot Roast in a Bread Bowl</div><div class="d">Chunks of roast, gravy, green beans, corn, &amp; carrots simmering in our baked sourdough bowl</div></div><span class="p">$11.95</span></div><div class="mitem"><div class="t"><div class="n">Soup in a Bread Bowl</div><div class="d">Ask your server what we have today</div></div><span class="p">$10.95</span></div></div>
+    </section>
+    <section class="msec" id="menu-4">
+      <div class="mhead"><h2>Burgers &amp; Sammies</h2></div>
+      <p class="mnote">All sandwiches and burgers come with pickle spear, potato chips, and appropriate fixins.</p>
+      <div class="mitems"><div class="mitem"><div class="t"><div class="n">Short Rib Grilled Cheese</div><div class="d">Monterey, cheddar, caramelized onion, arugula</div></div><span class="p">$13.95</span></div><div class="mitem"><div class="t"><div class="n">Parmesan Buttered Grilled Cheese</div><div class="d">Monterey &amp; cheddar</div></div><span class="p">$10.95</span></div><div class="mitem"><div class="t"><div class="n">Mushroom Grilled Cheese</div><div class="d">Wild mushroom &amp; arugula</div></div><span class="p">$11.95</span></div><div class="mitem"><div class="t"><div class="n">Library Cheeseburger</div><div class="d">Angus beef, cheddar cheese, &amp; all the proper veggies</div></div><span class="p">$11.95</span></div><div class="mitem"><div class="t"><div class="n">The Onion Cheeseburger</div><div class="d">Angus beef, American cheese, &amp; caramelized onion</div></div><span class="p">$11.95</span></div><div class="mitem"><div class="t"><div class="n">Mushroom Swiss Burger</div><div class="d">The Swiss deserve no credit for this one</div></div><span class="p">$12.95</span></div><div class="mitem"><div class="t"><div class="n">Pot Roast Sliders</div><div class="d">Topped with truffle oil mashed new potatoes &amp; onion tanglers. Does not come with chips or pickle</div></div><span class="p">$12.95</span></div><div class="mitem"><div class="t"><div class="n">House Smoked Pulled Pork Sandwich</div><div class="d">Topped with slaw, pickled red onion, &amp; BBQ sauce</div></div><span class="p">$10.95</span></div></div>
+    </section>
+    <section class="msec" id="menu-5">
+      <div class="mhead"><h2>Pizzas</h2></div>
+      <p class="mnote">10″ pizzas with the freshest ingredients on a hand-rolled dough seasoned with olive oil, fresh herbs, &amp; cornmeal.</p>
+      <div class="mitems"><div class="mitem"><div class="t"><div class="n">Four Cheese</div><div class="d">Blended romano, parmesan, mozzarella, &amp; provolone</div></div><span class="p">$11.95</span></div><div class="mitem"><div class="t"><div class="n">Tomato, Basil, &amp; Garlic</div><div class="d">Ripe red tomatoes over fresh cut basil &amp; house-roasted garlic</div></div><span class="p">$11.95</span></div><div class="mitem"><div class="t"><div class="n">Veggie Pie</div><div class="d">Black olives, red onions, mushrooms, tomatoes, &amp; green peppers</div></div><span class="p">$11.95</span></div><div class="mitem"><div class="t"><div class="n">Pepperoni</div><div class="d">Generous amounts of thinly-sliced, spicy pepperoni</div></div><span class="p">$12.95</span></div><div class="mitem"><div class="t"><div class="n">Italian Sausage</div><div class="d">A hearty helping of chunky, crumbled sausage</div></div><span class="p">$12.95</span></div><div class="mitem"><div class="t"><div class="n">Combo Pizza</div><div class="d">Take the Veggie Pie &amp; add Italian Sausage &amp; Pepperoni</div></div><span class="p">$13.95</span></div><div class="mitem"><div class="t"><div class="n">BBQ Chicken</div><div class="d">A tangy blend of chicken, bacon, cilantro, &amp; BBQ sauce</div></div><span class="p">$13.95</span></div><div class="mitem"><div class="t"><div class="n">Chicken Alfredo</div><div class="d">Blackened chicken, mushrooms &amp; a very creamy alfredo sauce</div></div><span class="p">$13.95</span></div></div>
+    </section>
+    <section class="msec" id="menu-6">
+      <div class="mhead"><h2>Sweets</h2></div>
+      
+      <div class="mitems"><div class="mitem"><div class="t"><div class="n">La Baguette’s Chocolate Delight</div><div class="d">À la mode</div></div><span class="p">$6.95</span></div><div class="mitem"><div class="t"><div class="n">Salted Caramel Pretzel</div><div class="d">Chocolate or hot caramel sauce</div></div><span class="p">$5.95</span></div><div class="mitem"><div class="t"><div class="n">Eli’s New York Style Cheesecake</div><div class="d">Strawberry sauce</div></div><span class="p">$5.95</span></div></div>
+    </section>
+    <section class="msec" id="menu-7">
+      <div class="mhead"><h2>Drinks</h2><a href="../on-tap/index.html">See the full beer list →</a></div>
+      <p class="mnote">Happy hour every day, 3–6pm: all draft beers $2 less than the printed price, plus ½-price nachos and pizzas.</p>
+      <div class="mitems"><div class="mitem"><div class="t"><div class="n">Draft beer</div><div class="d">Light, pale, amber, dark, fruit and rotating taps</div></div><span class="p">$4–11</span></div><div class="mitem"><div class="t"><div class="n">Bottles &amp; cans</div><div class="d">Domestic, import and seltzer</div></div><span class="p">$4–6</span></div><div class="mitem"><div class="t"><div class="n">MIO beer flights</div><div class="d">Pick any 4 made-in-Oklahoma drafts. Price varies slightly</div></div><span class="p"></span></div><div class="mitem"><div class="t"><div class="n">Wine</div><div class="d">White, red and rosé by the glass; bottles $17–42</div></div><span class="p">$4–11</span></div></div>
+    </section>
+  </div>
   <section class="plan">
     <div class="txt"><h2>Planning a visit?</h2><p style="font-size:15px;line-height:1.6;color:var(--ink2)">Tell your server about any allergies or dietary needs before you order. *Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness.</p></div>
-    <div class="btn-row"><a class="btn btn-dark" href="../index.html#visit">Hours &amp; directions</a><a class="btn btn-line" href="tel:+14053667465">Call The Library</a></div>
+    <div class="btn-row"><a class="btn btn-dark" href="../visit/index.html">Hours &amp; directions</a><a class="btn btn-line" href="tel:+14053667465">Call The Library</a></div>
   </section>
 </main>
 <footer class="site-footer">
   <div class="fcols">
     <div class="fcol"><a class="flogo" href="../index.html">THE LIBRARY</a><p style="color:#cbbfa9;max-width:280px">Bar &amp; grill. Norman's English-style meeting house since 1997.</p></div>
-    <div class="fcol"><div class="k">Eat &amp; drink</div><a href="../menu/index.html">Menu</a><a href="../on-tap/index.html">On tap</a><a href="../menus/the-library-menu.pdf" target="_blank" rel="noopener">Menu PDF<span class="sr-only"> (opens in a new tab)</span></a></div>
-    <div class="fcol"><div class="k">Get in touch</div><a href="../index.html#visit">Hours &amp; directions</a><a href="../index.html#contact">Contact</a><a href="../index.html#apply">Careers</a><a href="../accessibility/index.html">Accessibility</a></div>
+    <div class="fcol"><div class="k">Eat &amp; drink</div><a href="../menu/index.html">Menu</a><a href="../on-tap/index.html">On Tap</a><a href="../menus/the-library-menu.pdf" target="_blank" rel="noopener">Menu PDF</a></div>
+    <div class="fcol"><div class="k">Get in touch</div><a href="../visit/index.html">Hours &amp; directions</a><a href="../contact/index.html">Contact</a><a href="../careers/index.html">Careers</a></div>
     <div class="fcol"><div class="k">Visit</div><div>607 W Boyd St<br>Norman, OK 73069<br><a href="tel:+14053667465">(405) 366-7465</a></div></div>
   </div>
-  <div class="fbottom"><span>© <span data-year>2026</span> The Library Bar &amp; Grill · Norman, OK</span><span style="display:flex;gap:20px"><a href="https://www.instagram.com/thelibrarybarandgrillnorman/" target="_blank" rel="noopener">Instagram<span class="sr-only"> (opens in a new tab)</span></a><a href="https://www.facebook.com/LibraryOK/" target="_blank" rel="noopener">Facebook<span class="sr-only"> (opens in a new tab)</span></a></span></div>
-</footer><div class="mbar"><a href="tel:+14053667465" style="background:#264621">Call The Library</a><a href="https://www.google.com/maps/search/?api=1&query=607+W+Boyd+St+Norman+OK" target="_blank" rel="noopener" class="alt">Directions <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
-<script src="../content/menu.js" defer></script>
+  <div class="fbottom"><span>© <span data-year>2026</span> The Library Bar &amp; Grill · Norman, OK</span><span style="display:flex;gap:20px"><a href="https://www.instagram.com/thelibrarybarandgrillnorman/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/LibraryOK/" target="_blank" rel="noopener">Facebook</a></span></div>
+</footer><div class="mbar"><a href="tel:+14053667465" style="background:#264621">Call The Library</a><a href="https://www.google.com/maps/search/?api=1&query=607+W+Boyd+St+Norman+OK" target="_blank" rel="noopener" class="alt">Directions ↗</a></div>
 <script src="../assets/js/site.js" defer></script>
 </body>
 </html>

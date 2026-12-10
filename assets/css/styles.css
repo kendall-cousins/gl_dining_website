@@ -534,3 +534,16 @@ html:has(.chipbar){scroll-padding-top:calc(var(--header-h) + var(--chips-h, 70px
   .bk-page,.bk-front,.bk-cover,.bk-left{animation:none}
   .bk-front{display:none}
 }
+
+.theme-lib .logo {
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.logo-tagline {
+  color: var(--gold2);
+  font: 600 11px/1 var(--sans);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
