@@ -46,5 +46,4 @@ Google Forms can't accept file uploads from the site, so applicants paste a link
 ## Things to check before launch
 
 - **"Updated" label:** the on tap page's "Updated monthly · …" date comes from `updated` in `content/drinks.js`. The © year updates itself.
-- **Happy hour wording:** the home page and the menu/on tap pages describe happy hour differently. Make them consistent.
 - **Custom domain:** if you use a custom domain or a `username.github.io` repository, set `SITE_ROOT` to `"/"` in the small script at the top of `404.html`.
