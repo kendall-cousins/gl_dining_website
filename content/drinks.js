@@ -310,7 +310,7 @@ var DRINKS = {
       style: "Fruit",
       note: "",
       price: "$6",
-      photo: "draft-beer/anthem-super-fancy.jpeg",
+      photo: "draft-beer/anthem-super-fancy.jpg",
       website: "https://anthembrewing.com",
       madeInOklahoma: true,
     },
@@ -397,7 +397,7 @@ var DRINKS = {
       style: "",
       note: "",
       price: "$6",
-      photo: "bottle-beer/dogfish-head.png",
+      photo: "bottle-beer/dogfish-head.jpg",
       website: "https://www.dogfish.com",
     },
     {
