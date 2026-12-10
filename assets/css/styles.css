@@ -5,7 +5,7 @@
   --lib:#264621; --maroon:#5c1a24; --maroon-tint:#f6eeeb;
   --px:max(64px, calc((100vw - 1312px) / 2)); --sec:96px; --gap:56px;
   --h1:64px; --h1r:52px; --h2:42px; --h3:32px; --card-pad:32px; --header-h:84px;
-  --serif:'Libre Caslon Text',Georgia,serif; --sans:'Hanken Grotesk',system-ui,sans-serif;
+  --serif:'Libre Caslon Text',Georgia,serif; --sans:var(--serif);
 }
 .theme-lib{--dark:#264621;--btn:#264621;--tint:#eef2ea;--line:#d3dece;--bg:#ffffff;--sans:var(--serif)}
 *{box-sizing:border-box}
