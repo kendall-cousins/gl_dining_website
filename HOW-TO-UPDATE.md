@@ -76,15 +76,6 @@ Delete its whole block, from the `{` line down to and including the `},` line.
 ### Move a beer to a different spot
 Cut its whole block and paste it somewhere else in the same list.
 
-### Change the "Updated monthly" date
-Near the top of `drinks.js`:
-
-```js
-  updated: "Nov 2026",
-```
-
-Change it to the current month, for example `"Dec 2026"`.
-
 ---
 
 ## 3. The food menu (`content/menu.js`)

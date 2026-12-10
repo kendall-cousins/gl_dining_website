@@ -231,7 +231,6 @@ var HOURS = {
       var list = DRINKS[c.getAttribute('data-drink-count')];
       if (Array.isArray(list)) c.textContent = list.filter(function (d) { return d && str(d.name); }).length;
     });
-    $$('[data-drinks-updated]').forEach(function (e) { if (str(DRINKS.updated)) e.textContent = str(DRINKS.updated); });
     $$('[data-mio-list]').forEach(function (e) { // "pick any 4 of A, B or C": built from drafts marked madeInOklahoma
       var names = (DRINKS.draft || []).filter(function (d) { return d && d.madeInOklahoma === true && str(d.name); }).map(function (d) { return str(d.name); });
       var p = e.closest('p'); if (!names.length) { if (p) p.hidden = true; return; }

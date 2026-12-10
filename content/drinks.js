@@ -24,9 +24,6 @@
 
 var DRINKS = {
 
-  // Shown at the top of the page as "Updated monthly · ..."
-  updated: "Nov 2026",
-
   /* ---------------- DRAFT BEER ---------------- */
   draft: [
     {
