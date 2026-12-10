@@ -47,3 +47,4 @@ Google Forms can't accept file uploads from the site, so applicants paste a link
 
 - **Custom domain:** if you use a custom domain or a `username.github.io` repository, set `SITE_ROOT` to `"/"` in the small script at the top of `404.html`.
 - **Google restaurant details:** the JSON-LD block in the `<head>` of `index.html` has the address, phone, price range, social links and the site's web address. If any of those change, or the site moves to a custom domain, update the URLs there. Check it with Google's Rich Results Test (search.google.com/test/rich-results).
+- **Link previews:** each page's `<head>` has `og:` tags with full web addresses (`og:url`, `og:image`) pointing at `kendall-cousins.github.io/gl_dining_website/`. If the site moves to a custom domain, update them. Check a preview with Facebook's Sharing Debugger (developers.facebook.com/tools/debug).

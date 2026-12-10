@@ -8,6 +8,8 @@ File names: lowercase, hyphens instead of spaces (GitHub Pages is case-sensitive
 LOGO (every page)
   library-logo-badge.jpg                    header logo
   library-logo.jpg                          browser-tab icon
+  share-preview.jpg                         picture shown when a page link is shared (iMessage, Facebook...).
+                                            Must stay 1200x630. Cropped from media/interior/library-outside.jpg.
 
 HOME PAGE (index.html)
   media/interior/library-outside.jpg        top photo (patio and front door)
