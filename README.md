@@ -20,7 +20,7 @@ The menu PDF used by the Download PDF buttons is in `menus/`.
 
 1. Put the contents of this folder at the top level of the repository branch (so `index.html` sits at the root), or in a `docs/` folder.
 2. In the repository: **Settings → Pages → Build and deployment → Deploy from a branch**, then choose the branch and `/ (root)` or `/docs`.
-3. After a minute the site is live at `https://<username>.github.io/<repository>/`.
+3. After a minute the site is live at `https://kendall-cousins.github.io/gl_dining_website/`.
 
 ## Add photos
 
