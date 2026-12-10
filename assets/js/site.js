@@ -138,6 +138,20 @@ var HOURS = {
     var t = hrs[day]; el.textContent = fmt(t[0]) + ' – ' + fmt(t[1]);
   });
 
+  /* weekly hours list (Visit section), Monday first; days in a row with the same hours are grouped ("Mon–Thu") */
+  $$('[data-hours]').forEach(function (el) {
+    var hrs = HOURS[el.getAttribute('data-hours')]; if (!hrs) return;
+    var names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], order = [1, 2, 3, 4, 5, 6, 0], lines = [], start = 0;
+    for (var k = 1; k <= order.length; k++) {
+      var a = hrs[order[start]], b = k < order.length ? hrs[order[k]] : null;
+      if (b && a[0] === b[0] && a[1] === b[1]) continue;
+      var days = names[order[start]] + (k - 1 > start ? '–' + names[order[k - 1]] : '');
+      lines.push(days + ' ' + fmt(a[0]) + '–' + fmt(a[1]));
+      start = k;
+    }
+    el.textContent = lines.join('\n');
+  });
+
   /* home hero carousel (mobile) */
   $$('[data-carousel]').forEach(function (c) {
     var slides = $$('.photo', c), dots = $$('.dots button', c), i = 0, timer;

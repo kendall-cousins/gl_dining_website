@@ -39,7 +39,7 @@ Google Forms can't accept file uploads from the site, so applicants paste a link
 **For the owner:** see [HOW-TO-UPDATE.md](HOW-TO-UPDATE.md), a step-by-step guide to changing the tap list and menu.
 
 - **Drinks and food menu** live in `content/drinks.js` and `content/menu.js`. `site.js` builds the On tap and Menu pages from them, including the tab counts, the home page "beers on tap" count and the MIO flight list. Don't edit those rows in the page HTML. They're no longer there. If a data file has a syntax error, the page shows a "could not load" message with a link to the PDF, and logs the reason to the browser console.
-- **Hours** appear in the home page Visit section. The "Open today" box uses the `HOURS` table at the top of `assets/js/site.js`, so update that too when hours change.
+- **Hours** come from the `HOURS` table at the top of `assets/js/site.js`. It fills both the "Open today" box and the weekly hours in the home page Visit section, grouping days in a row with the same hours (for example "Mon–Thu"). The hours typed in the Visit section's HTML only show if JavaScript doesn't run; update them too when hours change.
 - **PDF menu:** replace `menus/the-library-menu.pdf` with a new PDF of the same name to update the downloads.
 - Other text (happy hour wording, page intros) is written directly in each page's HTML.
 

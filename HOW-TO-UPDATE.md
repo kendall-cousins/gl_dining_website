@@ -169,4 +169,5 @@ A few things live elsewhere. Remember to update them when they change:
 
 - **The PDF menu** (the "View PDF" buttons): upload a new file named exactly `the-library-menu.pdf` into the `menus` folder. It replaces the old one.
 - **The Drinks section on the Menu page**: the price ranges (like "$4–11") are typed in by hand at the bottom of `content/menu.js`. Update them if drink prices change a lot.
-- **Happy hour wording and opening hours**: these are on the pages themselves. Ask your web person to change them, or see `README.md`.
+- **Opening hours**: change the `HOURS` table near the top of `assets/js/site.js`. Ask your web person, or see `README.md`.
+- **Happy hour wording**: this is on the pages themselves. Ask your web person to change it, or see `README.md`.
