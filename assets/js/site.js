@@ -175,6 +175,22 @@ var HOURS = {
     el.textContent = lines.join('\n');
   });
 
+  /* opening hours for Google (schema.org JSON-LD in the home page <head>), from HOURS. Days with the same hours share one entry;
+     closing after midnight is written as the next day's time (e.g. opens 11:00, closes 02:00), which is how Google expects it. */
+  $$('script[type="application/ld+json"][data-schema-hours]').forEach(function (s) {
+    var hrs = HOURS[s.getAttribute('data-schema-hours')], data;
+    if (!hrs) return;
+    try { data = JSON.parse(s.textContent); } catch (e) { return; }
+    var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], specs = {};
+    var hhmm = function (h) { h = h % 24; return (h < 10 ? '0' : '') + h + ':00'; };
+    hrs.forEach(function (t, d) {
+      var k = hhmm(t[0]) + '-' + hhmm(t[1]);
+      (specs[k] = specs[k] || { '@type': 'OpeningHoursSpecification', dayOfWeek: [], opens: hhmm(t[0]), closes: hhmm(t[1]) }).dayOfWeek.push(days[d]);
+    });
+    data.openingHoursSpecification = Object.keys(specs).map(function (k) { return specs[k]; });
+    s.textContent = JSON.stringify(data, null, 2);
+  });
+
   /* home hero carousel (mobile) */
   $$('[data-carousel]').forEach(function (c) {
     var slides = $$('.photo', c), dots = $$('.dots button', c), i = 0, timer;

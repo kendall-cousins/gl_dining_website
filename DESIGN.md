@@ -182,7 +182,7 @@ These keep the site from contradicting itself.
 
 - **Drinks live in one place:** `content/drinks.js`. It fills the On Tap page, its tab counts, the beer flight list and the "beers on tap" count on the home page. Never type drinks or tap counts into the HTML.
 - **Happy hour wording** must match on the home page and On Tap.
-- **Hours live in one place:** the `HOURS` table in `assets/js/site.js`. It fills the "Open today" box and the weekly hours in the home page Visit section. The hours typed in the Visit section's HTML are only a fallback for when JavaScript doesn't run, so keep them roughly in step.
+- **Hours live in one place:** the `HOURS` table in `assets/js/site.js`. It fills the "Open today" box, the weekly hours in the home page Visit section and the opening hours in the Google restaurant details (JSON-LD) in the home page `<head>`. The hours typed in the Visit section's HTML are only a fallback for when JavaScript doesn't run, so keep them roughly in step.
 - **Phone number:** written as (405) 366-7465, linked as `tel:+14053667465`.
 - **Photos** always have descriptive alt text (what's in the picture, not "photo of food").
 

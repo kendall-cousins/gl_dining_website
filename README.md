@@ -39,10 +39,11 @@ Google Forms can't accept file uploads from the site, so applicants paste a link
 **For the owner:** see [HOW-TO-UPDATE.md](HOW-TO-UPDATE.md), a step-by-step guide to changing the tap list and menu.
 
 - **Drinks and food menu** live in `content/drinks.js` and `content/menu.js`. `site.js` builds the On tap and Menu pages from them, including the tab counts, the home page "beers on tap" count and the MIO flight list. Don't edit those rows in the page HTML. They're no longer there. If a data file has a syntax error, the page shows a "could not load" message with a link to the PDF, and logs the reason to the browser console.
-- **Hours** come from the `HOURS` table at the top of `assets/js/site.js`. It fills both the "Open today" box and the weekly hours in the home page Visit section, grouping days in a row with the same hours (for example "Mon–Thu"). The hours typed in the Visit section's HTML only show if JavaScript doesn't run; update them too when hours change.
+- **Hours** come from the `HOURS` table at the top of `assets/js/site.js`. It fills the "Open today" box, the opening hours Google reads from the restaurant details in the home page `<head>`, and the weekly hours in the home page Visit section, grouping days in a row with the same hours (for example "Mon–Thu"). The hours typed in the Visit section's HTML only show if JavaScript doesn't run; update them too when hours change.
 - **PDF menu:** replace `menus/the-library-menu.pdf` with a new PDF of the same name to update the downloads.
 - Other text (happy hour wording, page intros) is written directly in each page's HTML.
 
 ## Things to check before launch
 
 - **Custom domain:** if you use a custom domain or a `username.github.io` repository, set `SITE_ROOT` to `"/"` in the small script at the top of `404.html`.
+- **Google restaurant details:** the JSON-LD block in the `<head>` of `index.html` has the address, phone, price range, social links and the site's web address. If any of those change, or the site moves to a custom domain, update the URLs there. Check it with Google's Rich Results Test (search.google.com/test/rich-results).

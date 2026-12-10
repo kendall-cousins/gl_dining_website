@@ -10,6 +10,38 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
+<!-- Restaurant details for Google Search and Maps. Opening hours are added by assets/js/site.js from its HOURS table. -->
+<script type="application/ld+json" data-schema-hours="lib">
+{
+  "@context": "https://schema.org",
+  "@type": "BarOrPub",
+  "name": "The Library Bar & Grill",
+  "alternateName": "The Library",
+  "description": "Norman's English-style pub on Boyd Street since 1997: pub classics, a long tap list and a patio.",
+  "url": "https://kendall-cousins.github.io/gl_dining_website/",
+  "image": "https://kendall-cousins.github.io/gl_dining_website/images/media/interior/library-outside.jpg",
+  "logo": "https://kendall-cousins.github.io/gl_dining_website/images/library-logo.jpg",
+  "telephone": "+1-405-366-7465",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "607 W Boyd St",
+    "addressLocality": "Norman",
+    "addressRegion": "OK",
+    "postalCode": "73069",
+    "addressCountry": "US"
+  },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=607+W+Boyd+St+Norman+OK",
+  "menu": "https://kendall-cousins.github.io/gl_dining_website/menu/",
+  "servesCuisine": ["American", "Pub food", "Pizza"],
+  "priceRange": "$",
+  "acceptsReservations": "True",
+  "foundingDate": "1997",
+  "sameAs": [
+    "https://www.instagram.com/thelibrarybarandgrillnorman/",
+    "https://www.facebook.com/LibraryOK/"
+  ]
+}
+</script>
 </head>
 <body class="theme-lib">
 <div class="loader" data-loader role="status"><div class="book" aria-hidden="true"><i class="bk-cover"></i><i class="bk-left"></i><i class="bk-right"></i><i class="bk-page"></i><i class="bk-page"></i><i class="bk-page"></i><i class="bk-front"></i></div><span class="loader-t">Opening the book…</span></div>
