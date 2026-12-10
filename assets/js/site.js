@@ -67,11 +67,21 @@ var HOURS = {
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var EMAIL = /^\S+@\S+\.\S+$/;
 
-  /* page loader: fade out the book once everything (images, fonts) has loaded */
-  var loader = $('[data-loader]');
+  /* page loader: shows for at least LOADER_MIN (so the book finishes opening) and at most LOADER_MAX ms,
+     then fades out even if photos are still loading. Times count from when the page started loading. */
+  var LOADER_MIN = 1000, LOADER_MAX = 1500;
+  var loader = $('[data-loader]'), loaderDone = !loader, afterLoader = [];
+  function whenLoaderGone(fn) { if (loaderDone) fn(); else afterLoader.push(fn); }
   if (loader) {
-    var hideLoader = function () { loader.classList.add('done'); };
-    if (document.readyState === 'complete') hideLoader(); else window.addEventListener('load', hideLoader);
+    var elapsed = function () { return window.performance && performance.now ? performance.now() : LOADER_MIN; };
+    var hideLoader = function () {
+      if (loaderDone) return;
+      loaderDone = true; loader.classList.add('done');
+      afterLoader.splice(0).forEach(function (fn) { fn(); });
+    };
+    var hideSoon = function () { setTimeout(hideLoader, Math.max(0, LOADER_MIN - elapsed())); };
+    setTimeout(hideLoader, Math.max(0, LOADER_MAX - elapsed())); // cap: don't wait on slow images
+    if (document.readyState === 'complete') hideSoon(); else window.addEventListener('load', hideSoon);
     window.addEventListener('pageshow', function (e) { if (e.persisted) hideLoader(); }); // back/forward cache
   }
 
@@ -135,7 +145,7 @@ var HOURS = {
         try { sessionStorage.setItem(key, '1'); } catch (e) {}
       }, 700);
     }
-    if (document.readyState === 'complete') open(); else window.addEventListener('load', open);
+    whenLoaderGone(open);
   });
 
   /* footer year */
