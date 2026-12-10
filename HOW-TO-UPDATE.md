@@ -167,6 +167,6 @@ Check that the `photo` name matches the uploaded file exactly, including capital
 
 A few things live elsewhere. Remember to update them when they change:
 
-- **The PDF menu** (the "Download PDF" buttons): upload a new file named exactly `the-library-menu.pdf` into the `menus` folder. It replaces the old one.
+- **The PDF menu** (the "View PDF" buttons): upload a new file named exactly `the-library-menu.pdf` into the `menus` folder. It replaces the old one.
 - **The Drinks section on the Menu page**: the price ranges (like "$4–11") are typed in by hand at the bottom of `content/menu.js`. Update them if drink prices change a lot.
 - **Happy hour wording and opening hours**: these are on the pages themselves. Ask your web person to change them, or see `README.md`.

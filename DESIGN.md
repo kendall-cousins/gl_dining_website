@@ -83,7 +83,7 @@ The HTML still uses several class names from earlier designs. They're mapped to 
 | Style | Use these classes | Examples |
 |---|---|---|
 | Primary | `btn btn-dark` (preferred). Also mapped: `btn-goldfill`, `btn-gold2`, `btn-solid` | View menu, See the tap list, Find us, Get directions, Send message |
-| Secondary | `btn btn-line` (preferred). Also mapped: `btn-ghost`, `btn-white` | Download PDF, View full menu, Brewer website, Call The Library |
+| Secondary | `btn btn-line` (preferred). Also mapped: `btn-ghost`, `btn-white` | View PDF, View full menu, Brewer website, Call The Library |
 
 For new buttons, use `btn btn-dark` and `btn btn-line`. On a green or red panel, `btn-line` automatically switches to the cream outline once that panel is in the button rules (the home hero and happy hour banner already are).
 

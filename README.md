@@ -14,7 +14,7 @@ Contact and Careers are sections on the home page (`#contact` and `#apply`).
 | Not found | `404.html` |
 
 Shared files: `assets/css/styles.css` (all styling) and `assets/js/site.js` (mobile menu, drink tabs, menu section bar, form checks, today's hours).
-The menu PDF used by the Download PDF buttons is in `menus/`.
+The menu PDF used by the View PDF buttons is in `menus/`.
 
 ## Publish on GitHub Pages
 
