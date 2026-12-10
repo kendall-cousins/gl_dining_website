@@ -426,7 +426,8 @@ html:has(.chipbar){scroll-padding-top:calc(var(--header-h) + var(--chips-h, 70px
 .lib-logo-panel img{object-fit:contain;padding:24px}
 .theme-lib .site-footer{background:#1a3016;border-top:4px solid var(--gold2)}
 .lib-outside{border-left:4px solid var(--gold2)}
-.flight-photo{flex:none;height:220px;min-height:0} /* fixed height, never shrinks, so it can't spill into the next section */
+.split .flight-photo{flex:none;height:220px;min-height:0}
+.flight-photo img{object-position:50% 50%} /* fixed height, never shrinks, so it can't spill into the next section */
 .lib-outside img{object-position:30% center} /* keep the sign in frame when cropped */
 @media (max-width: 820px){
   .logo-img{height:42px}
