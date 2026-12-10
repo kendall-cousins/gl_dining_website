@@ -24,7 +24,7 @@ The menu PDF used by the View PDF buttons is in `menus/`.
 
 ## Add photos
 
-Every photo spot shows a labelled placeholder until a matching file exists. Put JPG files in `images/` using the exact names in `images/PHOTO-LIST.txt`. Use landscape photos, about 1600px wide for the hero and 1000px for cards, and keep each under about 400 KB.
+Photos live in `images/media/`. `images/PHOTO-LIST.txt` lists which file appears where on each page. To swap a photo, replace its file with one of the same name. Drink photos are set in `content/drinks.js`. Use landscape photos, about 1600px wide for large photos and 1000px for cards, and keep each under about 400 KB. If a home page food or flight photo is missing, its spot shows a labelled placeholder.
 
 ## Make the forms send
 

@@ -1,14 +1,26 @@
-Add photos to this folder using these exact file names (JPG). Any photo that is missing shows a labelled placeholder instead.
-Recommended: landscape, at least 1600px wide for heroes, 1000px for cards. Keep each file under ~400 KB.
+WHERE EACH PHOTO IS USED
+========================
+To swap a photo, replace the file with a new one of exactly the same name (and same extension).
+To use a different file name, change the path where the photo is listed below.
+Keep each file under ~400 KB. Landscape works best: ~1600px wide for large photos, ~1000px for cards.
+File names: lowercase, hyphens instead of spaces (GitHub Pages is case-sensitive).
 
-library-logo.jpg          (in place) The Library sign: home page hero and browser-tab icon
-library-logo-badge.jpg    (in place) cropped sign: header logo on every page
-lib-fav1.jpg              bread bowl
-lib-fav2.jpg              pizza
-lib-fav3.jpg              burger
-lib-flight.jpg            beer flight
-lib-g1.jpg                Interior
-lib-g2.jpg                Sinatra table
-lib-g3.jpg                Patio
-lib-g4.jpg                Food
-lib-drink-feature.jpg     featured pour
+LOGO (every page)
+  library-logo-badge.jpg                    header logo
+  library-logo.jpg                          browser-tab icon
+
+HOME PAGE (index.html)
+  media/interior/library-outside.jpg        top photo (patio and front door)
+  media/pot-roast.jpg                       Regulars' favorites: bread bowl
+  media/interior/pizza-pic.avif             Regulars' favorites: pizza
+  media/burger-pic.avif                     Regulars' favorites: burger
+  media/interior/beer-flight-2.jpg          On tap: beer flight
+  media/interior/*                          "Inside The Library" slideshow. To add or remove a slide,
+                                            copy or delete one <div class="photo slide"> line in index.html
+                                            and give it a short description in alt="".
+
+ON TAP PAGE (drink photos)
+  media/draft-beer/, media/bottle-beer/, media/wine/
+                                            Set in content/drinks.js with each drink's  photo:  field
+                                            (see HOW-TO-UPDATE.md). If a drink's photo is left "",
+                                            media/interior/pour-2.jpg is shown instead.

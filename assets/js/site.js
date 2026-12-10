@@ -211,7 +211,7 @@ var HOURS = {
      The owner edits those two files; nothing in the page HTML needs to change. */
   var me = document.currentScript && document.currentScript.src;
   var ROOT = me ? me.replace(/assets\/js\/site\.js(\?.*)?$/, '') : '../'; // site root, so paths work from any page and from file://
-  var DEFAULT_PHOTO = 'interior/pour 2.jpg';
+  var DEFAULT_PHOTO = 'interior/pour-2.jpg';
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function str(v) { return v == null ? '' : String(v).trim(); }
   function link(href) { href = str(href); return /^([a-z]+:|\/\/|#)/i.test(href) ? href : ROOT + href; }
