@@ -399,6 +399,10 @@ var HOURS = {
   function groupErr(form, name, msg) { var b = $('[data-err="' + name + '"]', form); if (b) b.textContent = msg || ''; }
   /* data: optional object sent as JSON (field order = order in the email); otherwise the raw form fields are sent */
   function send(kind, form, data) {
+    /* spam trap: a hidden field ([data-hp]) people never see, but bots fill in. If it has a value,
+       act as if it was sent (so the bot learns nothing) and send nothing. */
+    var trap = form && $('[data-hp]', form);
+    if (trap && trap.value) { if (window.console) console.info('[The Library] ' + kind + ' form: spam trap filled, nothing sent.'); return Promise.resolve(true); }
     var url = FORM_ENDPOINTS[kind];
     if (!url) { if (window.console) console.info('[The Library] No endpoint set for the ' + kind + ' form, so nothing was sent. Add one in assets/js/site.js.'); return Promise.resolve(true); }
     /* Google Forms: send the answers to the form's entry IDs. Google doesn't let the page read its reply
@@ -435,7 +439,7 @@ var HOURS = {
   function failed(form) { alert('Sorry, your message could not be sent. Please try again, or call the restaurant.'); }
   function bindReset(form) {
     var ok = $('[role="status"]', form.parentNode), b = ok && $('[data-reset]', ok);
-    if (b) b.addEventListener('click', function () { form.reset(); form.hidden = false; ok.hidden = true; if (form._onReset) form._onReset(); var f = $('input', form); if (f) f.focus(); });
+    if (b) b.addEventListener('click', function () { form.reset(); form.hidden = false; ok.hidden = true; if (form._onReset) form._onReset(); var f = $('input:not([type="hidden"]):not([data-hp])', form); if (f) f.focus(); });
   }
 
   /* newsletter */

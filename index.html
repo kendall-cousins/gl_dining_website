@@ -149,6 +149,7 @@ Sun 10am–12am</div></div>
     </div>
     <div class="form-card">
       <form data-form="contact" novalidate class="fgrid">
+        <div class="hp" aria-hidden="true"><label for="c-hp">Leave this field empty</label><input id="c-hp" name="hp-check" type="text" tabindex="-1" autocomplete="off" data-hp></div>
         <input type="hidden" name="for" value="The Library">
         <p class="small full" id="c-note">All fields are required unless marked optional.</p>
         <div class="field"><label for="c-first">First name</label><input class="input" aria-required="true" id="c-first" aria-describedby="c-first-err" name="first" type="text" autocomplete="given-name" inputmode="text"><span class="err" id="c-first-err" role="alert"></span></div><div class="field"><label for="c-last">Last name<span class="opt"> (optional)</span></label><input class="input" id="c-last" aria-describedby="c-last-err" name="last" type="text" autocomplete="family-name" inputmode="text"><span class="err" id="c-last-err" role="alert"></span></div><div class="field"><label for="c-email">Email</label><input class="input" aria-required="true" id="c-email" aria-describedby="c-email-err" name="email" type="email" autocomplete="email" inputmode="email"><span class="err" id="c-email-err" role="alert"></span></div><div class="field"><label for="c-phone">Phone<span class="opt"> (optional)</span></label><input class="input" id="c-phone" aria-describedby="c-phone-err" name="phone" type="tel" autocomplete="tel" inputmode="tel"><span class="err" id="c-phone-err" role="alert"></span></div>
@@ -170,6 +171,7 @@ Sun 10am–12am</div></div>
     </div>
     <div class="form-card">
       <form data-form="application" novalidate class="stack" style="gap:24px">
+        <div class="hp" aria-hidden="true"><label for="app-hp">Leave this field empty</label><input id="app-hp" name="hp-check" type="text" tabindex="-1" autocomplete="off" data-hp></div>
         <p class="small">All fields are required unless marked optional.</p>
         <div class="stepbar" aria-hidden="true"><div class="bars"><i class="on"></i><i></i><i></i><i></i></div><b data-steplabel>Step 1 of 4 · About you</b></div>
         <p class="sr-only" aria-live="polite" data-step-announce></p>
