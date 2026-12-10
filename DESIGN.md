@@ -91,7 +91,7 @@ For new buttons, use `btn btn-dark` and `btn btn-line`. On a green or red panel,
 
 ```html
 <div class="btn-row">
-  <a class="btn btn-dark" href="../visit/index.html">Get directions</a>
+  <a class="btn btn-dark" href="../index.html#visit">Get directions</a>
   <a class="btn btn-line" href="tel:+14053667465">Call The Library</a>
 </div>
 ```
