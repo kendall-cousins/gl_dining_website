@@ -180,7 +180,7 @@ Keyboard focus shows a 3px gold outline (`:focus-visible`). Never remove it.
 
 These keep the site from contradicting itself.
 
-- **Drinks live in one place:** `assets/js/drinks.js`. It fills the On Tap page, its tab counts, the beer flight list and the "beers on tap" count on the home page. Never type drinks or tap counts into the HTML.
+- **Drinks live in one place:** `content/drinks.js`. It fills the On Tap page, its tab counts, the beer flight list and the "beers on tap" count on the home page. Never type drinks or tap counts into the HTML.
 - **Happy hour wording** must match on the home page and On Tap.
 - **Hours appear in three places:** the Visit page, the `HOURS` table in `assets/js/site.js` and the restaurant details for Google in the home page's `<head>`. Change all three together.
 - **Phone number:** written as (405) 366-7465, linked as `tel:+14053667465`.
