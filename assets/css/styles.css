@@ -542,7 +542,8 @@ html:has(.chipbar){scroll-padding-top:calc(var(--header-h) + var(--chips-h, 70px
 }
 
 .logo-tagline {
-  color: #fff;
-  font: 500 10px/1 "Hanken Grotesk", sans-serif;
-  letter-spacing: .08em;
+  color: var(--gold2);
+  font: 600 10px/1 var(--serif);
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
