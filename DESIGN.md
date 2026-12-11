@@ -43,7 +43,7 @@ The Library is an English-style pub in a 1920s house: dark wood, green walls, br
 **Green means "featured" or "selected":**
 - Feature panels: the home page hero, the On Tap happy hour banner.
 - Selected state of tabs and menu sections (On Tap tabs, menu section bar).
-- Badges like "Updated monthly".
+- Badges (small labels).
 - Small trims, like the strip under each "Inside The Library" photo.
 
 **Gold means "you can act on this" or "look here":**
