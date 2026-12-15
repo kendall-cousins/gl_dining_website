@@ -504,6 +504,7 @@ var HOURS = {
       var apply = document.getElementById('apply'); if (apply && apply.getBoundingClientRect().top < 0) apply.scrollIntoView({ behavior: 'smooth' });
     }
     function review() {
+      var dl = $('[data-review]', form); dl.innerHTML = '';   // the review list; cleared so Back then Continue doesn't duplicate rows
       var brief = function (s) { return s.length > 60 ? s.slice(0, 57).trim() + '…' : s; };
       var start = val('start'), startText = '';
       if (start) { var p = start.split('-'); startText = new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
